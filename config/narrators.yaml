@@ -1,0 +1,60 @@
+# Anlatıcı (seslendirme) profilleri — kullanıcı kararı 4.12.2026 (TTS dinleme testi sonucu).
+# Yalnızca bu üç profil üretimde kullanılır. Freya/EMA ve diğer test sesleri EKLENMEZ. Ses klonlama yok.
+# Seçim RASTGELE DEĞİLDİR: sırayla (1) senaryodaki elle seçim, (2) ilk eşleşen kural, (3) çeşitlilik kuralı.
+# Her seçimin gerekçesi <proje>/narrator.json, timeline.json, config/narrator_state.json ve analitik DB'ye yazılır.
+enabled: true
+
+profiles:
+  ahmet:                       # dinleme testindeki E1_edge_canli — BİRİNCİL anlatıcı (mevcut canlı ses)
+    name: "Edge Ahmet"
+    role: birincil
+    engine: edge
+    voice: tr-TR-AhmetNeural
+    rate: "+14%"
+    pitch: "+0Hz"
+  piper:                       # dinleme testindeki P_canli — İKİNCİ anlatıcı (yerel, internet gerektirmez)
+    name: "Piper dfki"
+    role: ikincil
+    engine: piper
+    model: assets/voices/tr_TR-dfki-medium.onnx
+    length_scale: 0.95
+  emel:                        # Edge Emel — YEDEK ve alternatif anlatıcı
+    name: "Edge Emel"
+    role: yedek
+    engine: edge
+    voice: tr-TR-EmelNeural
+    rate: "+8%"
+    pitch: "+0Hz"
+
+# Ses üretimi başarısız olursa (ağ hatası, boş ses, kelime zamanı yok, anormal hız) VİDEONUN TAMAMI sıradaki
+# profille baştan seslendirilir (tek videoda ses karışmaz). Hepsi başarısızsa üretim durur (yarım video yok).
+fallback:
+  ahmet: [emel, piper]         # Edge çökerse önce diğer Edge sesi, ağ tamamen yoksa yerel Piper
+  piper: [ahmet, emel]
+  emel: [ahmet, piper]
+
+retries: 2                     # aynı cümle için profil değiştirmeden önceki ek deneme sayısı (geçici ağ hatası)
+
+# Kurallar yukarıdan aşağı denenir; İLK eşleşen kazanır. when: category ve/veya format (ikisi de verilirse VE).
+# prefer: tercih sırası. Kategori listesi: config/content_rules.yaml, formatlar: config/formats.yaml.
+rules:
+  - id: sakin_inceleme
+    neden: "yakın plan / sakin inceleme anlatımı → ikinci anlatıcı"
+    when: {format: [tek_nesne]}
+    prefer: [piper, ahmet]
+  - id: bilgi_anlatimi
+    neden: "bilgi ağırlıklı kategori → ikinci anlatıcı"
+    when: {category: [bilim_vucut, teknoloji_gelecek, az_bilinen]}
+    prefer: [piper, ahmet]
+  - id: insan_odakli
+    neden: "insan davranışı / duygusal anlatım → alternatif anlatıcı"
+    when: {category: [psikoloji]}
+    prefer: [emel, ahmet]
+  - id: varsayilan
+    neden: "gizem / tarih / sıra dışı olay anlatımı → birincil anlatıcı"
+    when: {}
+    prefer: [ahmet, emel]
+
+# Çeşitlilik (rastgele DEĞİL): tercih edilen profil son `max_streak` videonun HEPSİNDE kullanıldıysa,
+# kuralın tercih listesindeki bir sonraki profil seçilir. Birincil ses yine de baskın kalır.
+max_streak: 4

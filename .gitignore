@@ -32,3 +32,4 @@ backups/
 .dev_worktree/
 tests/regress_tmp/
 .locks/
+tests/anlatici_tmp/

@@ -9,8 +9,10 @@
   python scripts/analytics.py weekly [YYYY-MM-DD]   -> reports/weekly/<tarih>.md (son 7 gün)
   python scripts/analytics.py monthly [YYYY-MM-DD]  -> reports/monthly/<tarih>.md + başarı ölçütü kontrolü
   python scripts/analytics.py topics          -> işlenen konular (tekrarı önlemek için)
+  python scripts/analytics.py narrators       -> anlatıcı profiline göre izlenme / izlenme % / kaydırma özeti
 Okunamayan metrik boş bırakılır; hiçbir değer tahminle doldurulmaz.
 """
+import json
 import sqlite3
 import statistics as st
 import sys
@@ -36,6 +38,8 @@ CREATE TABLE IF NOT EXISTS stats(
 CREATE TABLE IF NOT EXISTS followers(platform TEXT, captured_at TEXT, count INT);
 """
 EXTRA_COLS = {"saves": "INT", "swipe_away_pct": "REAL"}  # retention sütunu = ortalama izlenme yüzdesi (%)
+# 4.12.2026: hangi anlatıcı profili kullanıldı (scripts/narrator.py; <proje>/narrator.json)
+VIDEO_COLS = {"narrator": "TEXT", "narrator_selected": "TEXT", "narrator_rule": "TEXT", "narrator_reason": "TEXT"}
 
 
 def db():
@@ -45,6 +49,10 @@ def db():
     for col, typ in EXTRA_COLS.items():
         if col not in have:
             c.execute(f"ALTER TABLE stats ADD COLUMN {col} {typ}")
+    have = {r[1] for r in c.execute("PRAGMA table_info(videos)")}
+    for col, typ in VIDEO_COLS.items():
+        if col not in have:
+            c.execute(f"ALTER TABLE videos ADD COLUMN {col} {typ}")
     return c
 
 
@@ -57,6 +65,11 @@ def add(project: Path):
                      ON CONFLICT(id) DO UPDATE SET topic=excluded.topic, category=excluded.category,
                      title=excluded.title, duration_s=COALESCE(excluded.duration_s, videos.duration_s)""",
                   (s["id"], s["topic"], s["category"], s["title"], dur, datetime.now().isoformat(timespec="seconds")))
+        nj = project / "narrator.json"
+        if nj.exists():  # anlatıcı profili + seçim gerekçesi
+            n = json.loads(nj.read_text(encoding="utf-8"))
+            c.execute("UPDATE videos SET narrator=?, narrator_selected=?, narrator_rule=?, narrator_reason=? WHERE id=?",
+                      (n["profile"], n.get("selected"), n.get("rule"), n.get("reason"), s["id"]))
 
 
 def set_status(vid, status):
@@ -98,6 +111,19 @@ def latest_rows(c, since=None, until=None):
         rows = [r for r in rows if r["published"] and (not since or r["published"][:10] >= since)
                 and (not until or r["published"][:10] <= until)]
     return rows
+
+
+def narrator_summary(c, platform="youtube"):
+    """Anlatıcı profili başına son istatistik ortalamaları (yalnızca kayıtlı değerler; tahmin yok)."""
+    rows = latest_rows(c)
+    prof = dict(c.execute("SELECT id, COALESCE(narrator, '(kayıtsız)') FROM videos"))
+    by = {}
+    for r in rows:
+        if r["platform"] == platform:
+            by.setdefault(prof.get(r["id"], "(kayıtsız)"), []).append(r)
+    return {k: {"video": len(v), "ort_izlenme": mean(x["views"] for x in v),
+                "ort_izlenme_pct": mean(x["view_pct"] for x in v), "ort_kaydirma_pct": mean(x["swipe"] for x in v)}
+            for k, v in sorted(by.items())}
 
 
 def mean(vals):
@@ -290,6 +316,9 @@ if __name__ == "__main__":
         write_report("weekly", arg_date(2), 7)
     elif cmd == "monthly":
         write_report("monthly", arg_date(2), 30)
+    elif cmd == "narrators":
+        for k, v in narrator_summary(db()).items():
+            print(k, v)
     elif cmd in ("report", "topics"):
         for r in db().execute("SELECT created_at, category, topic, status FROM videos ORDER BY created_at DESC"):
             print(" | ".join(map(str, r)))
