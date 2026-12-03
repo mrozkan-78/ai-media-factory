@@ -261,7 +261,15 @@ def insights():
     rows = latest_rows(c)
     print("\n".join(platform_table(rows)))
     tgt, why = recommend(rows)
+    import strategy  # 4.12.2026: aktif aylık stratejinin süre aralığı uygulanır
+    s, src = strategy.load()
+    if s["version"] >= 1:
+        lo, hi = s["duration"]["min"], s["duration"]["max"]
+        t2 = int(max(lo, min(hi, tgt)))
+        why += f" | STRATEJİ {src}: aralık {lo}–{hi} sn, aylık hedef {s['duration']['target']} sn" + (f" → {tgt}→{t2}" if t2 != tgt else "")
+        tgt = t2
     print(f"ÖNERİLEN SÜRE: {tgt} sn — {why}")
+    print("STRATEJİ:", src)
     print("KATEGORİ:", ", ".join(f"{k}({v})" for k, v, _ in category_rank(rows)) or "veri yok")
 
 

@@ -49,6 +49,13 @@ def scores(st):
 def choose(c, st):
     recent = [h["format"] for h in st["history"][-c["no_repeat_last"]:]]
     cand = [i for i in formats(c) if i not in recent] or list(formats(c))
+    import strategy  # 4.12.2026: aylık strateji varsa (v≥1) seçim onun format ağırlıklarıyla yapılır
+    s, src = strategy.load()
+    if s["version"] >= 1:
+        w = {i: s["weights"]["formats"].get(i, 1.0) for i in cand}
+        pick = strategy.pick_weighted(w)
+        return pick, (f"strateji {src} ağırlığı {w[pick]} (adaylar: " +
+                      ", ".join(f"{k}={v}" for k, v in sorted(w.items(), key=lambda kv: -kv[1])) + ")")
     used = {h["format"] for h in st["history"]}
     untried = [i for i in cand if i not in used]
     if untried:
