@@ -30,3 +30,4 @@ output/**/*.jpg
 output/**/*.png
 backups/
 .dev_worktree/
+tests/regress_tmp/
