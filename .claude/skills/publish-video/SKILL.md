@@ -13,6 +13,15 @@ Hesaplar: YouTube "Gizemli Videolar by AI" (@gizemlivideolarbyai, kanal UCeBWzxO
 - Araçlar: ToolSearch ile tek seferde yükle: tabs_context_mcp, tabs_create_mcp, tabs_close_mcp, navigate, computer, find,
   get_page_text, file_upload, javascript_tool. Yeni sekmede çalış, bitince kapat.
 
+## Kilit (4.12.2026 — çift yükleme ve Chrome çakışmasını önler)
+Chrome'u kullanan her iş (yükleme VE istatistik okuma) `chrome` kilidi altında yapılır:
+`.venv\Scripts\python.exe scripts\run_lock.py acquire chrome --wait <sn> --task <görev> --info "<iş>"`
+- Çıkış 0 → devam. 3 → başka görev Chrome'u kullanıyor: yükleme YAPMA / istatistiği atla; `run_lock.py log chrome "<ne yaptın>"`.
+  4 → kilit 6 saatten eski ama sahibi yaşıyor: dokunma, kullanıcıya bildir.
+- Yüklemede: kilidi aldıktan SONRA posts tablosu + output/published/'ı YENİDEN kontrol et (bugünün videosu varsa YÜKLEME);
+  yükle → doğrula → posts kaydı → klasör taşıma → ancak ondan sonra `run_lock.py release chrome`.
+- Hata/yarım kalma dahil her durumda iş bitince `release chrome`. Kilidi zorla bırakma (`--force`) yalnızca kullanıcı isterse.
+
 ## YouTube (Studio)
 1. `https://studio.youtube.com/channel/UCeBWzxOLn7MrE6Fq9OCRzOw/videos/upload?d=ud` → `find` "file input" → `file_upload` upload_9mb.mp4.
 2. Başlık kutusu: ctrl+a, başlığı yaz. Açıklama: alanı tıkla, **ctrl+a + Delete**, tam metni yaz (kanal alt metni dahil);
