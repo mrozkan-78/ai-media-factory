@@ -1,4 +1,4 @@
-# Anlatıcı profilleri — canlıya alma taslağı (UYGULANMADI, kullanıcı onayı bekliyor)
+# Anlatıcı profilleri — canlıya alma (UYGULANDI 4.12.2026 02:25, kullanıcı onayıyla; master fast-forward)
 
 Branch: `gelistirme/anlatici-profilleri` (worktree `.dev_voice`). Yedek: `backups/tts_yedek_20261204/` (SHA256 listeli)
 ve git etiketi `yedek/tts-anlatici-oncesi` (= dbc423e). Zamanlanmış görevler DEĞİŞTİRİLMEZ (gerek yok: görevler

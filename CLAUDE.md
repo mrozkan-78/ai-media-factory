@@ -12,7 +12,11 @@ Windows 11, Python venv: `.venv\Scripts\python.exe`. Amaç: düzenli, kaliteli �
 - FORMAT ROTASYONU (3.12.2026, kullanıcı kararı): ses/font/renk/altyazı/geçiş/renk tonu/müzik her videoda değil,
   `rotate_every` (3) videoda bir değişir; seçim ve emeklilik izleyici verisine göre, iyi paketten otomatik varyant türetilir.
   `scripts/style_manager.py` (assign/review/report/next), paketler `config/styles.yaml`, durum `config/style_state.json`.
-  Sesler yalnızca doğal nöral (Ahmet/Emel); robotik ses yok. Fontlar yalnızca OFL. Marka kimliği (kanal adı, YZ etiketi) sabit.
+  ANLATICI (4.12.2026, kullanıcı kararı): ses = `config/narrators.yaml` profili — Edge Ahmet (birincil), Piper dfki
+  (ikinci; kullanıcı dinleme testiyle onayladı), Edge Emel (yedek). Seçim deterministik, kural + gerekçe (`scripts/narrator.py`),
+  fallback zinciri; `narrator.json` + analitik `narrator*` sütunları. Freya/EMA/Gemini ve diğer sesler KULLANILMAZ.
+  Stil paketindeki `voice` alanı artık seslendirmeyi belirlemez. Geri alma: narrators.yaml `enabled: false`.
+  Fontlar yalnızca OFL. Marka kimliği (kanal adı, YZ etiketi) sabit.
 - ANLATI FORMATI (3.12.2026, kullanıcı kararı — tekdüze şablonu kaldırmak için): iskelet her videoda değişir.
   Senaryodan ÖNCE `scripts/format_manager.py pick <id>` (6 format, `config/formats.yaml`, durum `config/format_state.json`);
   `scripts/script_lint.py` son 3 yayınla aynı grafik dizisini, aynı finali/kapanış etiketini, kalıp YZ prompt'larını,

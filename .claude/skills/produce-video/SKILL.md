@@ -18,6 +18,9 @@ description: script.json'dan YZ görselleri, seslendirme, grafik, müzik/efekt, 
 - 2.5D PARALAKS: `parallax_*` hareketleri yerel derinlik modeliyle (models/depth-anything-v2-small, Apache-2.0, GPU) üretilir;
   derinlik `render/depth_*.npy` önbelleğinde. Model/GPU hatasında sahne otomatik zoompan'a düşer (log'da "paralaks başarısız").
   Kontak sayfasında ön plan kenarlarında yırtılma/bükülme varsa o sahnenin hareketini klasik harekete çevir.
+- ANLATICI (4.12.2026): ses `config/narrators.yaml` profilinden (ahmet/piper/emel) kural + gerekçeyle seçilir, ilk üretimde
+  `narrator.json`'a dondurulur. Gör: `scripts/narrator.py explain <proje>`; elle: script.json `"narrator": "ahmet|piper|emel"`.
+  Piper ~%10–15 daha uzun okur → süre kontrolünü ses üretildikten sonra yap. Özet: `analytics.py narrators`.
 - Müzik her videoda id'den türetilen tohumla değişir (akor sırası, tempo ±%8).
   Efektler de her video ve her kullanımda farklı parametrelerle sentezlenir (`audio/sfx/`; kütüphane `assets/sfx` değişmez).
 - YZ varyantlarını tek kontak sayfasında incele (küçük boyut); en iyisini script.json'da `"pick": 1` ile seç.
