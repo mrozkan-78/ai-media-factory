@@ -17,6 +17,7 @@ Dosyalar: config/strategy.yaml (aktif) · config/strategy_history/vNNN_<tarih>.y
 import calendar
 import copy
 import json
+import os
 import random
 import statistics as stat
 import sys
@@ -108,8 +109,15 @@ def load():
     return default(), "varsayılan (henüz strateji sürümü yok)"
 
 
+def _atomic(path, s):
+    """4.12.2026: atomik yazım (geçici dosya + os.replace) — eşzamanlı okuyan günlük görev yarım dosya görmez."""
+    tmp = path.with_name(path.name + f".tmp{os.getpid()}")
+    tmp.write_text(yaml.safe_dump(s, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def _write(s):
-    CFG.write_text(yaml.safe_dump(s, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    _atomic(CFG, s)
 
 
 def save_new(s):
@@ -119,7 +127,7 @@ def save_new(s):
         raise ValueError("yeni strateji geçersiz, kaydedilmedi: " + "; ".join(prob))
     HIST.mkdir(parents=True, exist_ok=True)
     f = HIST / f"v{s['version']:03d}_{(s.get('period') or [None, s['created_at'][:10]])[1]}.yaml"  # dönem sonu tarihiyle
-    f.write_text(yaml.safe_dump(s, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    _atomic(f, s)
     _write(s)
     _log({"event": "yeni_surum", "version": s["version"], "parent": s["parent"], "file": f.name, "verdict": s["verdict"]})
     return f

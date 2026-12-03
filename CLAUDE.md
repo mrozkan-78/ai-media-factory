@@ -30,6 +30,11 @@ Windows 11, Python venv: `.venv\Scripts\python.exe`. Amaç: düzenli, kaliteli �
   Günlük üretim stratejiyi okur: `format_manager.py pick` (format ağırlıkları), `strategy.py category` (kategori),
   `analytics.py insights` (süre aralığı). Bozuk strateji dosyasında son geçerli arşive, o da yoksa varsayılana düşer.
   TUTMAZSA ayrıca: kullanıcının viral örnekleri + o ayın viral içerikleri analiz edilir, konsept planı kullanıcıya sunulur.
+- GÖREV KİLİDİ (4.12.2026): `scripts/run_lock.py` (acquire/release/status/note/log/run). Kilitler: `uretim`, `yedek`, `aylik`
+  (aynı görevin ikinci kopyası çalışmaz) ve `chrome` (Chrome kullanan her iş; yükleme öncesi "yayınlandı mı" kontrolü bu kilit
+  altında → çift yükleme yok). Yedek görev üretimi BEKLEMEZ; yalnızca Chrome için sıraya girer. Sahip = oturum süreci
+  (CLAUDE_PID); sahibi ölmüş kilit sahipsizdir ve alınabilir; sahibi yaşayan kilit asla otomatik silinmez/süreç sonlandırılmaz
+  (6 sa'ten eskiyse bildirilir). Görevler bitişte (hata dahil) kilitlerini bırakır. Günlük: `logs/locks.log`.
 - Elle istek gelirse aynı akış bu oturumda da uygulanır. Yayınlanan: `output/published/`; veriler `analytics/performance.db`.
 
 ## Instagram (1.12.2026)
