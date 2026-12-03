@@ -1,4 +1,4 @@
-"""Strateji sistemi regresyon paketi. Kullanım: cd scripts && ...venvScriptspython.exe ../tests/regress_strateji.py ../tests
+"""Strateji sistemi regresyon paketi. Kullanım: cd scripts && ../.venv/Scripts/python.exe ../tests/regress_strateji.py ../tests
 Tüm yazmalar geçici klasöre yönlendirilir; gerçek performance.db / state / strategy dosyalarına yazılmaz."""
 import sys, json, shutil, random, io, contextlib, calendar, hashlib, subprocess, os
 from pathlib import Path
