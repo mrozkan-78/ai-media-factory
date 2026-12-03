@@ -23,9 +23,13 @@ Windows 11, Python venv: `.venv\Scripts\python.exe`. Amaç: düzenli, kaliteli �
 - **Yayın için kullanıcı onayı beklenmez** (kullanıcı kararı). Senaryo onayı da beklenmez. Onayın yerini kalite kuralları,
   QC (23 madde) ve veri analizi alır. QC'den geçmeyen / yarım video asla yayınlanmaz. Kullanıcı yalnızca yayını kontrol eder.
 - Pazar günleri: `analytics.py weekly` + yorumlu haftalık rapor → kullanıcıya bildirim.
-- 30 günde bir (ilk: 2026-12-30): `analytics.py monthly` başarı ölçütleri (config/content_rules.yaml → monthly_success).
-  TUTMAZSA: kullanıcının göndereceği viral video/hesaplar + o ayın viral içerikleri analiz edilir, gelecek ayın konsepti
-  revize edilir (plan kullanıcıya sunulur).
+- AYLIK STRATEJİ (4.12.2026): her ayın SON GÜNÜ (Şubat dahil; görev 28–31'de tetiklenir, `strategy.py is-last-day`
+  kapısı) `scripts/strategy.py monthly` → hüküm (TUTTU/TUTMADI/YETERSİZ VERİ; kapalı/verisiz platform başarısızlık sayılmaz;
+  <15 ölçülmüş video = YETERSİZ VERİ → strateji DEĞİŞMEZ) + kararlara göre tablolar + yeni sürüm `config/strategy.yaml`
+  (arşiv `config/strategy_history/vNNN_<dönem>.yaml`, `log.jsonl`). Geri alma: `strategy.py rollback [--to N]`.
+  Günlük üretim stratejiyi okur: `format_manager.py pick` (format ağırlıkları), `strategy.py category` (kategori),
+  `analytics.py insights` (süre aralığı). Bozuk strateji dosyasında son geçerli arşive, o da yoksa varsayılana düşer.
+  TUTMAZSA ayrıca: kullanıcının viral örnekleri + o ayın viral içerikleri analiz edilir, konsept planı kullanıcıya sunulur.
 - Elle istek gelirse aynı akış bu oturumda da uygulanır. Yayınlanan: `output/published/`; veriler `analytics/performance.db`.
 
 ## Instagram (1.12.2026)
