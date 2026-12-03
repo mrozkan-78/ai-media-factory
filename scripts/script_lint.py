@@ -64,8 +64,8 @@ def lint(project: Path):
         return [f"bilinmeyen format: {s['format']}"], warns
     st = format_manager.load_state()
     mine = next((h for h in st["history"] if h["video_id"] == s["id"]), None)
-    if not mine:
-        warns.append("format_state'te bu video yok (format_manager pick çalıştırılmamış)")
+    if not mine:  # 4.12.2026: uyarı değil hata — format seçimi atlanarak senaryo yazılamaz
+        errs.append("format_state'te bu video yok → önce: format_manager.py pick <video_id>")
     elif (mine["format"], mine["ending"]) != (s["format"], s.get("ending")):
         errs.append(f"format/final atanandan farklı: atanan {mine['format']}/{mine['ending']}, senaryo {s['format']}/{s.get('ending')}")
     ending = s.get("ending")

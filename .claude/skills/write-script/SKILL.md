@@ -13,8 +13,11 @@ ESKİ VİDEOLARI ŞABLON OLARAK KOPYALAMA (output/published/* yalnızca JSON ala
 script.json'a `"format": "<id>", "ending": "<tip>"` yaz. Yazınca `scripts/script_lint.py <proje>` → GEÇTİ olana kadar düzelt
 (run_pipeline da çalıştırır; kalırsa üretim başlamaz).
 
+Format seçimi aylık stratejinin format ağırlıklarını kullanır (`scripts/strategy.py show`); konu kategorisi için
+`scripts/strategy.py category` önerisini esas al (dünkü kategori hariç, ağırlıklı).
+
 ## Süre
-Önce `scripts/analytics.py insights` → "ÖNERİLEN SÜRE". Sınırlar: en az 45, en fazla 90 sn.
+Önce `scripts/analytics.py insights` → "ÖNERİLEN SÜRE" (aylık strateji varsa onun aralığına sıkıştırılmış). Sınırlar: en az 45, en fazla 90 sn.
 ~16 karakter/sn: 45 sn ≈ 720 kr (güvenli alt sınır için ≥800 kr), 65 sn ≈ 1.040 kr, 90 sn ≈ 1.440 kr.
 Ses üretildikten sonra süre hedefin ±8 sn dışındaysa metni kısalt/uzat.
 

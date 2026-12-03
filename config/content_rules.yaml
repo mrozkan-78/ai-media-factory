@@ -7,8 +7,15 @@ duration:                     # hedef süre her gün `analytics.py insights` ile
 monthly_success:              # 30 günlük değerlendirme ölçütleri (en fazla 1 ölçüt kaçarsa "tuttu")
   avg_views_per_video: 500    # platform başına ortalama izlenme/video
   avg_view_pct: 50            # ortalama izlenme yüzdesi (%)
-  followers_total: 200        # YouTube abone + Instagram takipçi toplamı
+  followers_total: 200        # etkin platformların abone/takipçi toplamı
   first_review: "2026-12-30"
+  max_failed_criteria: 1      # değerlendirilebilen ölçütlerden en fazla bu kadarı kaçarsa "TUTTU"
+  min_measured_videos: 15     # 4.12.2026: dönemde en az bu kadar ÖLÇÜLMÜŞ video yoksa → "YETERSİZ VERİ" (strateji değişmez)
+  min_hours_after_publish: 20 # ölçüm yayından en az bu kadar sonra alınmış olmalı (erken veri sayılmaz)
+  min_group_videos: 3         # strateji: bir format/kategorinin ağırlığı ancak bu kadar ölçülmüş videosu varsa değişir
+platforms:                    # 4.12.2026: kapalı / verisi alınamayan platform başarısızlık sayılmaz
+  youtube: active
+  instagram: disabled         # Meta hesabı 30.11.2026'da kapattı
 chars_per_second: 16.0        # ölçüm: edge-tts Ahmet +14%, sessizlik kırpılmış (840 kr = 52 sn)
 categories:
   - gizem_cozulmemis           # gizemli olaylar, çözülememiş vakalar

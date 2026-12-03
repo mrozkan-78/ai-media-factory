@@ -83,14 +83,14 @@ def followers(platform, count):
 def latest_rows(c, since=None, until=None):
     """Her (video, platform) için en son istatistik + video bilgisi."""
     q = """SELECT s.video_id, s.platform, s.views, s.likes, s.comments, s.shares, s.saves, s.avg_view_s, s.retention,
-                  s.swipe_away_pct, v.duration_s, v.category, v.title, p.published_at
+                  s.swipe_away_pct, v.duration_s, v.category, v.title, p.published_at, s.captured_at
            FROM stats s
            JOIN (SELECT video_id, platform, MAX(captured_at) m FROM stats GROUP BY video_id, platform) t
              ON t.video_id=s.video_id AND t.platform=s.platform AND t.m=s.captured_at
            JOIN videos v ON v.id=s.video_id
            LEFT JOIN posts p ON p.video_id=s.video_id AND p.platform=s.platform"""
     rows = [dict(zip(["id", "platform", "views", "likes", "comments", "shares", "saves", "avg_view_s", "view_pct",
-                      "swipe", "duration", "category", "title", "published"], r)) for r in c.execute(q)]
+                      "swipe", "duration", "category", "title", "published", "captured"], r)) for r in c.execute(q)]
     for r in rows:
         if r["view_pct"] is None and r["avg_view_s"] and r["duration"]:
             r["view_pct"] = round(100 * r["avg_view_s"] / r["duration"], 1)  # Instagram: süreden hesapla
@@ -179,29 +179,81 @@ def write_report(kind, end: date, days: int):
     lines += ["", "## Kategori sıralaması (izlenme × izlenme %)"]
     lines += [f"- {k}: skor {v} ({n} kayıt)" for k, v, n in category_rank(rows)] or ["- veri yok"]
     lines += ["", f"## Öneri", f"- Hedef süre: **{tgt} sn** — {why}"]
+    verdict = None
     if kind == "monthly":
-        lines += ["", "## Başarı ölçütleri (config/content_rules.yaml → monthly_success)"]
-        ms = RULES["monthly_success"]
-        checks = []
-        for pf in ("youtube", "instagram"):
-            v = mean(r["views"] for r in rows if r["platform"] == pf)
-            checks.append((f"{pf} ort. izlenme/video ≥ {ms['avg_views_per_video']}", v is not None and v >= ms["avg_views_per_video"], v))
-        pct = mean(r["view_pct"] for r in rows)
-        checks.append((f"ort. izlenme % ≥ {ms['avg_view_pct']}", pct is not None and pct >= ms["avg_view_pct"], pct))
-        tot = sum((follower_delta(c, pf, s, e)[0] or 0) for pf in ("youtube", "instagram"))
-        checks.append((f"toplam takipçi ≥ {ms['followers_total']}", tot >= ms["followers_total"], tot))
-        for name, ok, val in checks:
-            lines.append(f"- {'✅' if ok else '❌'} {name} (gerçekleşen: {fmt(val)})")
-        passed = sum(ok for _, ok, _ in checks)
-        verdict = "TUTTU" if passed >= len(checks) - 1 else "TUTMADI"
-        lines += ["", f"**Sonuç: konsept {verdict}** ({passed}/{len(checks)} ölçüt). "
-                  + ("Mevcut konseple devam." if verdict == "TUTTU" else
-                     "Viral video/kanal analizi yapılıp gelecek ayın konsepti revize edilecek.")]
+        verdict = evaluate_month(c, rows, s, e)
+        lines += ["", "## Başarı ölçütleri (config/content_rules.yaml → monthly_success)",
+                  f"Etkin platformlar: {', '.join(verdict['active_platforms'])} · devre dışı (değerlendirilmez): "
+                  f"{', '.join(verdict['disabled_platforms']) or '—'}",
+                  f"Ölçülmüş video: {verdict['measured_videos']} (gerekli ≥ {verdict['min_measured_videos']}; "
+                  f"yayından ≥ {RULES['monthly_success'].get('min_hours_after_publish', 20)} sa sonra ölçülmüş)"]
+        icon = {"ok": "✅", "fail": "❌", "nodata": "⚪ VERİ YOK —"}
+        for ch in verdict["checks"]:
+            lines.append(f"- {icon[ch['status']]} {ch['name']} (gerçekleşen: {fmt(ch['value'])})")
+        lines += ["", f"**Sonuç: {verdict['verdict']}** — {verdict['reason']}"]
     out = ROOT / "reports" / kind / f"{e}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if verdict is not None:  # strateji adımı bu dosyayı okur
+        import json
+        out.with_suffix(".json").write_text(json.dumps(verdict, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out)
     return out
+
+
+def active_platforms():
+    pf = RULES.get("platforms", {"youtube": "active"})
+    return [k for k, v in pf.items() if v == "active"], [k for k, v in pf.items() if v != "active"]
+
+
+def measured(rows, active):
+    """Değerlendirmeye uygun ölçümler: etkin platform, yayın tarihi var, yayından ≥ N saat sonra ölçülmüş, tutma verisi var."""
+    h = RULES["monthly_success"].get("min_hours_after_publish", 20)
+    out = []
+    for r in rows:
+        if r["platform"] not in active or not r["published"] or not r["captured"] or r["views"] is None:
+            continue
+        if (datetime.fromisoformat(r["captured"]) - datetime.fromisoformat(r["published"])).total_seconds() < h * 3600:
+            continue
+        if r["view_pct"] is None and r["swipe"] is None:
+            continue
+        out.append(r)
+    return out
+
+
+def evaluate_month(c, rows, s, e):
+    """Aylık hüküm: TUTTU / TUTMADI / YETERSİZ VERİ. Kapalı ya da verisi olmayan platform başarısızlık sayılmaz."""
+    ms = RULES["monthly_success"]
+    active, disabled = active_platforms()
+    m = measured(rows, active)
+    checks = []
+    for pf in active:
+        v = mean(r["views"] for r in m if r["platform"] == pf)
+        checks.append({"name": f"{pf} ort. izlenme/video ≥ {ms['avg_views_per_video']}", "value": v,
+                       "status": "nodata" if v is None else ("ok" if v >= ms["avg_views_per_video"] else "fail")})
+    pct = mean(r["view_pct"] for r in m)
+    checks.append({"name": f"ort. izlenme % ≥ {ms['avg_view_pct']}", "value": pct,
+                   "status": "nodata" if pct is None else ("ok" if pct >= ms["avg_view_pct"] else "fail")})
+    fol = [follower_delta(c, pf, s, e)[0] for pf in active]
+    tot = None if all(x is None for x in fol) else sum(x or 0 for x in fol)
+    checks.append({"name": f"toplam takipçi ≥ {ms['followers_total']}", "value": tot,
+                   "status": "nodata" if tot is None else ("ok" if tot >= ms["followers_total"] else "fail")})
+    ev = [ch for ch in checks if ch["status"] != "nodata"]
+    fails = sum(ch["status"] == "fail" for ch in ev)
+    need = ms.get("min_measured_videos", 15)
+    res = {"period": [s, e], "active_platforms": active, "disabled_platforms": disabled,
+           "measured_videos": len({r["id"] for r in m}), "min_measured_videos": need, "checks": checks}
+    if res["measured_videos"] < need:
+        res.update(verdict="YETERSİZ VERİ", reason=f"{res['measured_videos']} ölçülmüş video < {need}. "
+                   "Strateji DEĞİŞTİRİLMEZ; veri toplanmaya devam edilir.")
+    elif len(ev) < 2:
+        res.update(verdict="YETERSİZ VERİ", reason=f"yalnızca {len(ev)} ölçüt değerlendirilebildi. Strateji DEĞİŞTİRİLMEZ.")
+    elif fails <= ms.get("max_failed_criteria", 1):
+        res.update(verdict="TUTTU", reason=f"{len(ev) - fails}/{len(ev)} ölçüt tuttu. Mevcut konseple devam; ağırlıklar veriyle ince ayarlanır.")
+    else:
+        res.update(verdict="TUTMADI", reason=f"{len(ev) - fails}/{len(ev)} ölçüt tuttu. Ağırlıklar veriyle güncellenir; "
+                   "ek olarak viral içerik analiziyle konsept revizyonu önerilir (kullanıcıya sunulur).")
+    return res
 
 
 def insights():
@@ -209,7 +261,15 @@ def insights():
     rows = latest_rows(c)
     print("\n".join(platform_table(rows)))
     tgt, why = recommend(rows)
+    import strategy  # 4.12.2026: aktif aylık stratejinin süre aralığı uygulanır
+    s, src = strategy.load()
+    if s["version"] >= 1:
+        lo, hi = s["duration"]["min"], s["duration"]["max"]
+        t2 = int(max(lo, min(hi, tgt)))
+        why += f" | STRATEJİ {src}: aralık {lo}–{hi} sn, aylık hedef {s['duration']['target']} sn" + (f" → {tgt}→{t2}" if t2 != tgt else "")
+        tgt = t2
     print(f"ÖNERİLEN SÜRE: {tgt} sn — {why}")
+    print("STRATEJİ:", src)
     print("KATEGORİ:", ", ".join(f"{k}({v})" for k, v, _ in category_rank(rows)) or "veri yok")
 
 
