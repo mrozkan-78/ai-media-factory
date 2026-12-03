@@ -1,0 +1,1 @@
+Tüm efektler scripts/sound_design.py ile sentezlendi. Özgün, telifsiz.

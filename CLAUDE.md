@@ -1,0 +1,56 @@
+# AI-Media-Factory
+
+Türkçe kısa video (YouTube Shorts; Instagram 30.11.2026'dan beri devre dışı) üretim hattı — kanal "Gizemli Videolar by AI" (@gizemlivideolarbyai).
+Windows 11, Python venv: `.venv\Scripts\python.exe`. Amaç: düzenli, kaliteli üretimle büyümek.
+
+## Günlük otomasyon (kullanıcının açık talimatları, 30.11.2026; zaman planı 3.12.2026)
+- `gizemli-gunluk-uretim` (~19:00): 19:00–19:10 YouTube istatistikleri (Chrome bağlı değilse bildirim + 10 dk deneme;
+  veri okunmadan üretime geçilmez, okunamazsa raporda açıkça uyarı) → 19:10'dan itibaren `analytics.py insights` → konu →
+  senaryo → üretim → QC → rapor → `output/approved/<id>` → **hazır olunca (~20:00) YouTube'a kendisi yükler** → `output/published/`.
+  01:00'den sonra üretim yok; o günün videosu varsa üretmez.
+- `gizemli-21-yayin` (~21:00): YEDEK — bugünün videosu yayınlanmamışsa approved'daki QC'li videoyu YouTube'a yükler; yayınlanmışsa hiçbir şey yapmaz.
+- FORMAT ROTASYONU (3.12.2026, kullanıcı kararı): ses/font/renk/altyazı/geçiş/renk tonu/müzik her videoda değil,
+  `rotate_every` (3) videoda bir değişir; seçim ve emeklilik izleyici verisine göre, iyi paketten otomatik varyant türetilir.
+  `scripts/style_manager.py` (assign/review/report/next), paketler `config/styles.yaml`, durum `config/style_state.json`.
+  Sesler yalnızca doğal nöral (Ahmet/Emel); robotik ses yok. Fontlar yalnızca OFL. Marka kimliği (kanal adı, YZ etiketi) sabit.
+- ANLATI FORMATI (3.12.2026, kullanıcı kararı — tekdüze şablonu kaldırmak için): iskelet her videoda değişir.
+  Senaryodan ÖNCE `scripts/format_manager.py pick <id>` (6 format, `config/formats.yaml`, durum `config/format_state.json`);
+  `scripts/script_lint.py` son 3 yayınla aynı grafik dizisini, aynı finali/kapanış etiketini, kalıp YZ prompt'larını,
+  hareket yığılmasını reddeder (run_pipeline çalıştırır). 2.5D paralaks: `scripts/motion.py` (yerel Depth-Anything V2, ücretsiz).
+  Ücretli medya (fal/Runway) KULLANILMAZ — kullanıcı kredi/plan kararı verene kadar.
+- Chrome'da iki Google hesabı var: Studio "Bayram Özkan" kanalında açılırsa youtube.com hesap menüsü → "Hesap değiştir" →
+  "Gizemli Videolar by AI" (UCeBWzxOLn7MrE6Fq9OCRzOw). Video analizi: `studio.youtube.com/video/<ID>/analytics/hub_engagement`.
+- **Yayın için kullanıcı onayı beklenmez** (kullanıcı kararı). Senaryo onayı da beklenmez. Onayın yerini kalite kuralları,
+  QC (23 madde) ve veri analizi alır. QC'den geçmeyen / yarım video asla yayınlanmaz. Kullanıcı yalnızca yayını kontrol eder.
+- Pazar günleri: `analytics.py weekly` + yorumlu haftalık rapor → kullanıcıya bildirim.
+- 30 günde bir (ilk: 2026-12-30): `analytics.py monthly` başarı ölçütleri (config/content_rules.yaml → monthly_success).
+  TUTMAZSA: kullanıcının göndereceği viral video/hesaplar + o ayın viral içerikleri analiz edilir, gelecek ayın konsepti
+  revize edilir (plan kullanıcıya sunulur).
+- Elle istek gelirse aynı akış bu oturumda da uygulanır. Yayınlanan: `output/published/`; veriler `analytics/performance.db`.
+
+## Instagram (1.12.2026)
+- @gizemlivideolarbyai Instagram hesabı Meta tarafından 30.11.2026'da kalıcı kapatıldı (topluluk standartları; itiraz reddedildi).
+  Instagram yayını/istatistiği DEVRE DIŞI; yeni hesap açılmaz. Yalnızca YouTube. Takip/beğeni/yorum otomasyonu yapılmaz.
+
+## Kesin kurallar (kullanıcının en baştaki talimatları — UNUTMA)
+- Süre: en az 45 sn, en fazla 90 sn; hedef süre her gün `analytics.py insights` önerisinden (izleyici tutma verisine göre).
+- Hikâye yapısı: kanca (1-3 sn) → bağlam (ne/nerede/ne zaman/neden önemli) → gelişme (neden-sonuç) → final (çıkarım/soru).
+- Uydurma bilgi yok; her iddia ≥2 bağımsız kaynak; tek kaynaklı/kanıtlanmamış iddia "iddiaya göre/kanıtlanamadı" diye sunulur.
+  Abartılı/yanıltıcı başlık yok. Gerçek olmayanı gerçekmiş gibi sunma yok.
+- Görseller: sahne sahne plan; YZ sahneleri + grafik/harita/şema + lisansı doğrulanmış arşiv. Aynı görsel tekrar edilmez.
+  Gerçek kişilerin yüzü YZ ile üretilmez. YZ sahnelerinde "TEMSİLÎ GÖRSEL · YZ"; platformlarda YZ beyanı her zaman açık.
+- Lisans: PD/CC0/CC BY/CC BY-SA (NC/ND yok); atıf `credits.json` + `metadata.txt`. YZ: SDXL (OpenRAIL++).
+- Ücretli servis/abonelik/API kullanıcı onayı olmadan YOK. Şifre girme, CAPTCHA çözme yok. `.env` okunmaz/yazdırılmaz.
+- Başarısızlık gizlenmez; okunamayan metrik tahminle doldurulmaz; test edilmeyen şey "çalışıyor" denmez.
+- Ayarlar: `config/settings.yaml`, `config/content_rules.yaml`. Varsayılan ("klasik") marka: lacivert `#0B1220`, amber `#FFB000`, Montserrat; diğer paketler `config/styles.yaml`.
+
+## Akış ve araçlar
+1. Konu + kaynak → skill `research-topic` → `research/sources/<id>.md`
+2. Senaryo + sahne planı → skill `write-script` → `output/drafts/<id>/script.json` (version 2)
+3. Üretim → skill `produce-video`: `generate_images.py` (SDXL, GPU) → `run_pipeline.py` (ses, arşiv, montaj, QC, <10 MB kopya)
+4. Yayın + istatistik → skill `publish-video`
+
+## Verimlilik
+- Deterministik işler Python'da; model yalnızca konu, kaynak, senaryo, sahne planı, görsel seçimi ve rapor yorumu için.
+- Çıktıları kısalt (`| tail`, `grep`). Görsel kontrol: tek kontak sayfası (ffmpeg `tile` / Pillow), küçük boyutta.
+- Render önbellekli (`render/clipNN_*`); grafik kodu değişirse `render_v2.py <proje> --gfx`. Klasör taşımadan önce proje köküne `cd`.

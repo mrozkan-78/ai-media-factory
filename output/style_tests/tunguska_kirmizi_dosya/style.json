@@ -1,0 +1,42 @@
+{
+  "id": "kirmizi_dosya",
+  "name": "Kırmızı dosya — siyah/kırmızı, dar başlık, Emel (kadın)",
+  "voice": {
+    "voice": "tr-TR-EmelNeural",
+    "rate": "+5%",
+    "pitch": "-3Hz"
+  },
+  "fonts": {
+    "display": "Anton-Regular.ttf",
+    "bold": "BarlowCondensed-ExtraBold.ttf",
+    "semi": "BarlowCondensed-SemiBold.ttf",
+    "sub": "Anton-Regular.ttf",
+    "sub_size": 86,
+    "gfx_scale": 1.08
+  },
+  "palette": {
+    "bg": "#111115",
+    "bg2": "#34343F",
+    "land": "#26262E",
+    "land_edge": "#44444F",
+    "accent": "#FF3B30",
+    "text": "#F4F4F6",
+    "grey": "#9A9AA6"
+  },
+  "subs": {
+    "mode": "outline",
+    "case": "upper",
+    "anim": "slide",
+    "words": 2,
+    "margin_v": 520
+  },
+  "transitions": {
+    "normal": "hblur",
+    "chapter": "zoomin",
+    "frames": 7
+  },
+  "grade": "punch",
+  "music": "epik",
+  "bar": "bottom",
+  "chapter_pos": "topcenter"
+}

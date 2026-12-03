@@ -1,0 +1,111 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,6,3,2,80,80,420,1
+Style: Chapter,Montserrat Bold,36,&H0000B0FF&,&H00FFFFFF,&H40201A0B,&H40201A0B,0,0,0,0,100,100,2,0,3,14,0,7,48,48,92,1
+Style: AiTag,Montserrat SemiBold,22,&H40FFFFFF,&H00FFFFFF,&H70000000,&H70000000,0,0,0,0,100,100,1,0,3,8,0,9,40,40,100,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.15,0:00:13.68,Chapter,,0,0,0,,{\fad(180,120)}1859 · TELGRAF ÇAĞI
+Dialogue: 2,0:00:13.83,0:00:27.23,Chapter,,0,0,0,,{\fad(180,120)}1 EYLÜL 1859 · İNGİLTERE
+Dialogue: 2,0:00:27.38,0:00:35.84,Chapter,,0,0,0,,{\fad(180,120)}2 EYLÜL 1859 · DÜNYA
+Dialogue: 2,0:00:35.99,0:00:46.78,Chapter,,0,0,0,,{\fad(180,120)}TELGRAF HATLARI
+Dialogue: 2,0:00:46.93,0:00:52.68,Chapter,,0,0,0,,{\fad(180,120)}BOSTON → PORTLAND
+Dialogue: 2,0:00:52.83,0:00:59.41,Chapter,,0,0,0,,{\fad(180,120)}UZAY HAVASI
+Dialogue: 2,0:00:59.56,0:01:08.94,Chapter,,0,0,0,,{\fad(180,120)}13 MART 1989 · QUEBEC
+Dialogue: 2,0:01:09.09,0:01:14.08,Chapter,,0,0,0,,{\fad(180,120)}23 TEMMUZ 2012
+Dialogue: 2,0:01:14.24,0:01:19.95,Chapter,,0,0,0,,{\fad(180,120)}BUGÜN
+Dialogue: 2,0:00:00.20,0:00:03.49,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:03.69,0:00:06.99,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:07.19,0:00:09.90,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:17.22,0:00:19.10,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:24.41,0:00:27.23,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:30.35,0:00:32.24,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:34.41,0:00:35.84,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:41.92,0:00:44.25,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:44.45,0:00:46.78,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:50.31,0:00:52.68,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:52.88,0:00:56.04,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:01:02.58,0:01:05.36,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:01:14.28,0:01:17.02,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 1,0:00:00.04,0:00:01.50,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}BOSTON'DA{\c&H00FFFFFF&} BİR TELGRAF
+Dialogue: 1,0:00:01.50,0:00:02.10,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}MEMURU,
+Dialogue: 1,0:00:02.10,0:00:03.03,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}PİLLERİ{\c&H00FFFFFF&} SÖKÜLMÜŞ BİR
+Dialogue: 1,0:00:03.03,0:00:04.50,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}MAKİNEYLE MESAJ GÖNDERDİ.
+Dialogue: 1,0:00:04.50,0:00:05.52,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}TELDEKİ AKIMI BİR
+Dialogue: 1,0:00:05.52,0:00:07.07,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}GÜNEŞ{\c&H00FFFFFF&} {\c&H0000B0FF&}FIRTINASI{\c&H00FFFFFF&} YARATIYORDU.
+Dialogue: 1,0:00:07.03,0:00:08.47,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}O YILLARDA {\c&H0000B0FF&}TELGRAF,{\c&H00FFFFFF&}
+Dialogue: 1,0:00:08.47,0:00:10.03,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DÜNYANIN {\c&H0000B0FF&}İNTERNETİ{\c&H00FFFFFF&} GİBİYDİ.
+Dialogue: 1,0:00:10.03,0:00:11.23,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ŞEHİRLERİ BAĞLAYAN UZUN
+Dialogue: 1,0:00:11.23,0:00:11.78,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}TELLER,
+Dialogue: 1,0:00:11.78,0:00:12.99,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}HABERLERİ {\c&H0000B0FF&}DAKİKALAR{\c&H00FFFFFF&} İÇİNDE
+Dialogue: 1,0:00:12.99,0:00:13.76,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}TAŞIYORDU.
+Dialogue: 1,0:00:13.72,0:00:15.96,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}1{\c&H00FFFFFF&} {\c&H0000B0FF&}EYLÜL{\c&H00FFFFFF&} {\c&H0000B0FF&}1859.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:15.96,0:00:17.40,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}İNGİLİZ ASTRONOM RİCHARD
+Dialogue: 1,0:00:17.40,0:00:18.09,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}CARRİNGTON,{\c&H00FFFFFF&}
+Dialogue: 1,0:00:18.09,0:00:19.58,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÜNEŞ LEKELERİNİ ÇİZERKEN
+Dialogue: 1,0:00:19.58,0:00:20.48,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}İKİ{\c&H00FFFFFF&} GÖZ KAMAŞTIRICI
+Dialogue: 1,0:00:20.48,0:00:21.27,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}IŞIK GÖRDÜ.
+Dialogue: 1,0:00:21.23,0:00:21.56,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BU,
+Dialogue: 1,0:00:21.56,0:00:22.76,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÖZLEMLENEN {\c&H0000B0FF&}İLK{\c&H00FFFFFF&} {\c&H0000B0FF&}GÜNEŞ{\c&H00FFFFFF&}
+Dialogue: 1,0:00:22.76,0:00:23.63,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}PATLAMASIYDI.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:23.63,0:00:24.35,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÜNEŞ,
+Dialogue: 1,0:00:24.35,0:00:25.66,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}MİLYARLARCA{\c&H00FFFFFF&} {\c&H0000B0FF&}TON{\c&H00FFFFFF&} ELEKTRİK
+Dialogue: 1,0:00:25.66,0:00:26.48,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YÜKLÜ GAZI UZAYA
+Dialogue: 1,0:00:26.48,0:00:27.31,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}FIRLATMIŞTI.
+Dialogue: 1,0:00:27.27,0:00:28.34,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BU DEV BULUT,
+Dialogue: 1,0:00:28.34,0:00:29.49,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}NORMALDE {\c&H0000B0FF&}GÜNLER{\c&H00FFFFFF&} SÜREN
+Dialogue: 1,0:00:29.49,0:00:30.39,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YOLU YAKLAŞIK {\c&H0000B0FF&}ON{\c&H00FFFFFF&}
+Dialogue: 1,0:00:30.39,0:00:31.19,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}YEDİ{\c&H00FFFFFF&} {\c&H0000B0FF&}SAATTE{\c&H00FFFFFF&} ALDI
+Dialogue: 1,0:00:31.19,0:00:32.32,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}VE DÜNYA'YA {\c&H0000B0FF&}ÇARPTI.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:32.28,0:00:33.72,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KUTUP IŞIKLARI {\c&H0000B0FF&}KÜBA'DAN,{\c&H00FFFFFF&}
+Dialogue: 1,0:00:33.72,0:00:34.70,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}HATTA EKVATORA YAKIN
+Dialogue: 1,0:00:34.70,0:00:35.92,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}KOLOMBİYA'DAN{\c&H00FFFFFF&} GÖRÜLDÜ.
+Dialogue: 1,0:00:35.88,0:00:36.78,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}AMA ASIL ETKİ
+Dialogue: 1,0:00:36.78,0:00:37.56,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}GÖRÜNMEZDİ:{\c&H00FFFFFF&}
+Dialogue: 1,0:00:37.56,0:00:39.25,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}MANYETİK ALANDAKİ SARSINTI,
+Dialogue: 1,0:00:39.25,0:00:40.43,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}UZUN TELGRAF TELLERİNDE
+Dialogue: 1,0:00:40.43,0:00:41.80,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÜÇLÜ {\c&H0000B0FF&}AKIMLAR{\c&H00FFFFFF&} OLUŞTURDU.
+Dialogue: 1,0:00:41.76,0:00:42.88,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}HATLAR {\c&H0000B0FF&}ÇÖKTÜ,{\c&H00FFFFFF&}
+Dialogue: 1,0:00:42.88,0:00:44.22,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}MAKİNELERDEN {\c&H0000B0FF&}KIVILCIMLAR{\c&H00FFFFFF&}
+Dialogue: 1,0:00:44.22,0:00:44.80,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇIKTI,
+Dialogue: 1,0:00:44.80,0:00:46.21,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BAZI OPERATÖRLERİ {\c&H0000B0FF&}ELEKTRİK{\c&H00FFFFFF&}
+Dialogue: 1,0:00:46.21,0:00:46.86,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}ÇARPTI.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:46.82,0:00:48.12,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}BOSTON{\c&H00FFFFFF&} VE {\c&H0000B0FF&}PORTLAND{\c&H00FFFFFF&}
+Dialogue: 1,0:00:48.12,0:00:49.21,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ARASINDAKİ OPERATÖRLER
+Dialogue: 1,0:00:49.21,0:00:50.26,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}İSE {\c&H0000B0FF&}PİLLERİ{\c&H00FFFFFF&} SÖKÜP
+Dialogue: 1,0:00:50.26,0:00:51.03,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}İKİ{\c&H00FFFFFF&} {\c&H0000B0FF&}SAAT{\c&H00FFFFFF&} BOYUNCA
+Dialogue: 1,0:00:51.03,0:00:51.94,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YALNIZCA BU AKIMLA
+Dialogue: 1,0:00:51.94,0:00:52.76,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}HABERLEŞTİ.
+Dialogue: 1,0:00:52.72,0:00:53.56,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}CARRİNGTON,
+Dialogue: 1,0:00:53.56,0:00:54.63,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÜNEŞ'TEKİ PATLAMAYLA
+Dialogue: 1,0:00:54.63,0:00:55.61,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BU FIRTINA ARASINDA
+Dialogue: 1,0:00:55.61,0:00:56.62,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR {\c&H0000B0FF&}BAĞ{\c&H00FFFFFF&} OLABİLECEĞİNDEN
+Dialogue: 1,0:00:56.62,0:00:57.34,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ŞÜPHELENDİ.
+Dialogue: 1,0:00:57.34,0:00:58.48,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BUGÜN BUNA {\c&H0000B0FF&}UZAY{\c&H00FFFFFF&}
+Dialogue: 1,0:00:58.48,0:00:59.49,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}HAVASI{\c&H00FFFFFF&} DİYORUZ.
+Dialogue: 1,0:00:59.45,0:01:01.05,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}TEHLİKE GEÇMİŞTE KALMADI.
+Dialogue: 1,0:01:01.05,0:01:03.04,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}1989'DA{\c&H00FFFFFF&} DAHA ZAYIF
+Dialogue: 1,0:01:03.04,0:01:03.83,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR FIRTINA,
+Dialogue: 1,0:01:03.83,0:01:05.04,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KANADA'DA {\c&H0000B0FF&}QUEBEC'İN{\c&H00FFFFFF&} ELEKTRİK
+Dialogue: 1,0:01:05.04,0:01:06.49,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ŞEBEKESİNİ {\c&H0000B0FF&}DOKSAN{\c&H00FFFFFF&} {\c&H0000B0FF&}SANİYEDE{\c&H00FFFFFF&}
+Dialogue: 1,0:01:06.49,0:01:07.20,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇÖKERTTİ;
+Dialogue: 1,0:01:07.20,0:01:07.95,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}ALTI{\c&H00FFFFFF&} {\c&H0000B0FF&}MİLYON{\c&H00FFFFFF&} KİŞİ
+Dialogue: 1,0:01:07.95,0:01:09.02,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KARANLIKTA KALDI.
+Dialogue: 1,0:01:08.98,0:01:10.59,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}2012'DE{\c&H00FFFFFF&} İSE {\c&H0000B0FF&}CARRİNGTON{\c&H00FFFFFF&}
+Dialogue: 1,0:01:10.59,0:01:11.86,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BÜYÜKLÜĞÜNDE {\c&H0000B0FF&}BİR{\c&H00FFFFFF&} FIRTINA,
+Dialogue: 1,0:01:11.86,0:01:12.88,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DÜNYA'YI YAKLAŞIK {\c&H0000B0FF&}BİR{\c&H00FFFFFF&}
+Dialogue: 1,0:01:12.88,0:01:14.17,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}HAFTA{\c&H00FFFFFF&} FARKLA ISKALADI.
+Dialogue: 1,0:01:14.12,0:01:15.87,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BUGÜN HAYATIMIZ TELGRAFTAN
+Dialogue: 1,0:01:15.87,0:01:16.76,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇOK DAHA FAZLASINA
+Dialogue: 1,0:01:16.76,0:01:17.26,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BAĞLI.
+Dialogue: 1,0:01:17.26,0:01:18.24,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SENCE DÜNYA YENİ
+Dialogue: 1,0:01:18.24,0:01:19.44,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR CARRİNGTON FIRTINASINA
+Dialogue: 1,0:01:19.44,0:01:20.03,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}HAZIR{\c&H00FFFFFF&} {\c&H0000B0FF&}MI?{\c&H00FFFFFF&}

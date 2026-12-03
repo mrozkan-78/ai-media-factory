@@ -1,0 +1,102 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,6,3,2,80,80,420,1
+Style: Chapter,Montserrat Bold,36,&H0000B0FF&,&H00FFFFFF,&H40201A0B,&H40201A0B,0,0,0,0,100,100,2,0,3,14,0,7,48,48,92,1
+Style: AiTag,Montserrat SemiBold,22,&H40FFFFFF,&H00FFFFFF,&H70000000,&H70000000,0,0,0,0,100,100,1,0,3,8,0,9,40,40,100,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.15,0:00:06.76,Chapter,,0,0,0,,{\fad(180,120)}ÇÖZÜLEMEYEN KİTAP
+Dialogue: 2,0:00:06.91,0:00:13.93,Chapter,,0,0,0,,{\fad(180,120)}VOYNICH EL YAZMASI
+Dialogue: 2,0:00:14.08,0:00:25.52,Chapter,,0,0,0,,{\fad(180,120)}1912 · ROMA
+Dialogue: 2,0:00:25.67,0:00:39.78,Chapter,,0,0,0,,{\fad(180,120)}KARBON TESTİ
+Dialogue: 2,0:00:39.93,0:00:49.45,Chapter,,0,0,0,,{\fad(180,120)}PRAG · BİR İDDİA
+Dialogue: 2,0:00:49.60,0:00:58.08,Chapter,,0,0,0,,{\fad(180,120)}ŞİFRE ÇÖZÜCÜLER
+Dialogue: 2,0:00:58.23,0:01:08.58,Chapter,,0,0,0,,{\fad(180,120)}DİL Mİ, ALDATMACA MI?
+Dialogue: 2,0:01:08.73,0:01:14.64,Chapter,,0,0,0,,{\fad(180,120)}SENCE?
+Dialogue: 2,0:00:02.45,0:00:04.50,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:25.72,0:00:29.33,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:34.86,0:00:37.22,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:39.98,0:00:42.90,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:43.10,0:00:46.02,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:49.65,0:00:52.33,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:01:05.87,0:01:08.58,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 1,0:00:00.04,0:00:00.86,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}ALTI{\c&H00FFFFFF&} {\c&H0000B0FF&}YÜZ{\c&H00FFFFFF&} {\c&H0000B0FF&}YILDIR{\c&H00FFFFFF&}
+Dialogue: 1,0:00:00.86,0:00:01.89,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KİMSENİN {\c&H0000B0FF&}OKUYAMADIĞI{\c&H00FFFFFF&}
+Dialogue: 1,0:00:01.89,0:00:02.76,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR KİTAP VAR.
+Dialogue: 1,0:00:02.76,0:00:03.90,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DÜNYANIN EN İYİ
+Dialogue: 1,0:00:03.90,0:00:04.98,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ŞİFRE ÇÖZÜCÜLERİ BİLE
+Dialogue: 1,0:00:04.98,0:00:06.16,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BU SAYFALAR KARŞISINDA
+Dialogue: 1,0:00:06.16,0:00:06.84,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}PES{\c&H00FFFFFF&} {\c&H0000B0FF&}ETTİ.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:06.80,0:00:07.65,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ADI {\c&H0000B0FF&}VOYNİCH{\c&H00FFFFFF&} EL
+Dialogue: 1,0:00:07.65,0:00:08.32,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YAZMASI.
+Dialogue: 1,0:00:08.32,0:00:10.14,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YAKLAŞIK {\c&H0000B0FF&}240{\c&H00FFFFFF&} SAYFA;
+Dialogue: 1,0:00:10.14,0:00:11.27,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}HİÇBİR DİLE BENZEMEYEN
+Dialogue: 1,0:00:11.27,0:00:11.88,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR {\c&H0000B0FF&}ALFABE{\c&H00FFFFFF&} VE
+Dialogue: 1,0:00:11.88,0:00:13.00,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}TANIMLANAMAYAN{\c&H00FFFFFF&} BİTKİLERİN
+Dialogue: 1,0:00:13.00,0:00:14.01,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇİZİMLERİYLE DOLU.
+Dialogue: 1,0:00:13.97,0:00:16.25,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BUGÜN ABD'DEKİ {\c&H0000B0FF&}YALE{\c&H00FFFFFF&}
+Dialogue: 1,0:00:16.25,0:00:17.42,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÜNİVERSİTESİ'NİN NADİR
+Dialogue: 1,0:00:17.42,0:00:18.58,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ESERLER KÜTÜPHANESİNDE
+Dialogue: 1,0:00:18.58,0:00:19.27,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SAKLANIYOR.
+Dialogue: 1,0:00:19.27,0:00:20.44,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ADINI İSE ONU
+Dialogue: 1,0:00:20.44,0:00:22.19,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}1912'DE{\c&H00FFFFFF&} {\c&H0000B0FF&}ROMA{\c&H00FFFFFF&} YAKINLARINDAKİ
+Dialogue: 1,0:00:22.19,0:00:23.43,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR CİZVİT KOLEKSİYONUNDAN
+Dialogue: 1,0:00:23.43,0:00:24.28,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SATIN ALAN SAHAF
+Dialogue: 1,0:00:24.28,0:00:25.60,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}WİLFRİD{\c&H00FFFFFF&} {\c&H0000B0FF&}VOYNİCH'TEN{\c&H00FFFFFF&} ALIYOR.
+Dialogue: 1,0:00:25.56,0:00:26.30,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}PEKİ NE KADAR
+Dialogue: 1,0:00:26.30,0:00:26.80,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ESKİ?
+Dialogue: 1,0:00:26.80,0:00:28.99,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}2009'DA{\c&H00FFFFFF&} ARİZONA ÜNİVERSİTESİ'NDEKİ
+Dialogue: 1,0:00:28.99,0:00:29.95,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİLİM İNSANLARI,
+Dialogue: 1,0:00:29.95,0:00:31.27,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}PARŞÖMENİ {\c&H0000B0FF&}KARBON{\c&H00FFFFFF&} TESTİYLE
+Dialogue: 1,0:00:31.27,0:00:32.27,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}TARİHLENDİRDİ:
+Dialogue: 1,0:00:32.27,0:00:34.20,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}1404{\c&H00FFFFFF&} İLE {\c&H0000B0FF&}1438{\c&H00FFFFFF&}
+Dialogue: 1,0:00:34.20,0:00:34.74,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ARASI.
+Dialogue: 1,0:00:34.70,0:00:35.46,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BU SONUÇ,
+Dialogue: 1,0:00:35.46,0:00:36.52,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KİTABI {\c&H0000B0FF&}13.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:36.52,0:00:37.86,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YÜZYILDA YAŞAMIŞ {\c&H0000B0FF&}ROGER{\c&H00FFFFFF&}
+Dialogue: 1,0:00:37.86,0:00:39.11,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}BACON'IN{\c&H00FFFFFF&} YAZDIĞI TEORİSİNİ
+Dialogue: 1,0:00:39.11,0:00:39.86,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DE {\c&H0000B0FF&}ÇÜRÜTTÜ.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:39.82,0:00:41.01,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KİTABIN İÇİNDEN ÇIKAN
+Dialogue: 1,0:00:41.01,0:00:42.54,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}1665{\c&H00FFFFFF&} TARİHLİ BİR
+Dialogue: 1,0:00:42.54,0:00:43.46,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}MEKTUBA GÖRE,
+Dialogue: 1,0:00:43.46,0:00:44.23,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ONU BİR ZAMANLAR
+Dialogue: 1,0:00:44.23,0:00:45.34,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}İMPARATOR İKİNCİ {\c&H0000B0FF&}RUDOLF{\c&H00FFFFFF&}
+Dialogue: 1,0:00:45.34,0:00:46.31,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}600{\c&H00FFFFFF&} DUKA ALTININA
+Dialogue: 1,0:00:46.31,0:00:47.19,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SATIN ALMIŞTI.
+Dialogue: 1,0:00:47.19,0:00:47.98,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}AMA BU İDDİA
+Dialogue: 1,0:00:47.98,0:00:49.53,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}HİÇBİR ZAMAN {\c&H0000B0FF&}KANITLANAMADI.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:49.49,0:00:50.81,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ASIL GİZEM YAZIDA.
+Dialogue: 1,0:00:50.81,0:00:52.11,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}İKİNCİ DÜNYA SAVAŞI'NIN
+Dialogue: 1,0:00:52.11,0:00:53.16,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÜNLÜ ŞİFRE ÇÖZÜCÜLERİ
+Dialogue: 1,0:00:53.16,0:00:54.19,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}WİLLİAM VE ELİZEBETH
+Dialogue: 1,0:00:54.19,0:00:55.22,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}FRİEDMAN{\c&H00FFFFFF&} DAHİL PEK
+Dialogue: 1,0:00:55.22,0:00:55.93,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇOK UZMAN METNİ
+Dialogue: 1,0:00:55.93,0:00:56.95,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇÖZMEYE ÇALIŞTI.
+Dialogue: 1,0:00:56.95,0:00:58.16,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}KİMSE{\c&H00FFFFFF&} {\c&H0000B0FF&}BAŞARAMADI.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:58.12,0:00:59.42,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}2013'TE{\c&H00FFFFFF&} YAPILAN BİR
+Dialogue: 1,0:00:59.42,0:01:00.73,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}İSTATİSTİK ÇALIŞMASI,
+Dialogue: 1,0:01:00.73,0:01:01.85,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KELİMELERİN {\c&H0000B0FF&}GERÇEK{\c&H00FFFFFF&} BİR
+Dialogue: 1,0:01:01.85,0:01:02.74,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}DİLDEKİ{\c&H00FFFFFF&} GİBİ DÜZENLİ
+Dialogue: 1,0:01:02.74,0:01:03.67,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KALIPLAR OLUŞTURDUĞUNU
+Dialogue: 1,0:01:03.67,0:01:04.37,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÖSTERDİ.
+Dialogue: 1,0:01:04.37,0:01:05.68,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BAŞKA ARAŞTIRMACILAR
+Dialogue: 1,0:01:05.68,0:01:06.69,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}İSE BUNUN USTACA
+Dialogue: 1,0:01:06.69,0:01:07.96,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR {\c&H0000B0FF&}ALDATMACA{\c&H00FFFFFF&} OLABİLECEĞİNİ
+Dialogue: 1,0:01:07.96,0:01:08.66,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SAVUNUYOR.
+Dialogue: 1,0:01:08.62,0:01:09.71,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİLİNMEYEN BİR {\c&H0000B0FF&}DİL{\c&H00FFFFFF&}
+Dialogue: 1,0:01:09.71,0:01:10.05,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}Mİ,
+Dialogue: 1,0:01:10.05,0:01:11.11,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇÖZÜLEMEYEN BİR {\c&H0000B0FF&}ŞİFRE{\c&H00FFFFFF&}
+Dialogue: 1,0:01:11.11,0:01:11.40,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}Mİ,
+Dialogue: 1,0:01:11.40,0:01:12.17,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YOKSA ALTI YÜZ
+Dialogue: 1,0:01:12.17,0:01:12.83,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YILLIK BİR {\c&H0000B0FF&}ŞAKA{\c&H00FFFFFF&}
+Dialogue: 1,0:01:12.83,0:01:13.15,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}MI?
+Dialogue: 1,0:01:13.15,0:01:14.33,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SENCE VOYNİCH'İN {\c&H0000B0FF&}SIRRI{\c&H00FFFFFF&}
+Dialogue: 1,0:01:14.33,0:01:14.72,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}NE?

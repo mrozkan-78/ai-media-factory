@@ -1,0 +1,307 @@
+{
+ "id": "2026-12-02_phaistos_diski",
+ "version": 2,
+ "category": "gizem_cozulmemis",
+ "topic": "Phaistos Diski",
+ "title": "3.500 Yıllık Diskteki Yazıyı Kimse Okuyamıyor: Phaistos Diski",
+ "description": "",
+ "sources_file": "research/sources/2026-12-02_phaistos_diski.md",
+ "ai_style": "cinematic film still, ancient mediterranean, warm golden hour light, teal and amber grade, film grain, realistic, detailed",
+ "ai_style_space": "cinematic film still, dark museum interior, spotlight, shallow depth of field, realistic, detailed",
+ "ai_negative": "text, letters, watermark, logo, signature, caption, frame, border, cartoon, anime, illustration, painting, deformed, extra fingers, bad hands, blurry, lowres, jpeg artifacts, oversaturated, face, portrait, modern clothing, plastic",
+ "segments": [
+  {
+   "text": "Yaklaşık 3.500 yıllık bu kil diskin üzerindeki yazıyı bugün hâlâ kimse okuyamıyor. Üstelik dünyada bir benzeri yok.",
+   "chapter": "ÇÖZÜLEMEDİ",
+   "emph": [
+    "3.500",
+    "kil",
+    "kimse",
+    "okuyamıyor.",
+    "benzeri",
+    "yok."
+   ],
+   "shots": [
+    {
+     "kind": "archive",
+     "title": "File:Phaistos Disc - Side A - 6380 - crop1.jpg",
+     "motion": "push_fast",
+     "sfx": "riser"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Phaistos Disc - Side B - 6381 - crop1.jpg",
+     "motion": "zoom_out"
+    },
+    {
+     "kind": "ai",
+     "id": "s01a",
+     "prompt": "ancient clay disc covered in small stamped symbols lying on dark stone, single beam of light, dust in the air, extreme close-up",
+     "motion": "zoom_in",
+     "pick": 1,
+     "sfx": "impact"
+    }
+   ]
+  },
+  {
+   "text": "1908'de İtalyan arkeolog Luigi Pernier, Girit adasındaki Phaistos sarayının kalıntılarını kazıyordu. Sarayın bir odasında, pişmiş kilden küçük bir disk buldu.",
+   "chapter": "GİRİT, 1908",
+   "emph": [
+    "1908'de",
+    "Luigi",
+    "Pernier,",
+    "Girit",
+    "Phaistos",
+    "disk"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "location_card",
+     "spec": {
+      "title": "1908",
+      "subtitle": "Phaistos, Girit, Yunanistan",
+      "bounds": [
+       19,
+       30,
+       33.5,
+       41.5
+      ],
+      "pin": [
+       24.81,
+       35.05
+      ],
+      "pin_label": "Phaistos"
+     },
+     "w": 0.9,
+     "sfx": "whoosh"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Central courtyard Phaistos palace Crete.jpg",
+     "motion": "pan_right"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Storage Magazines Phaistos Palace.jpg",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "ai",
+     "id": "s02a",
+     "prompt": "archaeologist hands in dusty khaki sleeves brushing soil from a round clay object in an excavation trench, early 1900s, sunlight, close-up on hands",
+     "motion": "push_fast",
+     "pick": 1,
+     "sfx": "note"
+    }
+   ]
+  },
+  {
+   "text": "Diskin iki yüzünde, sarmal halinde dizilmiş iki yüz kırkı aşkın işaret var. Bunların kırk beşi birbirinden farklı. İşaretler elle çizilmemiş; kil pişmeden önce tek tek damgayla basılmış.",
+   "chapter": "DAMGALAR",
+   "emph": [
+    "iki",
+    "yüz",
+    "kırkı",
+    "kırk",
+    "beşi",
+    "elle",
+    "çizilmemiş;",
+    "damgayla"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "stat_cards",
+     "spec": {
+      "title": "PHAISTOS DİSKİ",
+      "items": [
+       [
+        "2",
+        "YAZILI YÜZ"
+       ],
+       [
+        "240+",
+        "İŞARET"
+       ],
+       [
+        "45",
+        "FARKLI İŞARET"
+       ]
+      ]
+     },
+     "w": 1.3,
+     "sfx": "tick"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Phaistos Disc - Heraklion Archaeological Museum by Joy of Museums.jpg",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "ai",
+     "id": "s03a",
+     "prompt": "hand pressing a small carved wooden stamp into soft wet clay, imprint forming, workshop table, oil lamp light, macro close-up",
+     "motion": "push_fast",
+     "pick": 0,
+     "sfx": "impact"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Δίσκος της Φαιστού πλευρά Α 6380.JPG",
+     "motion": "pan_left"
+    }
+   ]
+  },
+  {
+   "text": "Yani biri her işaret için ayrı bir mühür yapmış. Bu yüzden bazı araştırmacılar diski, bilinen en eski baskı örneklerinden biri sayıyor.",
+   "chapter": "İLK BASKI?",
+   "emph": [
+    "ayrı",
+    "mühür",
+    "en",
+    "eski",
+    "baskı"
+   ],
+   "shots": [
+    {
+     "kind": "ai",
+     "id": "s04a",
+     "prompt": "row of small ancient carved clay and wooden seal stamps on a stone shelf, warm side light, shallow depth of field",
+     "motion": "pan_right",
+     "pick": 1,
+     "sfx": "whoosh"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Δίσκος της Φαιστού πλευρά B 6381.JPG",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "graphic",
+     "graphic": "verdict",
+     "spec": {
+      "kicker": "BAZI ARAŞTIRMACILARA GÖRE",
+      "title": "EN ESKİ\nBASKI?",
+      "crossed": false,
+      "verdict": "TARTIŞMALI",
+      "subtitle": "Her işaret için\nayrı bir damga kullanılmış."
+     },
+     "sfx": "impact"
+    }
+   ]
+  },
+  {
+   "text": "Peki neden okunamıyor? Çünkü metin çok kısa ve aynı damgalarla basılmış başka hiçbir yazı bulunamadı. Karşılaştıracak örnek olmadan şifreyi çözmek neredeyse imkânsız.",
+   "chapter": "NEDEN?",
+   "emph": [
+    "neden",
+    "kısa",
+    "başka",
+    "hiçbir",
+    "imkânsız."
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "cause_chain",
+     "spec": {
+      "title": "NEDEN ÇÖZÜLEMİYOR?",
+      "steps": [
+       "Metin çok kısa:\n240 civarı işaret",
+       "Aynı damgalarla\nbaşka yazı yok",
+       "Karşılaştıracak\nörnek yok"
+      ]
+     },
+     "w": 1.4,
+     "sfx": "tick"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Linear A tablet from Zakros, AM Sitia, 258622.jpg",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "ai",
+     "id": "s05a",
+     "prompt": "scholar desk at night covered with sketches of strange symbols, magnifying glass, notebooks, candle, hands holding a pencil, no face",
+     "motion": "pan_left",
+     "pick": 0,
+     "sfx": "wind"
+    }
+   ]
+  },
+  {
+   "text": "2008'de bir uzman, diskin sahte olabileceğini öne sürdü. Yine de arkeologların çoğu onu gerçek kabul ediyor.",
+   "chapter": "SAHTE Mİ?",
+   "emph": [
+    "2008'de",
+    "sahte",
+    "çoğu",
+    "gerçek"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "versus",
+     "spec": {
+      "title": "İKİ GÖRÜŞ",
+      "left": [
+       "GERÇEK",
+       "Arkeologların\nçoğunun görüşü",
+       "Phaistos\nkazısında bulundu"
+      ],
+      "right": [
+       "SAHTE?",
+       "2008'de\nöne sürüldü",
+       "Benzeri olmaması\ngerekçe gösterildi"
+      ]
+     },
+     "w": 1.5,
+     "sfx": "whoosh"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Phaistos Disc - Heraklion Archaeological Museum by Joy of Museums - 2.jpg",
+     "motion": "zoom_out"
+    }
+   ]
+  },
+  {
+   "text": "Bugün Kandiye Arkeoloji Müzesi'nde duran bu disk belki bir dua, belki bir şarkı, belki de bir liste. Sence üzerinde ne yazıyor?",
+   "chapter": "SENCE?",
+   "emph": [
+    "Kandiye",
+    "dua,",
+    "şarkı,",
+    "liste.",
+    "Sence"
+   ],
+   "shots": [
+    {
+     "kind": "archive",
+     "title": "File:Building of the Archaeological Museum of Heraklion, 061381.jpg",
+     "motion": "rise"
+    },
+    {
+     "kind": "ai",
+     "id": "s07a",
+     "prompt": "round ancient clay disc displayed alone in a glass museum case, dark room, dramatic spotlight from above, reflections on glass",
+     "style": "space",
+     "motion": "push_fast",
+     "pick": 1,
+     "sfx": "note"
+    },
+    {
+     "kind": "graphic",
+     "graphic": "end_card",
+     "spec": {
+      "title": "Sence diskte\nne yazıyor?",
+      "subtitle": "Düşünceni yorumlara yaz"
+     },
+     "sfx": "note"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "checks": {
+    "mp4_var": {
+      "ok": true,
+      "info": "2026-11-30_voynich.mp4"
+    },
+    "cozunurluk_1080x1920": {
+      "ok": true,
+      "info": "1080x1920"
+    },
+    "fps_30": {
+      "ok": true,
+      "info": "30.00"
+    },
+    "codec_h264_yuv420p": {
+      "ok": true,
+      "info": "h264/yuv420p"
+    },
+    "ses_akisi_var": {
+      "ok": true,
+      "info": "aac 48000Hz"
+    },
+    "sure_aralikta": {
+      "ok": true,
+      "info": "74.64s (hedef 45-90)"
+    },
+    "ses_goruntu_esit_uzunluk": {
+      "ok": true,
+      "info": "video 74.63s / ses 74.64s"
+    },
+    "ses_seviyesi": {
+      "ok": true,
+      "info": "ortalama -16.3 dB, tepe -1.8 dB"
+    },
+    "uzun_sessizlik_yok": {
+      "ok": true,
+      "info": "0 adet >1.2s sessizlik"
+    },
+    "siyah_ekran_yok": {
+      "ok": true,
+      "info": ""
+    },
+    "donmus_goruntu_yok": {
+      "ok": true,
+      "info": ""
+    },
+    "altyazi_senaryo_eslesmesi": {
+      "ok": true,
+      "info": ""
+    },
+    "altyazi_dosyasi": {
+      "ok": true,
+      "info": ""
+    },
+    "kelime_zamanlari_sirali": {
+      "ok": true,
+      "info": ""
+    },
+    "altyazi_sesin_icinde": {
+      "ok": true,
+      "info": "son kelime 74.52s"
+    },
+    "sahne_sureleri": {
+      "ok": true,
+      "info": "24 sahne"
+    },
+    "yer_tutucu_yok": {
+      "ok": true,
+      "info": ""
+    },
+    "yz_kayitlari": {
+      "ok": true,
+      "info": "7 YZ sahnesi"
+    },
+    "gorsel_tekrari_yok": {
+      "ok": true,
+      "info": ""
+    },
+    "lisanslar_kayitli": {
+      "ok": true,
+      "info": "10 arşiv görseli"
+    },
+    "muzik_efekt_miksi": {
+      "ok": true,
+      "info": ""
+    },
+    "kaynak_dosyasi": {
+      "ok": true,
+      "info": "research/sources/2026-11-30_voynich.md"
+    },
+    "dosya_boyutu_<_256MB": {
+      "ok": true,
+      "info": "32.8 MB"
+    }
+  }
+}

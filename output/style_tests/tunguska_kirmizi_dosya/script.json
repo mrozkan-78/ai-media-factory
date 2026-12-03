@@ -1,0 +1,315 @@
+{
+ "id": "2026-12-03_tunguska",
+ "version": 2,
+ "category": "sira_disi_olaylar",
+ "topic": "Tunguska Olayı (1908)",
+ "title": "Sibirya'da Gökyüzü Patladı Ama Krater Yok: Tunguska Olayı",
+ "description": "",
+ "sources_file": "research/sources/2026-12-03_tunguska.md",
+ "ai_style": "cinematic film still, siberian wilderness, cold grey-blue light with amber glow, film grain, realistic, detailed",
+ "ai_style_space": "cinematic space scene, dark sky, volumetric light, realistic, detailed",
+ "ai_negative": "text, letters, watermark, logo, signature, caption, frame, border, cartoon, anime, illustration, painting, deformed, extra fingers, bad hands, blurry, lowres, jpeg artifacts, oversaturated, face, portrait, modern clothing, plastic",
+ "segments": [
+  {
+   "text": "Sibirya'da bir sabah gökyüzü patladı. Ama ortada ne bir krater vardı, ne de düşen bir taş.",
+   "chapter": "KRATER YOK",
+   "emph": [
+    "gökyüzü",
+    "patladı.",
+    "krater",
+    "taş."
+   ],
+   "shots": [
+    {
+     "kind": "ai",
+     "id": "s01a",
+     "prompt": "huge fireball exploding in the sky above a dark siberian pine forest at dawn, shockwave rings, dramatic",
+     "motion": "push_fast",
+     "sfx": "riser",
+     "pick": 1
+    },
+    {
+     "kind": "ai",
+     "id": "s01b",
+     "prompt": "vast flattened forest, thousands of fallen trees lying in the same direction, smoke, grey dawn light, aerial view",
+     "motion": "zoom_out",
+     "sfx": "impact",
+     "pick": 0
+    }
+   ]
+  },
+  {
+   "text": "Tarih 30 Haziran 1908. Yer, Sibirya'da Tunguska Nehri çevresindeki ıssız orman. Sabah saatlerinde gökyüzünde parlak bir ateş topu belirdi ve dev bir patlama oldu.",
+   "chapter": "SİBİRYA, 1908",
+   "emph": [
+    "30",
+    "Haziran",
+    "1908.",
+    "Sibirya'da",
+    "Tunguska",
+    "ateş",
+    "topu",
+    "patlama"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "location_card",
+     "spec": {
+      "title": "1908",
+      "subtitle": "Tunguska, Sibirya, Rusya",
+      "bounds": [
+       70,
+       48,
+       130,
+       76
+      ],
+      "pin": [
+       101.9,
+       60.9
+      ],
+      "pin_label": "Tunguska"
+     },
+     "w": 0.9,
+     "sfx": "whoosh"
+    },
+    {
+     "kind": "ai",
+     "id": "s02a",
+     "prompt": "remote siberian taiga forest at sunrise, mist over endless pine trees, calm, no people, cinematic",
+     "motion": "zoom_in",
+     "pick": 1
+    },
+    {
+     "kind": "ai",
+     "id": "s02b",
+     "prompt": "bright fireball streaking across morning sky over dark forest, glowing trail, dramatic",
+     "motion": "push_fast",
+     "sfx": "boom",
+     "pick": 0
+    }
+   ]
+  },
+  {
+   "text": "Patlama yaklaşık iki bin kilometrekarelik ormandaki ağaçları yere serdi. Ağaçlar, patlamanın merkezinden dışarı doğru yatmıştı.",
+   "chapter": "ORMAN YERLE BİR",
+   "emph": [
+    "iki",
+    "bin",
+    "kilometrekarelik",
+    "ağaçları",
+    "dışarı",
+    "doğru"
+   ],
+   "shots": [
+    {
+     "kind": "archive",
+     "title": "File:Тунгус метеорит Топи Тунгуски до14сент1930 ВС1931.JPG",
+     "motion": "pan_right",
+     "sfx": "wind"
+    },
+    {
+     "kind": "graphic",
+     "graphic": "stat_cards",
+     "spec": {
+      "title": "TUNGUSKA, 1908",
+      "items": [
+       [
+        "~2.000",
+        "KM² ORMAN YERE SERİLDİ"
+       ],
+       [
+        "5-10",
+        "KM YÜKSEKTE PATLAMA"
+       ]
+      ]
+     },
+     "w": 1.3,
+     "sfx": "tick"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Tunguska event effect areas 3.png",
+     "motion": "zoom_in"
+    }
+   ]
+  },
+  {
+   "text": "Bölge o kadar uzaktı ki ilk bilimsel keşif ancak 1927'de yapıldı. Sovyet bilim insanı Leonid Kulik, yerel Evenki avcılarının rehberliğinde bölgeye ulaştı. Dev bir göktaşı çukuru bulmayı bekliyordu.",
+   "chapter": "KULİK, 1927",
+   "emph": [
+    "1927'de",
+    "Leonid",
+    "Kulik,",
+    "Evenki",
+    "avcılarının",
+    "çukuru"
+   ],
+   "shots": [
+    {
+     "kind": "archive",
+     "title": "File:Kulik Leonid Alekseevich.jpg",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Evenk family in the early 1900s.jpg",
+     "motion": "pan_left"
+    },
+    {
+     "kind": "ai",
+     "id": "s04a",
+     "prompt": "wooden sled crossing a swampy siberian taiga in summer, mosquitoes haze, remote expedition route, no people, cinematic",
+     "motion": "pan_right",
+     "pick": 0
+    },
+    {
+     "kind": "archive",
+     "title": "File:Sled dog at Tungus (evenki) camp, Siberia, 1901.jpg",
+     "motion": "zoom_out"
+    }
+   ]
+  },
+  {
+   "text": "Ama krater yoktu. Ağaçların yönü, patlamanın yerde değil, havada olduğunu gösteriyordu.",
+   "chapter": "HAVADA PATLAMA",
+   "emph": [
+    "krater",
+    "yoktu.",
+    "havada",
+    "olduğunu"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "verdict",
+     "spec": {
+      "kicker": "KULİK'İN BULGUSU",
+      "title": "KRATER\nYOK",
+      "crossed": true,
+      "verdict": "HAVA PATLAMASI",
+      "subtitle": "Ağaçlar merkezden dışarı\ndoğru yatıyordu."
+     },
+     "sfx": "impact"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Tunguska Ereignis-1.jpg",
+     "motion": "zoom_in"
+    }
+   ]
+  },
+  {
+   "text": "Bugün çoğu bilim insanı, yaklaşık elli altmış metrelik taş bir asteroitin, yerden beş ile on kilometre yüksekte parçalandığını düşünüyor. Patlamanın gücüne dair tahminler üç ile yirmi megaton arasında değişiyor. Bazıları ise suçlunun kuyruklu yıldız olduğunu savunuyor.",
+   "chapter": "NE PATLADI?",
+   "emph": [
+    "elli",
+    "altmış",
+    "metrelik",
+    "asteroitin,",
+    "üç",
+    "yirmi",
+    "megaton",
+    "kuyruklu",
+    "yıldız"
+   ],
+   "shots": [
+    {
+     "kind": "ai",
+     "id": "s06a",
+     "prompt": "stony asteroid entering earth atmosphere glowing orange, fragmenting in the sky, cinematic space view",
+     "motion": "push_fast",
+     "sfx": "riser",
+     "style": "space",
+     "pick": 0
+    },
+    {
+     "kind": "graphic",
+     "graphic": "stat_cards",
+     "spec": {
+      "title": "TAHMİNLER",
+      "items": [
+       [
+        "50-60 M",
+        "ASTEROİT ÇAPI"
+       ],
+       [
+        "5-10 KM",
+        "PATLAMA YÜKSEKLİĞİ"
+       ],
+       [
+        "3-20 MT",
+        "TAHMİNİ GÜÇ"
+       ]
+      ]
+     },
+     "w": 1.4,
+     "sfx": "tick"
+    },
+    {
+     "kind": "ai",
+     "id": "s06b",
+     "prompt": "shockwave spreading from explosion high above earth, clouds rippling, dramatic sky",
+     "motion": "zoom_out",
+     "sfx": "boom",
+     "style": "space",
+     "pick": 0
+    },
+    {
+     "kind": "graphic",
+     "graphic": "versus",
+     "spec": {
+      "title": "İKİ GÖRÜŞ",
+      "left": [
+       "ASTEROİT",
+       "Çoğu bilim insanının\ngörüşü",
+       "Taş yapılı cisim"
+      ],
+      "right": [
+       "KUYRUKLU YILDIZ?",
+       "Bazı araştırmacılar\nöne sürüyor",
+       "Buzlu cisim"
+      ]
+     },
+     "w": 1.5,
+     "sfx": "whoosh"
+    }
+   ]
+  },
+  {
+   "text": "2013'te Rusya'nın Çelyabinsk kentinde benzer ama çok daha küçük bir hava patlaması yaşandı. Peki gökyüzünden gelecek bir sonraki cismi önceden görebilecek miyiz?",
+   "chapter": "BUGÜNE BAKIŞ",
+   "emph": [
+    "2013'te",
+    "Çelyabinsk",
+    "daha",
+    "küçük",
+    "önceden",
+    "görebilecek"
+   ],
+   "shots": [
+    {
+     "kind": "archive",
+     "title": "File:2013 Chelyabinsk meteor trace.jpg",
+     "motion": "push_fast"
+    },
+    {
+     "kind": "ai",
+     "id": "s07a",
+     "prompt": "night sky full of stars with a faint meteor streak over a quiet city skyline, calm cinematic",
+     "motion": "zoom_in",
+     "pick": 1
+    },
+    {
+     "kind": "graphic",
+     "graphic": "end_card",
+     "spec": {
+      "title": "Sence bir sonraki\nne zaman olur?",
+      "subtitle": "Düşünceni yorumlara yaz"
+     },
+     "sfx": "note"
+    }
+   ]
+  }
+ ]
+}

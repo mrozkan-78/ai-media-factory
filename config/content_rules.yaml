@@ -1,0 +1,36 @@
+language: tr
+target_seconds: [45, 90]      # kullanıcı kararı (30.11.2026): en az 45 sn
+duration:                     # hedef süre her gün `analytics.py insights` ile veriden seçilir
+  min: 45
+  max: 90
+  default_target: 65          # yeterli izlenme süresi verisi yokken
+monthly_success:              # 30 günlük değerlendirme ölçütleri (en fazla 1 ölçüt kaçarsa "tuttu")
+  avg_views_per_video: 500    # platform başına ortalama izlenme/video
+  avg_view_pct: 50            # ortalama izlenme yüzdesi (%)
+  followers_total: 200        # YouTube abone + Instagram takipçi toplamı
+  first_review: "2026-12-30"
+chars_per_second: 16.0        # ölçüm: edge-tts Ahmet +14%, sessizlik kırpılmış (840 kr = 52 sn)
+categories:
+  - gizem_cozulmemis           # gizemli olaylar, çözülememiş vakalar
+  - tarih_ilginc               # tarihte ilginç olaylar
+  - bilim_vucut                # bilimsel gerçekler, insan vücudu
+  - bilim_tarih                # bilim + tarih kesişimi
+  - sira_disi_olaylar          # dünyada sıra dışı olaylar
+  - az_bilinen                 # az bilinen gerçekler
+  - teknoloji_gelecek          # teknoloji, yapay zekâ, gelecek
+  - psikoloji                  # psikoloji ve insan davranışı
+script:
+  hook_max_seconds: 3          # ilk cümle 3 sn'de merak uyandırmalı
+  no_intro: true               # "Merhaba", "bugün size..." yok
+  end_with: question_or_twist
+  min_sources: 2               # her iddia için hedef: 2 bağımsız güvenilir kaynak
+  single_source_wording: "dönemin gazetelerine göre / iddiaya göre"  # tek kaynaklı anekdotlar böyle sunulur
+banned_phrases:               # abartılı / yanıltıcı ifadeler
+  - "kimse bilmiyor"
+  - "bilim insanları şokta"
+  - "inanamayacaksınız"
+  - "%100"
+  - "kesinlikle kanıtlandı"
+visuals:
+  max_shot_seconds: 4.5
+  licenses: [public domain, cc0, cc by, cc by-sa]   # NC/ND yasak

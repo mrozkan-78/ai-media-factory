@@ -1,0 +1,267 @@
+[
+ {
+  "kind": "ai",
+  "id": "s01a",
+  "prompt": "huge fireball exploding in the sky above a dark siberian pine forest at dawn, shockwave rings, dramatic",
+  "motion": "parallax_in",
+  "pick": 1,
+  "sfx": "riser",
+  "start": 0.0,
+  "end": 3.3955,
+  "chapter": "ÜÇ İPUCU",
+  "f0": 0,
+  "f1": 102,
+  "frames": 102
+ },
+ {
+  "kind": "ai",
+  "id": "s01b",
+  "prompt": "vast flattened forest, thousands of fallen trees lying in the same direction, smoke, grey dawn light, aerial view",
+  "motion": "push_fast",
+  "pick": 0,
+  "sfx": "impact",
+  "start": 3.3955,
+  "end": 6.791,
+  "chapter": "ÜÇ İPUCU",
+  "f0": 102,
+  "f1": 204,
+  "frames": 102
+ },
+ {
+  "kind": "graphic",
+  "graphic": "year_stamp",
+  "spec": {
+   "year": "1908",
+   "place": "TUNGUSKA · SİBİRYA",
+   "note": "30 Haziran, sabah saatleri"
+  },
+  "w": 0.9,
+  "sfx": "glitch",
+  "start": 6.791,
+  "end": 11.030931034482759,
+  "chapter": "30 HAZİRAN 1908",
+  "f0": 204,
+  "f1": 331,
+  "frames": 127
+ },
+ {
+  "kind": "ai",
+  "id": "s02a",
+  "prompt": "remote siberian taiga forest at sunrise, mist over endless pine trees, calm, no people, cinematic",
+  "motion": "parallax_right",
+  "pick": 1,
+  "start": 11.030931034482759,
+  "end": 15.741965517241379,
+  "chapter": "30 HAZİRAN 1908",
+  "f0": 331,
+  "f1": 472,
+  "frames": 141
+ },
+ {
+  "kind": "ai",
+  "id": "s02b",
+  "prompt": "bright fireball streaking across morning sky over dark forest, glowing trail, dramatic",
+  "motion": "push_fast",
+  "pick": 0,
+  "sfx": "sub_drop",
+  "start": 15.741965517241379,
+  "end": 20.453,
+  "chapter": "30 HAZİRAN 1908",
+  "f0": 472,
+  "f1": 614,
+  "frames": 142
+ },
+ {
+  "kind": "graphic",
+  "graphic": "clue_card",
+  "spec": {
+   "n": 3,
+   "label": "İPUCU",
+   "text": "~2.000 km² orman yere serildi"
+  },
+  "w": 0.8,
+  "sfx": "reveal",
+  "start": 20.453,
+  "end": 21.765285714285714,
+  "chapter": "İPUCU 3",
+  "f0": 614,
+  "f1": 653,
+  "frames": 39
+ },
+ {
+  "kind": "archive",
+  "title": "File:Тунгус метеорит Топи Тунгуски до14сент1930 ВС1931.JPG",
+  "motion": "pan_right",
+  "sfx": "wind",
+  "start": 21.765285714285714,
+  "end": 23.40564285714286,
+  "chapter": "İPUCU 3",
+  "f0": 653,
+  "f1": 702,
+  "frames": 49
+ },
+ {
+  "kind": "archive",
+  "title": "File:Tunguska event effect areas 3.png",
+  "motion": "zoom_in",
+  "start": 23.40564285714286,
+  "end": 25.046,
+  "chapter": "İPUCU 3",
+  "f0": 702,
+  "f1": 751,
+  "frames": 49
+ },
+ {
+  "kind": "graphic",
+  "graphic": "clue_card",
+  "spec": {
+   "n": 2,
+   "label": "İPUCU",
+   "text": "Krater yok, ağaçlar merkezden dışarı yatmış",
+   "note": "Kulik keşif heyeti, 1927"
+  },
+  "w": 0.8,
+  "sfx": "paper",
+  "start": 25.046,
+  "end": 26.943473684210524,
+  "chapter": "İPUCU 2",
+  "f0": 751,
+  "f1": 808,
+  "frames": 57
+ },
+ {
+  "kind": "archive",
+  "title": "File:Kulik Leonid Alekseevich.jpg",
+  "motion": "zoom_out",
+  "start": 26.943473684210524,
+  "end": 29.31531578947368,
+  "chapter": "İPUCU 2",
+  "f0": 808,
+  "f1": 879,
+  "frames": 71
+ },
+ {
+  "kind": "archive",
+  "title": "File:Tunguska Ereignis-1.jpg",
+  "motion": "parallax_left",
+  "start": 29.31531578947368,
+  "end": 31.687157894736835,
+  "chapter": "İPUCU 2",
+  "f0": 879,
+  "f1": 951,
+  "frames": 72
+ },
+ {
+  "kind": "ai",
+  "id": "s04a",
+  "prompt": "wooden sled crossing a swampy siberian taiga in summer, mosquitoes haze, remote expedition route, no people, cinematic",
+  "motion": "pan_left",
+  "pick": 0,
+  "sfx": "reveal",
+  "start": 31.687157894736835,
+  "end": 34.05899999999999,
+  "chapter": "İPUCU 2",
+  "f0": 951,
+  "f1": 1022,
+  "frames": 71
+ },
+ {
+  "kind": "graphic",
+  "graphic": "clue_card",
+  "spec": {
+   "n": 1,
+   "label": "İPUCU",
+   "text": "2013, Çelyabinsk: daha küçük bir hava patlaması"
+  },
+  "w": 0.8,
+  "start": 34.059,
+  "end": 35.79785714285714,
+  "chapter": "İPUCU 1",
+  "f0": 1022,
+  "f1": 1074,
+  "frames": 52
+ },
+ {
+  "kind": "archive",
+  "title": "File:2013 Chelyabinsk meteor trace.jpg",
+  "motion": "rise",
+  "start": 35.79785714285714,
+  "end": 37.97142857142857,
+  "chapter": "İPUCU 1",
+  "f0": 1074,
+  "f1": 1139,
+  "frames": 65
+ },
+ {
+  "kind": "ai",
+  "id": "s06a",
+  "prompt": "stony asteroid entering earth atmosphere glowing orange, fragmenting in the sky, cinematic space view",
+  "motion": "parallax_in",
+  "style": "space",
+  "pick": 0,
+  "sfx": "heartbeat",
+  "start": 37.97142857142857,
+  "end": 40.144999999999996,
+  "chapter": "İPUCU 1",
+  "f0": 1139,
+  "f1": 1204,
+  "frames": 65
+ },
+ {
+  "kind": "graphic",
+  "graphic": "stat_cards",
+  "spec": {
+   "title": "TAHMİNLER",
+   "items": [
+    [
+     "50-60 M",
+     "ASTEROİT ÇAPI"
+    ],
+    [
+     "5-10 KM",
+     "PATLAMA YÜKSEKLİĞİ"
+    ]
+   ]
+  },
+  "w": 1.1,
+  "sfx": "tick",
+  "start": 40.145,
+  "end": 42.835470588235296,
+  "chapter": "HANGİSİ?",
+  "f0": 1204,
+  "f1": 1285,
+  "frames": 81
+ },
+ {
+  "kind": "ai",
+  "id": "s06b",
+  "prompt": "shockwave spreading from explosion high above earth, clouds rippling, dramatic sky",
+  "motion": "zoom_out",
+  "style": "space",
+  "pick": 0,
+  "sfx": "boom",
+  "start": 42.835470588235296,
+  "end": 45.28135294117647,
+  "chapter": "HANGİSİ?",
+  "f0": 1285,
+  "f1": 1358,
+  "frames": 73
+ },
+ {
+  "kind": "graphic",
+  "graphic": "question_card",
+  "spec": {
+   "question": "Sence Tunguska'da ne patladı?",
+   "a": "Taş bir asteroit",
+   "b": "Buzlu bir kuyruklu yıldız"
+  },
+  "w": 1.3,
+  "sfx": "note",
+  "start": 45.28135294117647,
+  "end": 48.461,
+  "chapter": "HANGİSİ?",
+  "f0": 1358,
+  "f1": 1454,
+  "frames": 96
+ }
+]

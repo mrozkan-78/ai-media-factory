@@ -1,0 +1,403 @@
+{
+  "id": "2026-11-29_carrington_v2",
+  "version": 2,
+  "category": "bilim_tarih",
+  "topic": "Carrington Olayı — 1859 güneş fırtınası",
+  "title": "Güneş Telgrafları Ele Geçirdiğinde: 1859 Carrington Olayı",
+  "description": "1859'da bir güneş patlaması telgraf hatlarını çökertti, operatörler pilsiz haberleşti. Bu olay 'uzay havası' bilimini başlattı — ve 1989'da Quebec'i karanlığa gömdü. Peki bugün hazır mıyız?\n\nKaynaklar: NASA, NOAA, Wikipedia (Carrington Event, March 1989 geomagnetic storm).\nBazı sahneler yapay zekâ ile üretilmiş temsilî görsellerdir.\n#bilim #tarih #uzay #güneşfırtınası #shorts",
+  "sources_file": "research/sources/2026-11-29_carrington.md",
+  "ai_style": "cinematic film still, 1850s, chiaroscuro lighting, teal and amber grade, film grain, realistic, detailed",
+  "ai_style_space": "cinematic NASA style space image, deep black space, glowing plasma, realistic, detailed",
+  "ai_negative": "text, letters, watermark, logo, signature, caption, frame, border, modern clothing, cartoon, anime, illustration, painting, deformed, extra fingers, bad hands, blurry, lowres, jpeg artifacts, oversaturated, light bulb, electric lamp, modern objects, plastic",
+  "segments": [
+    {
+      "text": "Boston'da bir telgraf memuru, pilleri sökülmüş bir makineyle mesaj gönderdi. Teldeki akımı bir güneş fırtınası yaratıyordu.",
+      "chapter": "1859 · TELGRAF ÇAĞI",
+      "emph": [
+        "Boston'da",
+        "pilleri",
+        "güneş",
+        "fırtınası"
+      ],
+      "shots": [
+        {
+          "kind": "ai",
+          "id": "s01a",
+          "motion": "push_fast",
+          "sfx": "morse",
+          "prompt": "antique Morse telegraph key, brass lever on a wooden base, on a desk beside glass battery jars with loose copper wires, dim oil lamp, dark telegraph office",
+          "pick": 1
+        },
+        {
+          "kind": "ai",
+          "id": "s01b",
+          "motion": "pan_right",
+          "sfx": "crackle",
+          "prompt": "dark Victorian telegraph office, tall window, night sky outside glowing red and green aurora, telegraph wires outside with blue sparks",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "text": "O yıllarda telgraf, dünyanın interneti gibiydi. Şehirleri bağlayan uzun teller, haberleri dakikalar içinde taşıyordu.",
+      "chapter": "1859 · TELGRAF ÇAĞI",
+      "emph": [
+        "telgraf,",
+        "interneti",
+        "dakikalar"
+      ],
+      "shots": [
+        {
+          "kind": "ai",
+          "id": "s02a",
+          "motion": "pan_left",
+          "sfx": "wind",
+          "prompt": "1850s American city street at dusk, row of wooden telegraph poles with many wires, horse carriages, brick buildings, gas lamps",
+          "pick": 1
+        },
+        {
+          "kind": "graphic",
+          "graphic": "telegraph_network",
+          "w": 1.3,
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "text": "1 Eylül 1859. İngiliz astronom Richard Carrington, Güneş lekelerini çizerken iki göz kamaştırıcı ışık gördü.",
+      "chapter": "1 EYLÜL 1859 · İNGİLTERE",
+      "emph": [
+        "1",
+        "Eylül",
+        "1859.",
+        "Carrington,",
+        "iki"
+      ],
+      "shots": [
+        {
+          "kind": "graphic",
+          "graphic": "location_card",
+          "w": 0.8,
+          "sfx": "whoosh",
+          "spec": {
+            "title": "1 EYLÜL 1859",
+            "subtitle": "Redhill, İngiltere",
+            "pin": [
+              -0.17,
+              51.24
+            ],
+            "pin_label": "Redhill"
+          }
+        },
+        {
+          "kind": "archive",
+          "title": "File:Maull & Polyblank photograph of Richard C. Carrington.jpg",
+          "motion": "zoom_in",
+          "w": 0.8
+        },
+        {
+          "kind": "ai",
+          "id": "s03c",
+          "motion": "zoom_in",
+          "sfx": "pencil",
+          "prompt": "Victorian observatory, brass telescope projecting a bright disc of the sun onto white paper, hand with pencil sketching sunspots",
+          "pick": 0
+        },
+        {
+          "kind": "graphic",
+          "graphic": "image_marks",
+          "sfx": "ping",
+          "spec": {
+            "title": "File:Carrington Richard drawing of 1859 sunspots.jpeg",
+            "caption": "Carrington'ın 1859 çizimi",
+            "marks": [
+              [
+                0.631,
+                0.665
+              ],
+              [
+                0.675,
+                0.587
+              ]
+            ],
+            "labels": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "text": "Bu, gözlemlenen ilk güneş patlamasıydı. Güneş, milyarlarca ton elektrik yüklü gazı uzaya fırlatmıştı.",
+      "chapter": "1 EYLÜL 1859 · İNGİLTERE",
+      "emph": [
+        "ilk",
+        "güneş",
+        "patlamasıydı.",
+        "milyarlarca",
+        "ton"
+      ],
+      "shots": [
+        {
+          "kind": "nasa",
+          "title": "File:NASA-SDO - solar flare October 29, 2013, X2,3 class.jpg",
+          "motion": "zoom_in",
+          "sfx": "hum",
+          "caption": "Gerçek görüntü: NASA SDO"
+        },
+        {
+          "kind": "ai",
+          "id": "s04b",
+          "style": "space",
+          "motion": "zoom_out",
+          "sfx": "boom",
+          "prompt": "giant coronal mass ejection erupting from the sun, huge glowing orange plasma cloud, solar prominence loops",
+          "pick": 1
+        }
+      ]
+    },
+    {
+      "text": "Bu dev bulut, normalde günler süren yolu yaklaşık on yedi saatte aldı ve Dünya'ya çarptı.",
+      "chapter": "2 EYLÜL 1859 · DÜNYA",
+      "emph": [
+        "günler",
+        "on",
+        "yedi",
+        "saatte",
+        "çarptı."
+      ],
+      "shots": [
+        {
+          "kind": "graphic",
+          "graphic": "sun_earth",
+          "w": 1.4,
+          "sfx": "tick"
+        },
+        {
+          "kind": "ai",
+          "id": "s05b",
+          "style": "space",
+          "motion": "shake",
+          "sfx": "impact",
+          "prompt": "Earth from space hit by a glowing solar plasma storm, blue magnetic field lines bending around the planet, polar aurora",
+          "pick": 1
+        }
+      ]
+    },
+    {
+      "text": "Kutup ışıkları Küba'dan, hatta ekvatora yakın Kolombiya'dan görüldü.",
+      "chapter": "2 EYLÜL 1859 · DÜNYA",
+      "emph": [
+        "Küba'dan,",
+        "Kolombiya'dan"
+      ],
+      "shots": [
+        {
+          "kind": "graphic",
+          "graphic": "aurora_map",
+          "w": 1.2,
+          "sfx": "ping"
+        },
+        {
+          "kind": "ai",
+          "id": "s06b",
+          "motion": "rise",
+          "sfx": "wind",
+          "prompt": "1850s Caribbean colonial town square at night, people in period clothing standing and looking up in awe at a sky filled with blood red and green aurora, palm trees, colonial buildings",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "text": "Ama asıl etki görünmezdi: Manyetik alandaki sarsıntı, uzun telgraf tellerinde güçlü akımlar oluşturdu.",
+      "chapter": "TELGRAF HATLARI",
+      "emph": [
+        "görünmezdi:",
+        "akımlar"
+      ],
+      "shots": [
+        {
+          "kind": "graphic",
+          "graphic": "cause_chain",
+          "sfx": "hum"
+        }
+      ]
+    },
+    {
+      "text": "Hatlar çöktü, makinelerden kıvılcımlar çıktı, bazı operatörleri elektrik çarptı.",
+      "chapter": "TELGRAF HATLARI",
+      "emph": [
+        "çöktü,",
+        "kıvılcımlar",
+        "elektrik",
+        "çarptı."
+      ],
+      "shots": [
+        {
+          "kind": "ai",
+          "id": "s08a",
+          "motion": "push_fast",
+          "sfx": "crackle",
+          "prompt": "close-up of a 19th century telegraph apparatus throwing bright electric sparks, paper tape catching fire, smoke, dark room",
+          "pick": 1
+        },
+        {
+          "kind": "ai",
+          "id": "s08b",
+          "motion": "shake",
+          "sfx": "crackle",
+          "prompt": "Victorian telegraph operator seen from behind, recoiling as blue electric sparks burst from the telegraph, backlit, dark office",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "text": "Boston ve Portland arasındaki operatörler ise pilleri söküp iki saat boyunca yalnızca bu akımla haberleşti.",
+      "chapter": "BOSTON → PORTLAND",
+      "emph": [
+        "Boston",
+        "Portland",
+        "pilleri",
+        "iki",
+        "saat"
+      ],
+      "shots": [
+        {
+          "kind": "graphic",
+          "graphic": "boston_portland",
+          "w": 1.3,
+          "sfx": "morse"
+        },
+        {
+          "kind": "ai",
+          "id": "s09b",
+          "motion": "zoom_in",
+          "sfx": "morse",
+          "prompt": "Victorian telegraph desk at night, glass battery jars pushed aside and disconnected, brass telegraph sounder, paper messages, oil lamp",
+          "pick": 0
+        }
+      ]
+    },
+    {
+      "text": "Carrington, Güneş'teki patlamayla bu fırtına arasında bir bağ olabileceğinden şüphelendi. Bugün buna uzay havası diyoruz.",
+      "chapter": "UZAY HAVASI",
+      "emph": [
+        "bağ",
+        "uzay",
+        "havası"
+      ],
+      "shots": [
+        {
+          "kind": "ai",
+          "id": "s10a",
+          "motion": "pan_right",
+          "prompt": "back view of a man in a Victorian coat sitting at a desk facing a window at night, candlelight, papers with wavy line charts, no face visible, silhouette",
+          "pick": 0
+        },
+        {
+          "kind": "graphic",
+          "graphic": "title_card",
+          "sfx": "riser",
+          "spec": {
+            "title": "UZAY HAVASI",
+            "subtitle": "Güneş'teki olayların\nDünya'ya etkisi"
+          }
+        }
+      ]
+    },
+    {
+      "text": "Tehlike geçmişte kalmadı. 1989'da daha zayıf bir fırtına, Kanada'da Quebec'in elektrik şebekesini doksan saniyede çökertti; altı milyon kişi karanlıkta kaldı.",
+      "chapter": "13 MART 1989 · QUEBEC",
+      "emph": [
+        "1989'da",
+        "Quebec'in",
+        "doksan",
+        "saniyede",
+        "altı",
+        "milyon"
+      ],
+      "shots": [
+        {
+          "kind": "graphic",
+          "graphic": "timeline",
+          "sfx": "whoosh",
+          "spec": {
+            "title": "13 MART 1989",
+            "subtitle": "Quebec, Kanada",
+            "highlight": 1989
+          }
+        },
+        {
+          "kind": "ai",
+          "id": "s11b",
+          "motion": "zoom_out",
+          "sfx": "power_down",
+          "prompt": "aerial view of a snowy Canadian city at night during a blackout, half the city dark, high voltage power lines, cold blue",
+          "pick": 0
+        },
+        {
+          "kind": "graphic",
+          "graphic": "counter",
+          "w": 1.2
+        }
+      ]
+    },
+    {
+      "text": "2012'de ise Carrington büyüklüğünde bir fırtına, Dünya'yı yaklaşık bir hafta farkla ıskaladı.",
+      "chapter": "23 TEMMUZ 2012",
+      "emph": [
+        "2012'de",
+        "Carrington",
+        "bir",
+        "hafta"
+      ],
+      "shots": [
+        {
+          "kind": "graphic",
+          "graphic": "framed_image",
+          "w": 0.8,
+          "sfx": "hum",
+          "spec": {
+            "title": "File:CME of 23 July 2012.jpg",
+            "caption": "NASA STEREO-A · 23 Temmuz 2012",
+            "note": "Gerçek görüntü"
+          }
+        },
+        {
+          "kind": "graphic",
+          "graphic": "orbit",
+          "w": 1.4,
+          "sfx": "riser"
+        }
+      ]
+    },
+    {
+      "text": "Bugün hayatımız telgraftan çok daha fazlasına bağlı. Sence dünya yeni bir Carrington fırtınasına hazır mı?",
+      "chapter": "BUGÜN",
+      "emph": [
+        "hazır",
+        "mı?"
+      ],
+      "shots": [
+        {
+          "kind": "ai",
+          "id": "s13a",
+          "style": "space",
+          "motion": "zoom_out",
+          "prompt": "night side of Earth from orbit, glowing city lights, satellites orbiting above, thin green aurora on the horizon",
+          "pick": 1
+        },
+        {
+          "kind": "graphic",
+          "graphic": "end_card",
+          "sfx": "note",
+          "spec": {
+            "title": "Sence dünya\nhazır mı?",
+            "subtitle": "Düşünceni yorumlara yaz"
+          }
+        }
+      ]
+    }
+  ]
+}

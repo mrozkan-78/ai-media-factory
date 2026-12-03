@@ -1,0 +1,330 @@
+[
+ {
+  "kind": "ai",
+  "id": "s01a",
+  "prompt": "huge fireball exploding in the sky above a dark siberian pine forest at dawn, shockwave rings, dramatic",
+  "motion": "push_fast",
+  "sfx": "riser",
+  "pick": 1,
+  "start": 0.0,
+  "end": 2.6215,
+  "chapter": "KRATER YOK",
+  "f0": 0,
+  "f1": 79,
+  "frames": 79
+ },
+ {
+  "kind": "ai",
+  "id": "s01b",
+  "prompt": "vast flattened forest, thousands of fallen trees lying in the same direction, smoke, grey dawn light, aerial view",
+  "motion": "zoom_out",
+  "sfx": "impact",
+  "pick": 0,
+  "start": 2.6215,
+  "end": 5.243,
+  "chapter": "KRATER YOK",
+  "f0": 79,
+  "f1": 157,
+  "frames": 78
+ },
+ {
+  "kind": "graphic",
+  "graphic": "location_card",
+  "spec": {
+   "title": "1908",
+   "subtitle": "Tunguska, Sibirya, Rusya",
+   "bounds": [
+    70,
+    48,
+    130,
+    76
+   ],
+   "pin": [
+    101.9,
+    60.9
+   ],
+   "pin_label": "Tunguska"
+  },
+  "w": 0.9,
+  "sfx": "whoosh",
+  "start": 5.243,
+  "end": 8.311379310344828,
+  "chapter": "SİBİRYA, 1908",
+  "f0": 157,
+  "f1": 249,
+  "frames": 92
+ },
+ {
+  "kind": "ai",
+  "id": "s02a",
+  "prompt": "remote siberian taiga forest at sunrise, mist over endless pine trees, calm, no people, cinematic",
+  "motion": "zoom_in",
+  "pick": 1,
+  "start": 8.311379310344828,
+  "end": 11.720689655172414,
+  "chapter": "SİBİRYA, 1908",
+  "f0": 249,
+  "f1": 352,
+  "frames": 103
+ },
+ {
+  "kind": "ai",
+  "id": "s02b",
+  "prompt": "bright fireball streaking across morning sky over dark forest, glowing trail, dramatic",
+  "motion": "push_fast",
+  "sfx": "boom",
+  "pick": 0,
+  "start": 11.720689655172414,
+  "end": 15.13,
+  "chapter": "SİBİRYA, 1908",
+  "f0": 352,
+  "f1": 454,
+  "frames": 102
+ },
+ {
+  "kind": "archive",
+  "title": "File:Тунгус метеорит Топи Тунгуски до14сент1930 ВС1931.JPG",
+  "motion": "pan_right",
+  "sfx": "wind",
+  "start": 15.13,
+  "end": 17.203636363636363,
+  "chapter": "ORMAN YERLE BİR",
+  "f0": 454,
+  "f1": 516,
+  "frames": 62
+ },
+ {
+  "kind": "graphic",
+  "graphic": "stat_cards",
+  "spec": {
+   "title": "TUNGUSKA, 1908",
+   "items": [
+    [
+     "~2.000",
+     "KM² ORMAN YERE SERİLDİ"
+    ],
+    [
+     "5-10",
+     "KM YÜKSEKTE PATLAMA"
+    ]
+   ]
+  },
+  "w": 1.3,
+  "sfx": "tick",
+  "start": 17.203636363636363,
+  "end": 19.899363636363635,
+  "chapter": "ORMAN YERLE BİR",
+  "f0": 516,
+  "f1": 597,
+  "frames": 81
+ },
+ {
+  "kind": "archive",
+  "title": "File:Tunguska event effect areas 3.png",
+  "motion": "zoom_in",
+  "start": 19.899363636363635,
+  "end": 21.973,
+  "chapter": "ORMAN YERLE BİR",
+  "f0": 597,
+  "f1": 659,
+  "frames": 62
+ },
+ {
+  "kind": "archive",
+  "title": "File:Kulik Leonid Alekseevich.jpg",
+  "motion": "zoom_in",
+  "start": 21.973,
+  "end": 24.891750000000002,
+  "chapter": "KULİK, 1927",
+  "f0": 659,
+  "f1": 747,
+  "frames": 88
+ },
+ {
+  "kind": "archive",
+  "title": "File:Evenk family in the early 1900s.jpg",
+  "motion": "pan_left",
+  "start": 24.891750000000002,
+  "end": 27.810500000000005,
+  "chapter": "KULİK, 1927",
+  "f0": 747,
+  "f1": 834,
+  "frames": 87
+ },
+ {
+  "kind": "ai",
+  "id": "s04a",
+  "prompt": "wooden sled crossing a swampy siberian taiga in summer, mosquitoes haze, remote expedition route, no people, cinematic",
+  "motion": "pan_right",
+  "pick": 0,
+  "start": 27.810500000000005,
+  "end": 30.729250000000008,
+  "chapter": "KULİK, 1927",
+  "f0": 834,
+  "f1": 922,
+  "frames": 88
+ },
+ {
+  "kind": "archive",
+  "title": "File:Sled dog at Tungus (evenki) camp, Siberia, 1901.jpg",
+  "motion": "zoom_out",
+  "start": 30.729250000000008,
+  "end": 33.64800000000001,
+  "chapter": "KULİK, 1927",
+  "f0": 922,
+  "f1": 1009,
+  "frames": 87
+ },
+ {
+  "kind": "graphic",
+  "graphic": "verdict",
+  "spec": {
+   "kicker": "KULİK'İN BULGUSU",
+   "title": "KRATER\nYOK",
+   "crossed": true,
+   "verdict": "HAVA PATLAMASI",
+   "subtitle": "Ağaçlar merkezden dışarı\ndoğru yatıyordu."
+  },
+  "sfx": "impact",
+  "start": 33.648,
+  "end": 36.2255,
+  "chapter": "HAVADA PATLAMA",
+  "f0": 1009,
+  "f1": 1087,
+  "frames": 78
+ },
+ {
+  "kind": "archive",
+  "title": "File:Tunguska Ereignis-1.jpg",
+  "motion": "zoom_in",
+  "start": 36.2255,
+  "end": 38.803,
+  "chapter": "HAVADA PATLAMA",
+  "f0": 1087,
+  "f1": 1164,
+  "frames": 77
+ },
+ {
+  "kind": "ai",
+  "id": "s06a",
+  "prompt": "stony asteroid entering earth atmosphere glowing orange, fragmenting in the sky, cinematic space view",
+  "motion": "push_fast",
+  "sfx": "riser",
+  "style": "space",
+  "pick": 0,
+  "start": 38.803,
+  "end": 41.796469387755096,
+  "chapter": "NE PATLADI?",
+  "f0": 1164,
+  "f1": 1254,
+  "frames": 90
+ },
+ {
+  "kind": "graphic",
+  "graphic": "stat_cards",
+  "spec": {
+   "title": "TAHMİNLER",
+   "items": [
+    [
+     "50-60 M",
+     "ASTEROİT ÇAPI"
+    ],
+    [
+     "5-10 KM",
+     "PATLAMA YÜKSEKLİĞİ"
+    ],
+    [
+     "3-20 MT",
+     "TAHMİNİ GÜÇ"
+    ]
+   ]
+  },
+  "w": 1.4,
+  "sfx": "tick",
+  "start": 41.796469387755096,
+  "end": 45.987326530612236,
+  "chapter": "NE PATLADI?",
+  "f0": 1254,
+  "f1": 1380,
+  "frames": 126
+ },
+ {
+  "kind": "ai",
+  "id": "s06b",
+  "prompt": "shockwave spreading from explosion high above earth, clouds rippling, dramatic sky",
+  "motion": "zoom_out",
+  "sfx": "boom",
+  "style": "space",
+  "pick": 0,
+  "start": 45.987326530612236,
+  "end": 48.980795918367335,
+  "chapter": "NE PATLADI?",
+  "f0": 1380,
+  "f1": 1469,
+  "frames": 89
+ },
+ {
+  "kind": "graphic",
+  "graphic": "versus",
+  "spec": {
+   "title": "İKİ GÖRÜŞ",
+   "left": [
+    "ASTEROİT",
+    "Çoğu bilim insanının\ngörüşü",
+    "Taş yapılı cisim"
+   ],
+   "right": [
+    "KUYRUKLU YILDIZ?",
+    "Bazı araştırmacılar\nöne sürüyor",
+    "Buzlu cisim"
+   ]
+  },
+  "w": 1.5,
+  "sfx": "whoosh",
+  "start": 48.980795918367335,
+  "end": 53.47099999999999,
+  "chapter": "NE PATLADI?",
+  "f0": 1469,
+  "f1": 1604,
+  "frames": 135
+ },
+ {
+  "kind": "archive",
+  "title": "File:2013 Chelyabinsk meteor trace.jpg",
+  "motion": "push_fast",
+  "start": 53.471,
+  "end": 56.42466666666667,
+  "chapter": "BUGÜNE BAKIŞ",
+  "f0": 1604,
+  "f1": 1693,
+  "frames": 89
+ },
+ {
+  "kind": "ai",
+  "id": "s07a",
+  "prompt": "night sky full of stars with a faint meteor streak over a quiet city skyline, calm cinematic",
+  "motion": "zoom_in",
+  "pick": 1,
+  "start": 56.42466666666667,
+  "end": 59.37833333333334,
+  "chapter": "BUGÜNE BAKIŞ",
+  "f0": 1693,
+  "f1": 1781,
+  "frames": 88
+ },
+ {
+  "kind": "graphic",
+  "graphic": "end_card",
+  "spec": {
+   "title": "Sence bir sonraki\nne zaman olur?",
+   "subtitle": "Düşünceni yorumlara yaz"
+  },
+  "sfx": "note",
+  "start": 59.37833333333334,
+  "end": 62.33200000000001,
+  "chapter": "BUGÜNE BAKIŞ",
+  "f0": 1781,
+  "f1": 1870,
+  "frames": 89
+ }
+]

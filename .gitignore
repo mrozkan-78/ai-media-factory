@@ -1,0 +1,32 @@
+# gizli anahtarlar
+.env
+config/*client_secret*.json
+config/*token*.json
+
+# ortam
+.venv/
+__pycache__/
+*.pyc
+
+# büyük / üretilen dosyalar
+output/**/*.mp4
+output/**/audio/
+output/**/render/
+output/**/images/
+assets/voices/*.onnx
+work/
+logs/
+analytics/*.db
+.claude/settings.local.json
+
+# yerel YZ modelleri
+models/
+
+# 2026-12-04: git yalnızca kod/ayar/metin tutar; medya ve yedekler tar yedeğinde
+output/**/ai/
+output/**/*.wav
+output/**/*.m4a
+output/**/*.jpg
+output/**/*.png
+backups/
+.dev_worktree/

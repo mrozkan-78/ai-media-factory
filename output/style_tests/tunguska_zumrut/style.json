@@ -1,0 +1,42 @@
+{
+  "id": "zumrut",
+  "name": "Zümrüt — koyu yeşil/nane, Ahmet (sakin)",
+  "voice": {
+    "voice": "tr-TR-AhmetNeural",
+    "rate": "+8%",
+    "pitch": "-4Hz"
+  },
+  "fonts": {
+    "display": "ArchivoBlack-Regular.ttf",
+    "bold": "BarlowCondensed-Bold.ttf",
+    "semi": "BarlowCondensed-SemiBold.ttf",
+    "sub": "ArchivoBlack-Regular.ttf",
+    "sub_size": 70,
+    "gfx_scale": 0.94
+  },
+  "palette": {
+    "bg": "#071A1C",
+    "bg2": "#143A40",
+    "land": "#163A3E",
+    "land_edge": "#2C5E62",
+    "accent": "#2EE6A6",
+    "text": "#EEF8F6",
+    "grey": "#8AA8A6"
+  },
+  "subs": {
+    "mode": "outline",
+    "case": "upper",
+    "anim": "pop",
+    "words": 3,
+    "margin_v": 420
+  },
+  "transitions": {
+    "normal": "fade",
+    "chapter": "circleopen",
+    "frames": 9
+  },
+  "grade": "neutral",
+  "music": "gizem",
+  "bar": "none",
+  "chapter_pos": "topleft"
+}

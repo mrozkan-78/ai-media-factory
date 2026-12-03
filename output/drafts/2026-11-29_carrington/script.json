@@ -1,0 +1,69 @@
+{
+  "id": "2026-11-29_carrington",
+  "category": "bilim_tarih",
+  "topic": "Carrington Olayı — 1859 güneş fırtınası",
+  "title": "1859'da Güneş Telgrafları Yaktı: Carrington Olayı",
+  "title_overlay": "1859 GÜNEŞ FIRTINASI",
+  "description": "1859'da tarihin en güçlü güneş fırtınası telgraf hatlarını çökertti, kutup ışıkları Küba'dan görüldü. Peki bugün olsaydı? #bilim #tarih #uzay #güneşfırtınası #shorts",
+  "sources_file": "research/sources/2026-11-29_carrington.md",
+  "segments": [
+    {
+      "text": "1859'da Güneş'ten kopan bir fırtına, telgraf makinelerinden kıvılcımlar saçtırdı.",
+      "images": [
+        "File:NASA-SDO - solar flare October 29, 2013, X2,3 class.jpg",
+        "File:Corona discharge 1.JPG"
+      ]
+    },
+    {
+      "text": "1 Eylül'de astronom Richard Carrington, Güneş'te göz kamaştırıcı beyaz bir parlama gördü. İlk kez bir güneş patlaması gözlemlenmişti.",
+      "images": [
+        "File:Maull & Polyblank photograph of Richard C. Carrington.jpg",
+        "File:Carrington Richard drawing of 1859 sunspots.jpeg"
+      ]
+    },
+    {
+      "text": "Bir günden kısa sürede, Güneş'ten fırlayan dev bir plazma bulutu Dünya'ya çarptı.",
+      "images": [
+        "File:05 Coronal Mass Ejection (2819895025).jpg",
+        "File:Coronal mass ejection on 20 May 2024 ESA498777.png"
+      ]
+    },
+    {
+      "text": "Kutup ışıkları Küba'da, Hawaii'de, Kolombiya'da bile görüldü. Gazetelere göre Rocky Dağları'ndaki madenciler, sabah oldu sanıp kahvaltı hazırladı.",
+      "images": [
+        "File:A Colorful Aurora Paints the Night Sky (153463).jpg",
+        "File:Aurora borealis (53317101588).jpg",
+        "File:Red light, green light - Aurora Borealis spanning the whole sky in fisheye (55070094453).jpg"
+      ]
+    },
+    {
+      "text": "Telgraf hatları çöktü, bazı operatörleri elektrik çarptı.",
+      "images": [
+        "File:Electric Telegraph Office, Lyttelton (14315685227).jpg",
+        "File:Can you hear us now? Dah dah, dit dit. Dah dah, dit dit. The sound of this J.H. Bunnell & Co. telegraph key and sounder was the (6ed899b0-1dd8-b71b-0b94-6e32f79a79a1).jpg"
+      ]
+    },
+    {
+      "text": "Ama en tuhafı şu: Boston ve Portland'daki operatörler pilleri söktü, iki saat kadar yalnızca fırtınanın tellerde yarattığı akımla haberleşti.",
+      "images": [
+        "File:Bacon's chart of the Atlantic Telegraph - containing a history of telegraphy, origin and progress of the Atlantic Telegraph, description of the old and new cables, etc., etc. - illustrated by maps, LOC 2013593070.jpg",
+        "File:Corona discharge 2.jpg"
+      ]
+    },
+    {
+      "text": "2012'de benzer güçte bir fırtına, Dünya'nın yörüngesinden geçti. NASA'ya göre bir hafta erken patlasaydı, Dünya tam hedefteydi.",
+      "images": [
+        "File:STEREO and SDO see the entire sun.jpg",
+        "File:X3.2 Solar flare on 2013-05-14 at four wavelengths.jpg",
+        "File:Blue Marble Western Hemisphere.jpg"
+      ]
+    },
+    {
+      "text": "Elektrik, uydular, internet... Sence bugünün dünyası buna hazır mı?",
+      "images": [
+        "File:City Lights of the United States 2012.jpg",
+        "File:Lights of Java.jpg"
+      ]
+    }
+  ]
+}

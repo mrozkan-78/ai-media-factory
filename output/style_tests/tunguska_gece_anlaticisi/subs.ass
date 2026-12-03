@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Poppins ExtraBold,68,&H00FAEEF2&,&H00FAEEF2&,&H30270D15&,&H30270D15&,0,0,0,0,100,100,0,0,3,16,0,2,90,90,460,1
+Style: Chapter,Poppins,36,&H00FFDC3D&,&H00FAEEF2&,&H40270D15&,&H40270D15&,-1,0,0,0,100,100,2,0,3,14,0,8,48,48,120,1
+Style: AiTag,Poppins SemiBold,22,&H40FFFFFF&,&H00FFFFFF&,&H70000000&,&H70000000&,0,0,0,0,100,100,1,0,3,8,0,9,40,40,128,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.15,0:00:05.30,Chapter,,0,0,0,,{\fad(180,120)}KRATER YOK
+Dialogue: 2,0:00:05.45,0:00:15.30,Chapter,,0,0,0,,{\fad(180,120)}SİBİRYA, 1908
+Dialogue: 2,0:00:15.45,0:00:22.13,Chapter,,0,0,0,,{\fad(180,120)}ORMAN YERLE BİR
+Dialogue: 2,0:00:22.28,0:00:33.66,Chapter,,0,0,0,,{\fad(180,120)}KULİK, 1927
+Dialogue: 2,0:00:33.81,0:00:38.52,Chapter,,0,0,0,,{\fad(180,120)}HAVADA PATLAMA
+Dialogue: 2,0:00:38.67,0:00:52.92,Chapter,,0,0,0,,{\fad(180,120)}NE PATLADI?
+Dialogue: 2,0:00:53.08,0:01:01.97,Chapter,,0,0,0,,{\fad(180,120)}BUGÜNE BAKIŞ
+Dialogue: 2,0:00:00.20,0:00:02.65,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:02.85,0:00:05.30,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:08.60,0:00:11.85,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:12.05,0:00:15.30,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:28.10,0:00:30.78,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:38.72,0:00:41.46,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:45.78,0:00:48.52,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:56.14,0:00:58.96,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 1,0:00:00.04,0:00:01.57,Sub,,0,0,0,,{\fad(90,40)}Sibirya'da bir sabah {\c&H00FFDC3D&}gökyüzü{\c&H00FAEEF2&}
+Dialogue: 1,0:00:01.57,0:00:02.26,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}patladı.{\c&H00FAEEF2&}
+Dialogue: 1,0:00:02.26,0:00:03.12,Sub,,0,0,0,,{\fad(90,40)}Ama ortada ne bir
+Dialogue: 1,0:00:03.12,0:00:04.09,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}krater{\c&H00FAEEF2&} vardı,
+Dialogue: 1,0:00:04.09,0:00:04.83,Sub,,0,0,0,,{\fad(90,40)}ne de düşen bir
+Dialogue: 1,0:00:04.83,0:00:05.38,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}taş.{\c&H00FAEEF2&}
+Dialogue: 1,0:00:05.34,0:00:07.74,Sub,,0,0,0,,{\fad(90,40)}Tarih {\c&H00FFDC3D&}30{\c&H00FAEEF2&} {\c&H00FFDC3D&}Haziran{\c&H00FAEEF2&} {\c&H00FFDC3D&}1908.{\c&H00FAEEF2&}
+Dialogue: 1,0:00:07.74,0:00:08.09,Sub,,0,0,0,,{\fad(90,40)}Yer,
+Dialogue: 1,0:00:08.09,0:00:10.06,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}Sibirya'da{\c&H00FAEEF2&} {\c&H00FFDC3D&}Tunguska{\c&H00FAEEF2&} Nehri çevresindeki
+Dialogue: 1,0:00:10.06,0:00:10.91,Sub,,0,0,0,,{\fad(90,40)}ıssız orman.
+Dialogue: 1,0:00:10.91,0:00:12.75,Sub,,0,0,0,,{\fad(90,40)}Sabah saatlerinde gökyüzünde parlak
+Dialogue: 1,0:00:12.75,0:00:13.97,Sub,,0,0,0,,{\fad(90,40)}bir {\c&H00FFDC3D&}ateş{\c&H00FAEEF2&} {\c&H00FFDC3D&}topu{\c&H00FAEEF2&} belirdi
+Dialogue: 1,0:00:13.97,0:00:14.86,Sub,,0,0,0,,{\fad(90,40)}ve dev bir {\c&H00FFDC3D&}patlama{\c&H00FAEEF2&}
+Dialogue: 1,0:00:14.86,0:00:15.38,Sub,,0,0,0,,{\fad(90,40)}oldu.
+Dialogue: 1,0:00:15.34,0:00:16.57,Sub,,0,0,0,,{\fad(90,40)}Patlama yaklaşık {\c&H00FFDC3D&}iki{\c&H00FAEEF2&} {\c&H00FFDC3D&}bin{\c&H00FAEEF2&}
+Dialogue: 1,0:00:16.57,0:00:17.88,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}kilometrekarelik{\c&H00FAEEF2&} ormandaki
+Dialogue: 1,0:00:17.88,0:00:19.13,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}ağaçları{\c&H00FAEEF2&} yere serdi.
+Dialogue: 1,0:00:19.13,0:00:19.65,Sub,,0,0,0,,{\fad(90,40)}Ağaçlar,
+Dialogue: 1,0:00:19.65,0:00:20.86,Sub,,0,0,0,,{\fad(90,40)}patlamanın merkezinden
+Dialogue: 1,0:00:20.86,0:00:22.21,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}dışarı{\c&H00FAEEF2&} {\c&H00FFDC3D&}doğru{\c&H00FAEEF2&} yatmıştı.
+Dialogue: 1,0:00:22.17,0:00:23.36,Sub,,0,0,0,,{\fad(90,40)}Bölge o kadar uzaktı
+Dialogue: 1,0:00:23.36,0:00:24.52,Sub,,0,0,0,,{\fad(90,40)}ki ilk bilimsel keşif
+Dialogue: 1,0:00:24.52,0:00:26.75,Sub,,0,0,0,,{\fad(90,40)}ancak {\c&H00FFDC3D&}1927'de{\c&H00FAEEF2&} yapıldı.
+Dialogue: 1,0:00:26.75,0:00:28.07,Sub,,0,0,0,,{\fad(90,40)}Sovyet bilim insanı {\c&H00FFDC3D&}Leonid{\c&H00FAEEF2&}
+Dialogue: 1,0:00:28.07,0:00:28.53,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}Kulik,{\c&H00FAEEF2&}
+Dialogue: 1,0:00:28.53,0:00:30.38,Sub,,0,0,0,,{\fad(90,40)}yerel {\c&H00FFDC3D&}Evenki{\c&H00FAEEF2&} {\c&H00FFDC3D&}avcılarının{\c&H00FAEEF2&} rehberliğinde
+Dialogue: 1,0:00:30.38,0:00:31.40,Sub,,0,0,0,,{\fad(90,40)}bölgeye ulaştı.
+Dialogue: 1,0:00:31.40,0:00:32.55,Sub,,0,0,0,,{\fad(90,40)}Dev bir göktaşı {\c&H00FFDC3D&}çukuru{\c&H00FAEEF2&}
+Dialogue: 1,0:00:32.55,0:00:33.74,Sub,,0,0,0,,{\fad(90,40)}bulmayı bekliyordu.
+Dialogue: 1,0:00:33.70,0:00:34.93,Sub,,0,0,0,,{\fad(90,40)}Ama {\c&H00FFDC3D&}krater{\c&H00FAEEF2&} {\c&H00FFDC3D&}yoktu.{\c&H00FAEEF2&}
+Dialogue: 1,0:00:34.93,0:00:35.76,Sub,,0,0,0,,{\fad(90,40)}Ağaçların yönü,
+Dialogue: 1,0:00:35.76,0:00:36.98,Sub,,0,0,0,,{\fad(90,40)}patlamanın yerde değil,
+Dialogue: 1,0:00:36.98,0:00:38.60,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}havada{\c&H00FAEEF2&} {\c&H00FFDC3D&}olduğunu{\c&H00FAEEF2&} gösteriyordu.
+Dialogue: 1,0:00:38.56,0:00:40.01,Sub,,0,0,0,,{\fad(90,40)}Bugün çoğu bilim insanı,
+Dialogue: 1,0:00:40.01,0:00:41.43,Sub,,0,0,0,,{\fad(90,40)}yaklaşık {\c&H00FFDC3D&}elli{\c&H00FAEEF2&} {\c&H00FFDC3D&}altmış{\c&H00FAEEF2&} {\c&H00FFDC3D&}metrelik{\c&H00FAEEF2&}
+Dialogue: 1,0:00:41.43,0:00:42.67,Sub,,0,0,0,,{\fad(90,40)}taş bir {\c&H00FFDC3D&}asteroitin,{\c&H00FAEEF2&}
+Dialogue: 1,0:00:42.67,0:00:43.68,Sub,,0,0,0,,{\fad(90,40)}yerden beş ile on
+Dialogue: 1,0:00:43.68,0:00:45.93,Sub,,0,0,0,,{\fad(90,40)}kilometre yüksekte parçalandığını düşünüyor.
+Dialogue: 1,0:00:45.93,0:00:47.69,Sub,,0,0,0,,{\fad(90,40)}Patlamanın gücüne dair tahminler
+Dialogue: 1,0:00:47.69,0:00:48.79,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}üç{\c&H00FAEEF2&} ile {\c&H00FFDC3D&}yirmi{\c&H00FAEEF2&} {\c&H00FFDC3D&}megaton{\c&H00FAEEF2&}
+Dialogue: 1,0:00:48.79,0:00:49.92,Sub,,0,0,0,,{\fad(90,40)}arasında değişiyor.
+Dialogue: 1,0:00:49.92,0:00:51.60,Sub,,0,0,0,,{\fad(90,40)}Bazıları ise suçlunun {\c&H00FFDC3D&}kuyruklu{\c&H00FAEEF2&}
+Dialogue: 1,0:00:51.60,0:00:53.00,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}yıldız{\c&H00FAEEF2&} olduğunu savunuyor.
+Dialogue: 1,0:00:52.96,0:00:55.35,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}2013'te{\c&H00FAEEF2&} Rusya'nın {\c&H00FFDC3D&}Çelyabinsk{\c&H00FAEEF2&} kentinde
+Dialogue: 1,0:00:55.35,0:00:56.53,Sub,,0,0,0,,{\fad(90,40)}benzer ama çok {\c&H00FFDC3D&}daha{\c&H00FAEEF2&}
+Dialogue: 1,0:00:56.53,0:00:57.60,Sub,,0,0,0,,{\fad(90,40)}{\c&H00FFDC3D&}küçük{\c&H00FAEEF2&} bir hava patlaması
+Dialogue: 1,0:00:57.60,0:00:58.26,Sub,,0,0,0,,{\fad(90,40)}yaşandı.
+Dialogue: 1,0:00:58.26,0:00:59.69,Sub,,0,0,0,,{\fad(90,40)}Peki gökyüzünden gelecek bir
+Dialogue: 1,0:00:59.69,0:01:01.47,Sub,,0,0,0,,{\fad(90,40)}sonraki cismi {\c&H00FFDC3D&}önceden{\c&H00FAEEF2&} {\c&H00FFDC3D&}görebilecek{\c&H00FAEEF2&}
+Dialogue: 1,0:01:01.47,0:01:02.05,Sub,,0,0,0,,{\fad(90,40)}miyiz?

@@ -1,0 +1,32 @@
+﻿video:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 19
+  min_seconds: 35
+  max_seconds: 60
+  max_shot_seconds: 4.5      # tek görsel ekranda en fazla bu kadar kalır
+  segment_gap: 0.18          # cümleler arası sessizlik (sn)
+
+voice:
+  engine: edge               # edge | piper
+  edge_voice: tr-TR-AhmetNeural
+  edge_rate: "+14%"
+  piper_model: assets/voices/tr_TR-dfki-medium.onnx
+  piper_length_scale: 0.95
+
+subtitles:
+  font: Arial Black
+  size: 78
+  max_words: 3               # ekranda aynı anda en fazla kelime
+  margin_v: 620              # alttan uzaklık (px)
+
+images:
+  source: wikimedia          # anahtarsız; pexels/pixabay .env'de anahtar olursa eklenir
+  thumb_width: 1920          # Wikimedia standart küçük resim boyutu (standart dışı boyut 429 verir)
+  allowed_licenses: ["public domain", "pd", "cc0", "cc by", "cc by-sa"]
+  user_agent: "AI-Media-Factory/0.1 (personal non-commercial pipeline)"
+
+audio:
+  target_lufs: -14
+  music_volume: 0.10

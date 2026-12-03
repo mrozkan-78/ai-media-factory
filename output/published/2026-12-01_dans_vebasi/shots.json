@@ -1,0 +1,308 @@
+[
+ {
+  "kind": "ai",
+  "id": "s01a",
+  "prompt": "empty medieval cobblestone street at dusk, half-timbered houses, scattered dry leaves, a single lantern glowing, mist, nobody visible",
+  "motion": "push_fast",
+  "pick": 0,
+  "sfx": "riser",
+  "start": 0.0,
+  "end": 2.007,
+  "chapter": "DANS VEBASI",
+  "f0": 0,
+  "f1": 60,
+  "frames": 60
+ },
+ {
+  "kind": "archive",
+  "title": "File:The dancing mania, by Hondius Wellcome M0013485.jpg",
+  "motion": "zoom_in",
+  "start": 2.007,
+  "end": 4.014,
+  "chapter": "DANS VEBASI",
+  "f0": 60,
+  "f1": 120,
+  "frames": 60
+ },
+ {
+  "kind": "ai",
+  "id": "s01b",
+  "prompt": "medieval stone street crowded with silhouettes of people in motion, long shadows, torchlight, dust rising, seen from far away, backs turned",
+  "motion": "pan_right",
+  "pick": 0,
+  "sfx": "wind",
+  "start": 4.014,
+  "end": 6.021000000000001,
+  "chapter": "DANS VEBASI",
+  "f0": 120,
+  "f1": 181,
+  "frames": 61
+ },
+ {
+  "kind": "graphic",
+  "graphic": "location_card",
+  "spec": {
+   "title": "1518",
+   "subtitle": "Strazburg, Kutsal Roma İmparatorluğu",
+   "bounds": [
+    3,
+    14,
+    44.5,
+    53
+   ],
+   "pin": [
+    7.75,
+    48.58
+   ],
+   "pin_label": "Strazburg"
+  },
+  "w": 0.9,
+  "sfx": "whoosh",
+  "start": 6.021,
+  "end": 8.66203448275862,
+  "chapter": "TEMMUZ 1518",
+  "f0": 181,
+  "f1": 260,
+  "frames": 79
+ },
+ {
+  "kind": "archive",
+  "title": "File:Geography 069 - Map of Strasbourg Birds Eye View - 1548.jpg",
+  "motion": "zoom_in",
+  "start": 8.66203448275862,
+  "end": 11.596517241379312,
+  "chapter": "TEMMUZ 1518",
+  "f0": 260,
+  "f1": 348,
+  "frames": 88
+ },
+ {
+  "kind": "archive",
+  "title": "File:Cathedrale Notre Dame Strasboug France.jpg",
+  "motion": "rise",
+  "sfx": "note",
+  "start": 11.596517241379312,
+  "end": 14.531000000000002,
+  "chapter": "TEMMUZ 1518",
+  "f0": 348,
+  "f1": 436,
+  "frames": 88
+ },
+ {
+  "kind": "graphic",
+  "graphic": "stat_cards",
+  "spec": {
+   "title": "KAYNAKLARA GÖRE",
+   "items": [
+    [
+     "1",
+     "KADIN, TEMMUZ 1518"
+    ],
+    [
+     "~400",
+     "DANSÇI, BİR AY İÇİNDE"
+    ]
+   ],
+   "tag": "KESİN SAYI YOK"
+  },
+  "w": 1.2,
+  "sfx": "tick",
+  "start": 14.531,
+  "end": 16.686125,
+  "chapter": "YAYILIYOR",
+  "f0": 436,
+  "f1": 501,
+  "frames": 65
+ },
+ {
+  "kind": "archive",
+  "title": "File:Dance at Molenbeek.jpg",
+  "motion": "pan_left",
+  "start": 16.686125,
+  "end": 18.4820625,
+  "chapter": "YAYILIYOR",
+  "f0": 501,
+  "f1": 554,
+  "frames": 53
+ },
+ {
+  "kind": "ai",
+  "id": "s03c",
+  "prompt": "wooden guildhall interior with bare floor, scattered shoes and worn boots, shafts of dusty light, empty, long shadows",
+  "motion": "zoom_in",
+  "pick": 0,
+  "sfx": "hum",
+  "start": 18.4820625,
+  "end": 20.278000000000002,
+  "chapter": "YAYILIYOR",
+  "f0": 554,
+  "f1": 608,
+  "frames": 54
+ },
+ {
+  "kind": "graphic",
+  "graphic": "cause_chain",
+  "spec": {
+   "title": "YÖNETİMİN HAMLESİ",
+   "steps": [
+    "Hastalık sanıldı",
+    "Salonlar + müzisyenler",
+    "Dans daha da yayıldı"
+   ]
+  },
+  "w": 1.4,
+  "sfx": "whoosh",
+  "start": 20.278,
+  "end": 23.26576470588235,
+  "chapter": "YANLIŞ ÇÖZÜM",
+  "f0": 608,
+  "f1": 698,
+  "frames": 90
+ },
+ {
+  "kind": "archive",
+  "title": "File:Three epileptic women each supported by two men. Engraving b Wellcome L0000386.jpg",
+  "motion": "zoom_in",
+  "start": 23.26576470588235,
+  "end": 25.399882352941173,
+  "chapter": "YANLIŞ ÇÖZÜM",
+  "f0": 698,
+  "f1": 762,
+  "frames": 64
+ },
+ {
+  "kind": "ai",
+  "id": "s04c",
+  "prompt": "old wooden lute and fiddle lying on a stone floor in an empty hall, warm candle light, dust, medieval",
+  "motion": "push_fast",
+  "pick": 0,
+  "sfx": "note",
+  "start": 25.399882352941173,
+  "end": 27.533999999999995,
+  "chapter": "YANLIŞ ÇÖZÜM",
+  "f0": 762,
+  "f1": 826,
+  "frames": 64
+ },
+ {
+  "kind": "ai",
+  "id": "s05a",
+  "prompt": "heavy medieval city council chamber, empty long table, parchment documents, iron candelabra, cold light, no people",
+  "motion": "pan_right",
+  "pick": 0,
+  "sfx": "hum",
+  "start": 27.534,
+  "end": 30.304882352941174,
+  "chapter": "KANITLANAMADI",
+  "f0": 826,
+  "f1": 909,
+  "frames": 83
+ },
+ {
+  "kind": "graphic",
+  "graphic": "verdict",
+  "spec": {
+   "kicker": "ÖLÜ SAYISI",
+   "title": "DÖNEMİN\nKAYITLARINDA",
+   "verdict": "YOK",
+   "subtitle": "Ölümler yalnızca sonraki\nanlatımlarda geçiyor."
+  },
+  "w": 1.4,
+  "sfx": "impact",
+  "start": 30.304882352941174,
+  "end": 34.18411764705882,
+  "chapter": "KANITLANAMADI",
+  "f0": 909,
+  "f1": 1026,
+  "frames": 117
+ },
+ {
+  "kind": "archive",
+  "title": "File:Epileptics Walking to the Left MET DP825761.jpg",
+  "motion": "zoom_out",
+  "start": 34.18411764705882,
+  "end": 36.955,
+  "chapter": "KANITLANAMADI",
+  "f0": 1026,
+  "f1": 1109,
+  "frames": 83
+ },
+ {
+  "kind": "graphic",
+  "graphic": "versus",
+  "spec": {
+   "title": "İKİ AÇIKLAMA",
+   "left": [
+    "ÇAVDAR\nMANTARI?",
+    "Zehirlenme\ndans ettirmez",
+    "Tarihçi Waller\nreddediyor"
+   ],
+   "right": [
+    "KİTLESEL\nPSİKOJENİK",
+    "Açlık, salgın,\nkorku",
+    "Bugün en yaygın görüş"
+   ]
+  },
+  "w": 1.7,
+  "sfx": "whoosh",
+  "start": 36.955,
+  "end": 42.2737027027027,
+  "chapter": "NEDEN?",
+  "f0": 1109,
+  "f1": 1268,
+  "frames": 159
+ },
+ {
+  "kind": "ai",
+  "id": "s06b",
+  "prompt": "close view of rye ears in a misty field at dawn, dark ergot fungus on the grain, shallow depth of field",
+  "motion": "zoom_in",
+  "pick": 0,
+  "sfx": "wind",
+  "start": 42.2737027027027,
+  "end": 45.40235135135135,
+  "chapter": "NEDEN?",
+  "f0": 1268,
+  "f1": 1362,
+  "frames": 94
+ },
+ {
+  "kind": "archive",
+  "title": "File:The dancing mania Wellcome M0014846.jpg",
+  "motion": "pan_right",
+  "start": 45.40235135135135,
+  "end": 48.531,
+  "chapter": "NEDEN?",
+  "f0": 1362,
+  "f1": 1456,
+  "frames": 94
+ },
+ {
+  "kind": "archive",
+  "title": "File:Hondius I, Bruegel I - The Dancing Mania - Gothenburg Museum of Art - G Q 636-1911.tif",
+  "motion": "zoom_out",
+  "sfx": "riser",
+  "start": 48.531,
+  "end": 50.91418181818182,
+  "chapter": "SENCE?",
+  "f0": 1456,
+  "f1": 1527,
+  "frames": 71
+ },
+ {
+  "kind": "graphic",
+  "graphic": "end_card",
+  "spec": {
+   "title": "Sence 1518'de\nne oldu?",
+   "subtitle": "Düşünceni yorumlara yaz"
+  },
+  "w": 1.2,
+  "sfx": "note",
+  "start": 50.91418181818182,
+  "end": 53.774,
+  "chapter": "SENCE?",
+  "f0": 1527,
+  "f1": 1613,
+  "frames": 86
+ }
+]

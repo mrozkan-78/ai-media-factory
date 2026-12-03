@@ -1,0 +1,81 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat ExtraBold,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,0,0,1,6,3,2,80,80,420,1
+Style: Chapter,Montserrat Bold,36,&H0000B0FF&,&H00FFFFFF,&H40201A0B,&H40201A0B,0,0,0,0,100,100,2,0,3,14,0,7,48,48,92,1
+Style: AiTag,Montserrat SemiBold,22,&H40FFFFFF,&H00FFFFFF,&H70000000,&H70000000,0,0,0,0,100,100,1,0,3,8,0,9,40,40,100,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.15,0:00:06.02,Chapter,,0,0,0,,{\fad(180,120)}DANS VEBASI
+Dialogue: 2,0:00:06.17,0:00:14.53,Chapter,,0,0,0,,{\fad(180,120)}TEMMUZ 1518
+Dialogue: 2,0:00:14.68,0:00:20.28,Chapter,,0,0,0,,{\fad(180,120)}YAYILIYOR
+Dialogue: 2,0:00:20.43,0:00:27.53,Chapter,,0,0,0,,{\fad(180,120)}YANLIŞ ÇÖZÜM
+Dialogue: 2,0:00:27.68,0:00:36.96,Chapter,,0,0,0,,{\fad(180,120)}KANITLANAMADI
+Dialogue: 2,0:00:37.10,0:00:48.53,Chapter,,0,0,0,,{\fad(180,120)}NEDEN?
+Dialogue: 2,0:00:48.68,0:00:53.77,Chapter,,0,0,0,,{\fad(180,120)}SENCE?
+Dialogue: 2,0:00:00.20,0:00:02.01,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:04.21,0:00:06.02,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:18.68,0:00:20.28,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:25.60,0:00:27.53,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:27.73,0:00:30.30,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:42.47,0:00:45.40,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 1,0:00:00.04,0:00:02.09,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}1518{\c&H00FFFFFF&} YAZINDA {\c&H0000B0FF&}STRAZBURG{\c&H00FFFFFF&}
+Dialogue: 1,0:00:02.09,0:00:03.19,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SOKAKLARINDA BİR KADIN
+Dialogue: 1,0:00:03.19,0:00:04.20,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DURMADAN {\c&H0000B0FF&}DANS{\c&H00FFFFFF&} ETMEYE
+Dialogue: 1,0:00:04.20,0:00:04.82,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BAŞLADI.
+Dialogue: 1,0:00:04.82,0:00:06.10,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÜNLERCE {\c&H0000B0FF&}DURMADI.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:06.06,0:00:06.76,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}OLAY,
+Dialogue: 1,0:00:06.76,0:00:07.75,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}O ZAMANLAR {\c&H0000B0FF&}KUTSAL{\c&H00FFFFFF&}
+Dialogue: 1,0:00:07.75,0:00:08.62,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}ROMA{\c&H00FFFFFF&} İMPARATORLUĞU'NA
+Dialogue: 1,0:00:08.62,0:00:09.80,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BAĞLI OLAN STRAZBURG'DA
+Dialogue: 1,0:00:09.80,0:00:10.41,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YAŞANDI.
+Dialogue: 1,0:00:10.41,0:00:12.34,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}TEMMUZ{\c&H00FFFFFF&} {\c&H0000B0FF&}1518'Dİ;{\c&H00FFFFFF&}
+Dialogue: 1,0:00:12.34,0:00:13.13,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ŞEHİR {\c&H0000B0FF&}KITLIK{\c&H00FFFFFF&} VE
+Dialogue: 1,0:00:13.13,0:00:14.61,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}HASTALIKLARLA{\c&H00FFFFFF&} BOĞUŞUYORDU.
+Dialogue: 1,0:00:14.57,0:00:15.72,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}BİRKAÇ{\c&H00FFFFFF&} {\c&H0000B0FF&}GÜN{\c&H00FFFFFF&} İÇİNDE
+Dialogue: 1,0:00:15.72,0:00:17.06,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YANINA BAŞKALARI KATILDI.
+Dialogue: 1,0:00:17.06,0:00:18.27,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KAYNAKLARA GÖRE BİR
+Dialogue: 1,0:00:18.27,0:00:18.95,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}AY İÇİNDE SAYI
+Dialogue: 1,0:00:18.95,0:00:19.78,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YAKLAŞIK {\c&H0000B0FF&}DÖRT{\c&H00FFFFFF&} {\c&H0000B0FF&}YÜZE{\c&H00FFFFFF&}
+Dialogue: 1,0:00:19.78,0:00:20.36,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ÇIKTI.
+Dialogue: 1,0:00:20.32,0:00:21.33,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ŞEHİR YÖNETİMİ BUNU
+Dialogue: 1,0:00:21.33,0:00:22.41,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR {\c&H0000B0FF&}HASTALIK{\c&H00FFFFFF&} SANDI.
+Dialogue: 1,0:00:22.41,0:00:23.71,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DANSIN GEÇMESİ İÇİN
+Dialogue: 1,0:00:23.71,0:00:25.08,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}SALONLAR{\c&H00FFFFFF&} AÇIP {\c&H0000B0FF&}MÜZİSYENLER{\c&H00FFFFFF&}
+Dialogue: 1,0:00:25.08,0:00:25.57,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}TUTTU.
+Dialogue: 1,0:00:25.57,0:00:26.40,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}TERS{\c&H00FFFFFF&} {\c&H0000B0FF&}TEPTİ:{\c&H00FFFFFF&}
+Dialogue: 1,0:00:26.40,0:00:27.04,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DANS DAHA DA
+Dialogue: 1,0:00:27.04,0:00:27.61,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YAYILDI.
+Dialogue: 1,0:00:27.57,0:00:28.82,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SONUNDA HERKESE AÇIK
+Dialogue: 1,0:00:28.82,0:00:29.55,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DANS VE MÜZİK
+Dialogue: 1,0:00:29.55,0:00:30.33,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}YASAKLANDI.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:30.33,0:00:31.70,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}BAZI{\c&H00FFFFFF&} {\c&H0000B0FF&}ANLATIMLARA{\c&H00FFFFFF&} {\c&H0000B0FF&}GÖRE{\c&H00FFFFFF&}
+Dialogue: 1,0:00:31.70,0:00:32.97,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DANSÇILAR KALP KRİZİ
+Dialogue: 1,0:00:32.97,0:00:34.20,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}VE BİTKİNLİKTEN ÖLDÜ,
+Dialogue: 1,0:00:34.20,0:00:35.26,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}AMA DÖNEMİN STRAZBURG
+Dialogue: 1,0:00:35.26,0:00:36.23,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KAYITLARI ÖLÜMLERDEN
+Dialogue: 1,0:00:36.23,0:00:37.04,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}SÖZ{\c&H00FFFFFF&} {\c&H0000B0FF&}ETMİYOR.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:36.99,0:00:37.82,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}PEKİ {\c&H0000B0FF&}NEDEN?{\c&H00FFFFFF&}
+Dialogue: 1,0:00:37.82,0:00:39.40,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}ÇAVDAR{\c&H00FFFFFF&} {\c&H0000B0FF&}MANTARI{\c&H00FFFFFF&} ZEHİRLENMESİ
+Dialogue: 1,0:00:39.40,0:00:40.04,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DENİLDİ,
+Dialogue: 1,0:00:40.04,0:00:40.88,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}AMA TARİHÇİ JOHN
+Dialogue: 1,0:00:40.88,0:00:41.85,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}WALLER{\c&H00FFFFFF&} BU AÇIKLAMAYI
+Dialogue: 1,0:00:41.85,0:00:42.85,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}DAYANAKSIZ BULUYOR.
+Dialogue: 1,0:00:42.85,0:00:43.93,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BUGÜN EN YAYGIN
+Dialogue: 1,0:00:43.93,0:00:44.46,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}GÖRÜŞ,
+Dialogue: 1,0:00:44.46,0:00:45.54,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}AÇLIK VE SALGINLARIN
+Dialogue: 1,0:00:45.54,0:00:46.91,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}YARATTIĞI {\c&H0000B0FF&}KORKUNUN{\c&H00FFFFFF&} TETİKLEDİĞİ
+Dialogue: 1,0:00:46.91,0:00:48.61,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}KİTLESEL {\c&H0000B0FF&}PSİKOJENİK{\c&H00FFFFFF&} HASTALIK.
+Dialogue: 1,0:00:48.57,0:00:49.21,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}KORKU,{\c&H00FFFFFF&}
+Dialogue: 1,0:00:49.21,0:00:49.93,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}BİR ŞEHRİ KENDİ
+Dialogue: 1,0:00:49.93,0:00:50.91,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}İSTEĞİ DIŞINDA {\c&H0000B0FF&}DANS{\c&H00FFFFFF&}
+Dialogue: 1,0:00:50.91,0:00:51.70,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}ETTİREBİLİR Mİ?
+Dialogue: 1,0:00:51.70,0:00:53.34,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}SENCE {\c&H0000B0FF&}1518'DE{\c&H00FFFFFF&} {\c&H0000B0FF&}NE{\c&H00FFFFFF&}
+Dialogue: 1,0:00:53.34,0:00:53.85,Sub,,0,0,0,,{\fscx86\fscy86\t(0,110,\fscx100\fscy100)\fad(40,0)}{\c&H0000B0FF&}OLDU?{\c&H00FFFFFF&}

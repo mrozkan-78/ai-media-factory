@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Zilla Slab,80,&H007AC2E8&,&H00DCEBF5&,&H00000000&,&H90000000&,-1,0,0,0,100,100,0,0,1,6,3,2,80,80,440,1
+Style: Chapter,Zilla Slab,36,&H007AC2E8&,&H00DCEBF5&,&H4010141A&,&H4010141A&,-1,0,0,0,100,100,2,0,3,14,0,7,48,48,92,1
+Style: AiTag,Zilla Slab SemiBold,22,&H40FFFFFF&,&H00FFFFFF&,&H70000000&,&H70000000&,0,0,0,0,100,100,1,0,3,8,0,9,40,40,100,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.15,0:00:05.52,Chapter,,0,0,0,,{\fad(180,120)}KRATER YOK
+Dialogue: 2,0:00:05.67,0:00:15.93,Chapter,,0,0,0,,{\fad(180,120)}SİBİRYA, 1908
+Dialogue: 2,0:00:16.08,0:00:23.14,Chapter,,0,0,0,,{\fad(180,120)}ORMAN YERLE BİR
+Dialogue: 2,0:00:23.28,0:00:35.43,Chapter,,0,0,0,,{\fad(180,120)}KULİK, 1927
+Dialogue: 2,0:00:35.58,0:00:40.86,Chapter,,0,0,0,,{\fad(180,120)}HAVADA PATLAMA
+Dialogue: 2,0:00:41.01,0:00:56.31,Chapter,,0,0,0,,{\fad(180,120)}NE PATLADI?
+Dialogue: 2,0:00:56.46,0:01:05.65,Chapter,,0,0,0,,{\fad(180,120)}BUGÜNE BAKIŞ
+Dialogue: 2,0:00:00.20,0:00:02.76,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:02.96,0:00:05.52,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:08.95,0:00:12.34,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:12.54,0:00:15.93,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:29.48,0:00:32.36,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:41.06,0:00:44.01,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:48.63,0:00:51.58,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:59.63,0:01:02.54,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 1,0:00:00.04,0:00:01.57,Sub,,0,0,0,,{\k64}SİBİRYA'DA {\k16}BİR {\k36}SABAH {\k37}GÖKYÜZÜ
+Dialogue: 1,0:00:01.57,0:00:02.21,Sub,,0,0,0,,{\k49}PATLADI.
+Dialogue: 1,0:00:02.21,0:00:03.28,Sub,,0,0,0,,{\k32}AMA {\k41}ORTADA {\k19}NE {\k15}BİR
+Dialogue: 1,0:00:03.28,0:00:04.33,Sub,,0,0,0,,{\k45}KRATER {\k40}VARDI,
+Dialogue: 1,0:00:04.33,0:00:05.07,Sub,,0,0,0,,{\k16}NE {\k10}DE {\k34}DÜŞEN {\k14}BİR
+Dialogue: 1,0:00:05.07,0:00:05.60,Sub,,0,0,0,,{\k32}TAŞ.
+Dialogue: 1,0:00:05.56,0:00:07.92,Sub,,0,0,0,,{\k51}TARİH {\k1}30 {\k1}HAZİRAN {\k169}1908.
+Dialogue: 1,0:00:07.92,0:00:08.32,Sub,,0,0,0,,{\k24}YER,
+Dialogue: 1,0:00:08.32,0:00:10.34,Sub,,0,0,0,,{\k56}SİBİRYA'DA {\k50}TUNGUSKA {\k30}NEHRİ {\k66}ÇEVRESİNDEKİ
+Dialogue: 1,0:00:10.34,0:00:11.19,Sub,,0,0,0,,{\k32}ISSIZ {\k37}ORMAN.
+Dialogue: 1,0:00:11.19,0:00:13.37,Sub,,0,0,0,,{\k61}SABAH {\k58}SAATLERİNDE {\k60}GÖKYÜZÜNDE {\k37}PARLAK
+Dialogue: 1,0:00:13.37,0:00:14.60,Sub,,0,0,0,,{\k15}BİR {\k28}ATEŞ {\k23}TOPU {\k42}BELİRDİ
+Dialogue: 1,0:00:14.60,0:00:15.52,Sub,,0,0,0,,{\k12}VE {\k25}DEV {\k14}BİR {\k40}PATLAMA
+Dialogue: 1,0:00:15.52,0:00:16.01,Sub,,0,0,0,,{\k29}OLDU.
+Dialogue: 1,0:00:15.97,0:00:17.37,Sub,,0,0,0,,{\k60}PATLAMA {\k52}YAKLAŞIK {\k18}İKİ {\k9}BİN
+Dialogue: 1,0:00:17.37,0:00:18.75,Sub,,0,0,0,,{\k83}KİLOMETREKARELİK {\k54}ORMANDAKİ
+Dialogue: 1,0:00:18.75,0:00:19.89,Sub,,0,0,0,,{\k38}AĞAÇLARI {\k20}YERE {\k41}SERDİ.
+Dialogue: 1,0:00:19.89,0:00:20.65,Sub,,0,0,0,,{\k59}AĞAÇLAR,
+Dialogue: 1,0:00:20.65,0:00:21.89,Sub,,0,0,0,,{\k55}PATLAMANIN {\k68}MERKEZİNDEN
+Dialogue: 1,0:00:21.89,0:00:23.22,Sub,,0,0,0,,{\k31}DIŞARI {\k29}DOĞRU {\k52}YATMIŞTI.
+Dialogue: 1,0:00:23.18,0:00:24.62,Sub,,0,0,0,,{\k58}BÖLGE {\k13}O {\k31}KADAR {\k42}UZAKTI
+Dialogue: 1,0:00:24.62,0:00:25.78,Sub,,0,0,0,,{\k15}Kİ {\k22}İLK {\k47}BİLİMSEL {\k31}KEŞİF
+Dialogue: 1,0:00:25.78,0:00:27.90,Sub,,0,0,0,,{\k42}ANCAK {\k113}1927'DE {\k41}YAPILDI.
+Dialogue: 1,0:00:27.90,0:00:29.53,Sub,,0,0,0,,{\k66}SOVYET {\k25}BİLİM {\k36}İNSANI {\k36}LEONİD
+Dialogue: 1,0:00:29.53,0:00:30.04,Sub,,0,0,0,,{\k34}KULİK,
+Dialogue: 1,0:00:30.04,0:00:31.98,Sub,,0,0,0,,{\k36}YEREL {\k35}EVENKİ {\k61}AVCILARININ {\k62}REHBERLİĞİNDE
+Dialogue: 1,0:00:31.98,0:00:33.00,Sub,,0,0,0,,{\k41}BÖLGEYE {\k45}ULAŞTI.
+Dialogue: 1,0:00:33.00,0:00:34.33,Sub,,0,0,0,,{\k44}DEV {\k15}BİR {\k43}GÖKTAŞI {\k31}ÇUKURU
+Dialogue: 1,0:00:34.33,0:00:35.51,Sub,,0,0,0,,{\k37}BULMAYI {\k61}BEKLİYORDU.
+Dialogue: 1,0:00:35.47,0:00:36.85,Sub,,0,0,0,,{\k38}AMA {\k45}KRATER {\k38}YOKTU.
+Dialogue: 1,0:00:36.85,0:00:37.96,Sub,,0,0,0,,{\k66}AĞAÇLARIN {\k31}YÖNÜ,
+Dialogue: 1,0:00:37.96,0:00:39.37,Sub,,0,0,0,,{\k56}PATLAMANIN {\k34}YERDE {\k39}DEĞİL,
+Dialogue: 1,0:00:39.37,0:00:40.94,Sub,,0,0,0,,{\k34}HAVADA {\k34}OLDUĞUNU {\k70}GÖSTERİYORDU.
+Dialogue: 1,0:00:40.90,0:00:42.66,Sub,,0,0,0,,{\k60}BUGÜN {\k27}ÇOĞU {\k27}BİLİM {\k46}İNSANI,
+Dialogue: 1,0:00:42.66,0:00:44.15,Sub,,0,0,0,,{\k50}YAKLAŞIK {\k25}ELLİ {\k36}ALTMIŞ {\k38}METRELİK
+Dialogue: 1,0:00:44.15,0:00:45.38,Sub,,0,0,0,,{\k24}TAŞ {\k16}BİR {\k70}ASTEROİTİN,
+Dialogue: 1,0:00:45.38,0:00:46.44,Sub,,0,0,0,,{\k46}YERDEN {\k22}BEŞ {\k15}İLE {\k23}ON
+Dialogue: 1,0:00:46.44,0:00:48.71,Sub,,0,0,0,,{\k50}KİLOMETRE {\k43}YÜKSEKTE {\k72}PARÇALANDIĞINI {\k46}DÜŞÜNÜYOR.
+Dialogue: 1,0:00:48.71,0:00:50.82,Sub,,0,0,0,,{\k75}PATLAMANIN {\k37}GÜCÜNE {\k31}DAİR {\k58}TAHMİNLER
+Dialogue: 1,0:00:50.82,0:00:51.88,Sub,,0,0,0,,{\k16}ÜÇ {\k20}İLE {\k31}YİRMİ {\k39}MEGATON
+Dialogue: 1,0:00:51.88,0:00:52.96,Sub,,0,0,0,,{\k41}ARASINDA {\k52}DEĞİŞİYOR.
+Dialogue: 1,0:00:52.96,0:00:55.01,Sub,,0,0,0,,{\k82}BAZILARI {\k31}İSE {\k45}SUÇLUNUN {\k46}KUYRUKLU
+Dialogue: 1,0:00:55.01,0:00:56.39,Sub,,0,0,0,,{\k36}YILDIZ {\k31}OLDUĞUNU {\k51}SAVUNUYOR.
+Dialogue: 1,0:00:56.35,0:00:58.78,Sub,,0,0,0,,{\k90}2013'TE {\k46}RUSYA'NIN {\k59}ÇELYABİNSK {\k46}KENTİNDE
+Dialogue: 1,0:00:58.78,0:00:59.91,Sub,,0,0,0,,{\k50}BENZER {\k17}AMA {\k24}ÇOK {\k21}DAHA
+Dialogue: 1,0:00:59.91,0:01:01.12,Sub,,0,0,0,,{\k31}KÜÇÜK {\k16}BİR {\k21}HAVA {\k53}PATLAMASI
+Dialogue: 1,0:01:01.12,0:01:01.77,Sub,,0,0,0,,{\k49}YAŞANDI.
+Dialogue: 1,0:01:01.77,0:01:03.32,Sub,,0,0,0,,{\k34}PEKİ {\k65}GÖKYÜZÜNDEN {\k39}GELECEK {\k17}BİR
+Dialogue: 1,0:01:03.32,0:01:05.17,Sub,,0,0,0,,{\k45}SONRAKİ {\k34}CİSMİ {\k45}ÖNCEDEN {\k59}GÖREBİLECEK
+Dialogue: 1,0:01:05.17,0:01:05.73,Sub,,0,0,0,,{\k36}MİYİZ?

@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Arial Black,78,&H00FFFFFF,&H0000E5FF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,7,3,2,70,70,620,1
+Style: Title,Arial Black,64,&H0000D7FF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,3,18,0,8,60,60,190,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.15,0:00:03.20,Title,,0,0,0,,{\fad(200,250)}1859 GÜNEŞ FIRTINASI
+Dialogue: 0,0:00:00.04,0:00:02.23,Sub,,0,0,0,,{\fad(60,0)}{\k138}1859'DA {\k47}GÜNEŞ'TEN {\k34}KOPAN
+Dialogue: 0,0:00:02.23,0:00:03.00,Sub,,0,0,0,,{\fad(60,0)}{\k13}BİR {\k63}FIRTINA,
+Dialogue: 0,0:00:03.00,0:00:04.66,Sub,,0,0,0,,{\fad(60,0)}{\k45}TELGRAF {\k65}MAKİNELERİNDEN {\k56}KIVILCIMLAR
+Dialogue: 0,0:00:04.66,0:00:05.34,Sub,,0,0,0,,{\fad(60,0)}{\k69}SAÇTIRDI.
+Dialogue: 0,0:00:05.34,0:00:06.71,Sub,,0,0,0,,{\fad(60,0)}{\k1}1 {\k84}EYLÜL'DE {\k53}ASTRONOM
+Dialogue: 0,0:00:06.71,0:00:07.72,Sub,,0,0,0,,{\fad(60,0)}{\k34}RİCHARD {\k67}CARRİNGTON,
+Dialogue: 0,0:00:07.72,0:00:08.94,Sub,,0,0,0,,{\fad(60,0)}{\k43}GÜNEŞ'TE {\k24}GÖZ {\k55}KAMAŞTIRICI
+Dialogue: 0,0:00:08.94,0:00:09.78,Sub,,0,0,0,,{\fad(60,0)}{\k32}BEYAZ {\k14}BİR {\k38}PARLAMA
+Dialogue: 0,0:00:09.78,0:00:10.29,Sub,,0,0,0,,{\fad(60,0)}{\k51}GÖRDÜ.
+Dialogue: 0,0:00:10.29,0:00:11.05,Sub,,0,0,0,,{\fad(60,0)}{\k33}İLK {\k26}KEZ {\k17}BİR
+Dialogue: 0,0:00:11.05,0:00:12.89,Sub,,0,0,0,,{\fad(60,0)}{\k30}GÜNEŞ {\k49}PATLAMASI {\k105}GÖZLEMLENMİŞTİ.
+Dialogue: 0,0:00:12.89,0:00:13.95,Sub,,0,0,0,,{\fad(60,0)}{\k45}BİR {\k36}GÜNDEN {\k25}KISA
+Dialogue: 0,0:00:13.95,0:00:14.53,Sub,,0,0,0,,{\fad(60,0)}{\k58}SÜREDE,
+Dialogue: 0,0:00:14.53,0:00:15.65,Sub,,0,0,0,,{\fad(60,0)}{\k48}GÜNEŞ'TEN {\k44}FIRLAYAN {\k20}DEV
+Dialogue: 0,0:00:15.65,0:00:16.52,Sub,,0,0,0,,{\fad(60,0)}{\k15}BİR {\k41}PLAZMA {\k31}BULUTU
+Dialogue: 0,0:00:16.52,0:00:17.50,Sub,,0,0,0,,{\fad(60,0)}{\k37}DÜNYA'YA {\k61}ÇARPTI.
+Dialogue: 0,0:00:17.50,0:00:18.83,Sub,,0,0,0,,{\fad(60,0)}{\k36}KUTUP {\k41}IŞIKLARI {\k56}KÜBA'DA,
+Dialogue: 0,0:00:18.83,0:00:19.44,Sub,,0,0,0,,{\fad(60,0)}{\k61}HAWAİİ'DE,
+Dialogue: 0,0:00:19.44,0:00:20.74,Sub,,0,0,0,,{\fad(60,0)}{\k56}KOLOMBİYA'DA {\k18}BİLE {\k57}GÖRÜLDÜ.
+Dialogue: 0,0:00:20.74,0:00:22.02,Sub,,0,0,0,,{\fad(60,0)}{\k82}GAZETELERE {\k24}GÖRE {\k22}ROCKY
+Dialogue: 0,0:00:22.02,0:00:23.42,Sub,,0,0,0,,{\fad(60,0)}{\k57}DAĞLARI'NDAKİ {\k82}MADENCİLER,
+Dialogue: 0,0:00:23.42,0:00:24.28,Sub,,0,0,0,,{\fad(60,0)}{\k35}SABAH {\k21}OLDU {\k31}SANIP
+Dialogue: 0,0:00:24.28,0:00:25.38,Sub,,0,0,0,,{\fad(60,0)}{\k43}KAHVALTI {\k66}HAZIRLADI.
+Dialogue: 0,0:00:25.38,0:00:26.99,Sub,,0,0,0,,{\fad(60,0)}{\k68}TELGRAF {\k33}HATLARI {\k60}ÇÖKTÜ,
+Dialogue: 0,0:00:26.99,0:00:28.41,Sub,,0,0,0,,{\fad(60,0)}{\k36}BAZI {\k64}OPERATÖRLERİ {\k43}ELEKTRİK
+Dialogue: 0,0:00:28.41,0:00:29.02,Sub,,0,0,0,,{\fad(60,0)}{\k61}ÇARPTI.
+Dialogue: 0,0:00:29.02,0:00:29.90,Sub,,0,0,0,,{\fad(60,0)}{\k37}AMA {\k19}EN {\k32}TUHAFI
+Dialogue: 0,0:00:29.90,0:00:30.32,Sub,,0,0,0,,{\fad(60,0)}{\k42}ŞU:
+Dialogue: 0,0:00:30.32,0:00:31.51,Sub,,0,0,0,,{\fad(60,0)}{\k41}BOSTON {\k12}VE {\k67}PORTLAND'DAKİ
+Dialogue: 0,0:00:31.51,0:00:33.08,Sub,,0,0,0,,{\fad(60,0)}{\k66}OPERATÖRLER {\k30}PİLLERİ {\k61}SÖKTÜ,
+Dialogue: 0,0:00:33.08,0:00:33.79,Sub,,0,0,0,,{\fad(60,0)}{\k16}İKİ {\k27}SAAT {\k27}KADAR
+Dialogue: 0,0:00:33.79,0:00:35.20,Sub,,0,0,0,,{\fad(60,0)}{\k43}YALNIZCA {\k49}FIRTINANIN {\k48}TELLERDE
+Dialogue: 0,0:00:35.20,0:00:36.68,Sub,,0,0,0,,{\fad(60,0)}{\k37}YARATTIĞI {\k33}AKIMLA {\k79}HABERLEŞTİ.
+Dialogue: 0,0:00:36.68,0:00:38.26,Sub,,0,0,0,,{\fad(60,0)}{\k88}2012'DE {\k40}BENZER {\k31}GÜÇTE
+Dialogue: 0,0:00:38.26,0:00:39.06,Sub,,0,0,0,,{\fad(60,0)}{\k15}BİR {\k65}FIRTINA,
+Dialogue: 0,0:00:39.06,0:00:40.67,Sub,,0,0,0,,{\fad(60,0)}{\k43}DÜNYA'NIN {\k64}YÖRÜNGESİNDEN {\k54}GEÇTİ.
+Dialogue: 0,0:00:40.67,0:00:41.59,Sub,,0,0,0,,{\fad(60,0)}{\k54}NASA'YA {\k26}GÖRE {\k12}BİR
+Dialogue: 0,0:00:41.59,0:00:43.11,Sub,,0,0,0,,{\fad(60,0)}{\k31}HAFTA {\k37}ERKEN {\k84}PATLASAYDI,
+Dialogue: 0,0:00:43.11,0:00:44.33,Sub,,0,0,0,,{\fad(60,0)}{\k27}DÜNYA {\k23}TAM {\k71}HEDEFTEYDİ.
+Dialogue: 0,0:00:44.33,0:00:45.22,Sub,,0,0,0,,{\fad(60,0)}{\k89}ELEKTRİK,
+Dialogue: 0,0:00:45.22,0:00:45.78,Sub,,0,0,0,,{\fad(60,0)}{\k57}UYDULAR,
+Dialogue: 0,0:00:45.78,0:00:46.44,Sub,,0,0,0,,{\fad(60,0)}{\k65}İNTERNET...
+Dialogue: 0,0:00:46.44,0:00:47.71,Sub,,0,0,0,,{\fad(60,0)}{\k44}SENCE {\k39}BUGÜNÜN {\k44}DÜNYASI
+Dialogue: 0,0:00:47.71,0:00:48.53,Sub,,0,0,0,,{\fad(60,0)}{\k23}BUNA {\k30}HAZIR {\k29}MI?

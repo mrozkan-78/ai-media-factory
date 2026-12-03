@@ -1,0 +1,41 @@
+{
+  "id": "arsiv_dosyasi",
+  "name": "Arşiv dosyası — sepya/serif, Ahmet (derin)",
+  "voice": {
+    "voice": "tr-TR-AhmetNeural",
+    "rate": "+8%",
+    "pitch": "-4Hz"
+  },
+  "fonts": {
+    "display": "DMSerifDisplay-Regular.ttf",
+    "bold": "ZillaSlab-Bold.ttf",
+    "semi": "ZillaSlab-SemiBold.ttf",
+    "sub": "ZillaSlab-Bold.ttf",
+    "sub_size": 80
+  },
+  "palette": {
+    "bg": "#1A1410",
+    "bg2": "#3A2C20",
+    "land": "#3A2E22",
+    "land_edge": "#6A553E",
+    "accent": "#E8C27A",
+    "text": "#F5EBDC",
+    "grey": "#A89880"
+  },
+  "subs": {
+    "mode": "karaoke",
+    "case": "upper",
+    "anim": "none",
+    "words": 4,
+    "margin_v": 440
+  },
+  "transitions": {
+    "normal": "fadeblack",
+    "chapter": "wipeleft",
+    "frames": 10
+  },
+  "grade": "archive",
+  "music": "arsiv",
+  "bar": "bottom",
+  "chapter_pos": "topleft"
+}

@@ -1,0 +1,128 @@
+# Anlatı formatları (iskelet rotasyonu) — scripts/format_manager.py yönetir (kullanıcı kararı, 3.12.2026).
+# Stil paketleri (styles.yaml) videonun "kaplamasını" (ses/font/renk) değiştirir; FORMAT ise iskeleti değiştirir:
+# bölüm sayısı, kanca tipi, hangi grafikler, tempo, bölüm etiketlerinin dili, final tipi.
+# Format HER VİDEODA değişir (son `no_repeat_last` videoda kullanılan format seçilmez); seçim izleyici verisine göre.
+# Değişmeyen kurallar: kanca → bağlam → gelişme → final, ≥2 kaynak, YZ etiketi, 45–90 sn.
+#
+# Senaryo denetimi (scripts/script_lint.py) aşağıdaki `rules` ile, son yayınlanan videolara bakarak tekrarı reddeder.
+
+no_repeat_last: 2          # son N videoda kullanılan format tekrar seçilmez
+explore_rate: 0.35         # denenmiş formatlar arasında keşif olasılığı
+min_videos_to_judge: 2
+
+rules:
+  history_window: 3                 # tekrar kontrolünde bakılan son yayın sayısı
+  max_shared_graphic_trigrams: 0    # son videolarla aynı 3'lü grafik dizisi (ör. location_card→stat_cards→verdict) olamaz
+  max_graphic_share: 0.40           # bir grafik tipi, videodaki grafiklerin en fazla %40'ı
+  max_motion_share: 0.40            # bir hareket tipi, görsel sahnelerin en fazla %40'ı
+  min_parallax_shots: 2             # en az 2 sahne 2.5D paralaks (YZ/arşiv görsellerinde)
+  hook_must_move: true              # ilk sahne güçlü hareketli: parallax_* veya push_fast/shake
+  ending_differs_from_last: true    # final tipi bir önceki videoyla aynı olamaz
+  same_last_chapter_banned: true    # son bölüm etiketi son videolardakiyle aynı olamaz (ör. "SENCE?")
+  max_prompt_phrase_share: 0.5      # 3 kelimelik aynı ifade YZ prompt'larının en fazla yarısında
+  banned_stock_phrases: ["dust in the air", "single beam of light", "dust particles in the air"]  # aşınmış kalıplar
+  ai_style_must_change: true        # ai_style metni önceki videonunkiyle aynı olamaz
+  max_sfx_share: 0.35               # bir efekt, videodaki efekt kullanımlarının en fazla %35'i (≥4 efektte)
+
+# Final tipleri (ending): her biri farklı kapanış — end_card artık zorunlu değil
+endings:
+  soru_karti: "Ekranda iki şıklı soru (graphic: question_card). İzleyiciye A mı B mi diye sorulur."
+  dongu: "Son cümle kancadaki ilk cümleye/sahneye bağlanır, kart yok; video başa sardığında akış kesintisiz hissedilir."
+  kesme: "Çarpıcı son bilgi + sert kesme. Son sahne hareketli görsel; kart yok, soru yok (yorumu açıklama sorar)."
+  hukum: "graphic: verdict ile net sonuç ('ÇÖZÜLDÜ / ÇÖZÜLEMEDİ / KANITLANAMADI') ve tek cümlelik çıkarım."
+  imza: "graphic: end_card (klasik kapanış). Seyrek kullan."
+
+formats:
+  - id: dosya_acilisi
+    name: "Dosya açılışı — olayın ortasından başla"
+    hook: "Olayın en çarpıcı anının ortasından başla (soğuk açılış), tarih/yer sonra gelir."
+    segments: [5, 6]
+    pace_s: [2.2, 3.6]           # sahne başına ortalama saniye (hızlı kurgu)
+    chapter_style: "Dosya dili: 'DOSYA NO', 'TANIK', 'KANIT 1', 'KAYIT DIŞI' gibi kısa etiketler."
+    prefer_graphics: [quote_card, image_marks, stat_cards, verdict]
+    avoid_graphics: [location_card, versus]
+    endings: [kesme, hukum]
+    skeleton:
+      - "KANCA (soğuk açılış): olayın ortası, 1 cümle, parallax_in"
+      - "DOSYA: ne/nerede/ne zaman tek nefeste (quote_card ile belge alıntısı)"
+      - "KANIT 1-2: neden-sonuç zinciri, arşiv + image_marks"
+      - "DÖNEMEÇ: beklenmeyen bilgi"
+      - "FİNAL: kesme veya hüküm"
+
+  - id: uc_ipucu
+    name: "Üç ipucu — geri sayım"
+    hook: "Soru ile başla: 'Bu gizemi çözmek için üç ipucumuz var.' İzleyici tahmin oyununa girer."
+    segments: [5, 6]
+    pace_s: [2.6, 4.0]
+    chapter_style: "Sayılı: 'İPUCU 3', 'İPUCU 2', 'İPUCU 1', 'CEVAP'."
+    prefer_graphics: [clue_card, stat_cards, image_marks, verdict]
+    repeatable: [clue_card]      # her ipucu kendi kartıyla açılır (yoğunluk sınırından muaf)
+    avoid_graphics: [versus, location_card]
+    endings: [hukum, soru_karti]
+    skeleton:
+      - "KANCA: soru + 'üç ipucu' vaadi"
+      - "BAĞLAM: 1-2 cümle (ne/nerede/ne zaman)"
+      - "İPUCU 3 → 2 → 1: her biri clue_card ile açılır, en güçlüsü sona"
+      - "CEVAP: kanıtın söylediği / kanıtlanamayan"
+
+  - id: zaman_tuneli
+    name: "Zaman tüneli — yıllar arasında atlayarak"
+    hook: "Bugünden ya da en son tarihten başla, sonra geçmişe atla."
+    segments: [5, 7]
+    pace_s: [2.8, 4.2]
+    chapter_style: "Yalnızca yıl/tarih: '1908', '30 HAZİRAN', '1927', 'BUGÜN'."
+    prefer_graphics: [year_stamp, timeline2, stat_cards]
+    repeatable: [year_stamp]
+    avoid_graphics: [versus, cause_chain]
+    endings: [dongu, kesme]
+    skeleton:
+      - "KANCA: en son/şimdiki an"
+      - "Her bölüm bir tarih (year_stamp ile tam ekran tarih geçişi)"
+      - "Neden-sonuç tarihler arasında kurulur"
+      - "FİNAL: başa (kancaya) dönen cümle"
+
+  - id: teori_duellosu
+    name: "Teori düellosu — iki açıklama karşı karşıya"
+    hook: "İki çelişen açıklamayı ilk 3 sn'de ver: 'Ya bir göktaşıydı… ya da hiç kimse bilmiyor.'"
+    segments: [5, 6]
+    pace_s: [2.8, 4.2]
+    chapter_style: "'TEORİ A', 'TEORİ B', 'KANIT', 'KARAR' veya teorinin adı."
+    prefer_graphics: [versus, cause_chain, quote_card, question_card]
+    avoid_graphics: [location_card, end_card]
+    endings: [soru_karti, hukum]
+    skeleton:
+      - "KANCA: iki teori tek cümlede"
+      - "BAĞLAM: olay kısaca"
+      - "TEORİ A: kanıt + zayıf nokta"
+      - "TEORİ B: kanıt + zayıf nokta"
+      - "FİNAL: ya verdict ya izleyiciye question_card"
+
+  - id: harita_yolculugu
+    name: "Harita yolculuğu — mekân üzerinden anlatı"
+    hook: "Yerden başla: 'Haritada bu noktaya bakın…' — yakınlaşan harita."
+    segments: [5, 6]
+    pace_s: [3.0, 4.5]
+    chapter_style: "Yer adları: 'SİBİRYA', 'TAYGA', '60 KM ÖTEDE'."
+    prefer_graphics: [location_card, stat_cards, image_marks]
+    avoid_graphics: [versus, timeline2]
+    endings: [kesme, soru_karti]
+    skeleton:
+      - "KANCA: haritada nokta + ne oldu sorusu"
+      - "Her bölüm bir yer/mesafe (yakın plan → geniş plan)"
+      - "Neden-sonuç: yer bize ne anlatıyor"
+      - "FİNAL"
+
+  - id: tek_nesne
+    name: "Tek nesne — yakın plan inceleme"
+    hook: "Nesnenin en tuhaf detayına yakın plan ile başla."
+    segments: [5, 6]
+    pace_s: [2.6, 4.0]
+    chapter_style: "Nesnenin parçaları: 'ÖN YÜZ', 'İŞARETLER', 'MALZEME', 'EKSİK PARÇA'."
+    prefer_graphics: [image_marks, framed_image, quote_card, stat_cards]
+    avoid_graphics: [location_card, versus, timeline2]
+    endings: [dongu, hukum]
+    skeleton:
+      - "KANCA: detaya yakın plan (parallax_in)"
+      - "BAĞLAM: nesne ne, nerede bulundu"
+      - "Parça parça inceleme (image_marks ile işaretli)"
+      - "FİNAL: nesneye geri dönüş"

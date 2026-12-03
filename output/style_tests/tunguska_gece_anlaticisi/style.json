@@ -1,0 +1,40 @@
+{
+  "id": "gece_anlaticisi",
+  "name": "Gece anlatıcısı — mor/camgöbeği, Emel (kadın)",
+  "voice": {
+    "voice": "tr-TR-EmelNeural",
+    "rate": "+8%",
+    "pitch": "+0Hz"
+  },
+  "fonts": {
+    "display": "Poppins-ExtraBold.ttf",
+    "bold": "Poppins-Bold.ttf",
+    "semi": "Poppins-SemiBold.ttf",
+    "sub": "Poppins-ExtraBold.ttf"
+  },
+  "palette": {
+    "bg": "#150D27",
+    "bg2": "#3A2866",
+    "land": "#2A1E46",
+    "land_edge": "#4B3A78",
+    "accent": "#3DDCFF",
+    "text": "#F2EEFA",
+    "grey": "#9A90B8"
+  },
+  "subs": {
+    "mode": "box",
+    "case": "normal",
+    "anim": "fade",
+    "words": 4,
+    "margin_v": 460
+  },
+  "transitions": {
+    "normal": "dissolve",
+    "chapter": "slideup",
+    "frames": 9
+  },
+  "grade": "cool",
+  "music": "gizem",
+  "bar": "top",
+  "chapter_pos": "topcenter"
+}

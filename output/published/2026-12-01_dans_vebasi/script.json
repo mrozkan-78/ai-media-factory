@@ -1,0 +1,292 @@
+{
+ "id": "2026-12-01_dans_vebasi",
+ "version": 2,
+ "category": "tarih_ilginc",
+ "topic": "Strazburg Dans Vebası 1518",
+ "title": "1518'de Bir Şehir Günlerce Durmadan Dans Etti: Strazburg Dans Vebası",
+ "description": "",
+ "sources_file": "research/sources/2026-12-01_dans_vebasi.md",
+ "ai_style": "cinematic film still, dark academia, chiaroscuro candlelight, teal and amber grade, film grain, realistic, detailed",
+ "ai_style_space": "cinematic film still, modern laboratory, cool clinical light, shallow depth of field, realistic, detailed",
+ "ai_negative": "text, letters, watermark, logo, signature, caption, frame, border, cartoon, anime, illustration, painting, deformed, extra fingers, bad hands, blurry, lowres, jpeg artifacts, oversaturated, face, portrait, light bulb, plastic",
+ "segments": [
+  {
+   "text": "1518 yazında Strazburg sokaklarında bir kadın durmadan dans etmeye başladı. Günlerce durmadı.",
+   "chapter": "DANS VEBASI",
+   "emph": [
+    "1518",
+    "Strazburg",
+    "dans",
+    "durmadı."
+   ],
+   "shots": [
+    {
+     "kind": "ai",
+     "id": "s01a",
+     "prompt": "empty medieval cobblestone street at dusk, half-timbered houses, scattered dry leaves, a single lantern glowing, mist, nobody visible",
+     "motion": "push_fast",
+     "pick": 0,
+     "sfx": "riser"
+    },
+    {
+     "kind": "archive",
+     "title": "File:The dancing mania, by Hondius Wellcome M0013485.jpg",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "ai",
+     "id": "s01b",
+     "prompt": "medieval stone street crowded with silhouettes of people in motion, long shadows, torchlight, dust rising, seen from far away, backs turned",
+     "motion": "pan_right",
+     "pick": 0,
+     "sfx": "wind"
+    }
+   ]
+  },
+  {
+   "text": "Olay, o zamanlar Kutsal Roma İmparatorluğu'na bağlı olan Strazburg'da yaşandı. Temmuz 1518'di; şehir kıtlık ve hastalıklarla boğuşuyordu.",
+   "chapter": "TEMMUZ 1518",
+   "emph": [
+    "Kutsal",
+    "Roma",
+    "Temmuz",
+    "1518'di;",
+    "kıtlık",
+    "hastalıklarla"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "location_card",
+     "spec": {
+      "title": "1518",
+      "subtitle": "Strazburg, Kutsal Roma İmparatorluğu",
+      "bounds": [
+       3,
+       14,
+       44.5,
+       53
+      ],
+      "pin": [
+       7.75,
+       48.58
+      ],
+      "pin_label": "Strazburg"
+     },
+     "w": 0.9,
+     "sfx": "whoosh"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Geography 069 - Map of Strasbourg Birds Eye View - 1548.jpg",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Cathedrale Notre Dame Strasboug France.jpg",
+     "motion": "rise",
+     "sfx": "note"
+    }
+   ]
+  },
+  {
+   "text": "Birkaç gün içinde yanına başkaları katıldı. Kaynaklara göre bir ay içinde sayı yaklaşık dört yüze çıktı.",
+   "chapter": "YAYILIYOR",
+   "emph": [
+    "Birkaç",
+    "gün",
+    "dört",
+    "yüze"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "stat_cards",
+     "spec": {
+      "title": "KAYNAKLARA GÖRE",
+      "items": [
+       [
+        "1",
+        "KADIN, TEMMUZ 1518"
+       ],
+       [
+        "~400",
+        "DANSÇI, BİR AY İÇİNDE"
+       ]
+      ],
+      "tag": "KESİN SAYI YOK"
+     },
+     "w": 1.2,
+     "sfx": "tick"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Dance at Molenbeek.jpg",
+     "motion": "pan_left"
+    },
+    {
+     "kind": "ai",
+     "id": "s03c",
+     "prompt": "wooden guildhall interior with bare floor, scattered shoes and worn boots, shafts of dusty light, empty, long shadows",
+     "motion": "zoom_in",
+     "pick": 0,
+     "sfx": "hum"
+    }
+   ]
+  },
+  {
+   "text": "Şehir yönetimi bunu bir hastalık sandı. Dansın geçmesi için salonlar açıp müzisyenler tuttu. Ters tepti: dans daha da yayıldı.",
+   "chapter": "YANLIŞ ÇÖZÜM",
+   "emph": [
+    "hastalık",
+    "salonlar",
+    "müzisyenler",
+    "Ters",
+    "tepti:"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "cause_chain",
+     "spec": {
+      "title": "YÖNETİMİN HAMLESİ",
+      "steps": [
+       "Hastalık sanıldı",
+       "Salonlar + müzisyenler",
+       "Dans daha da yayıldı"
+      ]
+     },
+     "w": 1.4,
+     "sfx": "whoosh"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Three epileptic women each supported by two men. Engraving b Wellcome L0000386.jpg",
+     "motion": "zoom_in"
+    },
+    {
+     "kind": "ai",
+     "id": "s04c",
+     "prompt": "old wooden lute and fiddle lying on a stone floor in an empty hall, warm candle light, dust, medieval",
+     "motion": "push_fast",
+     "pick": 0,
+     "sfx": "note"
+    }
+   ]
+  },
+  {
+   "text": "Sonunda herkese açık dans ve müzik yasaklandı. Bazı anlatımlara göre dansçılar kalp krizi ve bitkinlikten öldü, ama dönemin Strazburg kayıtları ölümlerden söz etmiyor.",
+   "chapter": "KANITLANAMADI",
+   "emph": [
+    "yasaklandı.",
+    "Bazı",
+    "anlatımlara",
+    "göre",
+    "söz",
+    "etmiyor."
+   ],
+   "shots": [
+    {
+     "kind": "ai",
+     "id": "s05a",
+     "prompt": "heavy medieval city council chamber, empty long table, parchment documents, iron candelabra, cold light, no people",
+     "motion": "pan_right",
+     "pick": 0,
+     "sfx": "hum"
+    },
+    {
+     "kind": "graphic",
+     "graphic": "verdict",
+     "spec": {
+      "kicker": "ÖLÜ SAYISI",
+      "title": "DÖNEMİN\nKAYITLARINDA",
+      "verdict": "YOK",
+      "subtitle": "Ölümler yalnızca sonraki\nanlatımlarda geçiyor."
+     },
+     "w": 1.4,
+     "sfx": "impact"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Epileptics Walking to the Left MET DP825761.jpg",
+     "motion": "zoom_out"
+    }
+   ]
+  },
+  {
+   "text": "Peki neden? Çavdar mantarı zehirlenmesi denildi, ama tarihçi John Waller bu açıklamayı dayanaksız buluyor. Bugün en yaygın görüş, açlık ve salgınların yarattığı korkunun tetiklediği kitlesel psikojenik hastalık.",
+   "chapter": "NEDEN?",
+   "emph": [
+    "neden?",
+    "Çavdar",
+    "mantarı",
+    "Waller",
+    "korkunun",
+    "psikojenik"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "versus",
+     "spec": {
+      "title": "İKİ AÇIKLAMA",
+      "left": [
+       "ÇAVDAR\nMANTARI?",
+       "Zehirlenme\ndans ettirmez",
+       "Tarihçi Waller\nreddediyor"
+      ],
+      "right": [
+       "KİTLESEL\nPSİKOJENİK",
+       "Açlık, salgın,\nkorku",
+       "Bugün en yaygın görüş"
+      ]
+     },
+     "w": 1.7,
+     "sfx": "whoosh"
+    },
+    {
+     "kind": "ai",
+     "id": "s06b",
+     "prompt": "close view of rye ears in a misty field at dawn, dark ergot fungus on the grain, shallow depth of field",
+     "motion": "zoom_in",
+     "pick": 0,
+     "sfx": "wind"
+    },
+    {
+     "kind": "archive",
+     "title": "File:The dancing mania Wellcome M0014846.jpg",
+     "motion": "pan_right"
+    }
+   ]
+  },
+  {
+   "text": "Korku, bir şehri kendi isteği dışında dans ettirebilir mi? Sence 1518'de ne oldu?",
+   "chapter": "SENCE?",
+   "emph": [
+    "Korku,",
+    "dans",
+    "1518'de",
+    "ne",
+    "oldu?"
+   ],
+   "shots": [
+    {
+     "kind": "archive",
+     "title": "File:Hondius I, Bruegel I - The Dancing Mania - Gothenburg Museum of Art - G Q 636-1911.tif",
+     "motion": "zoom_out",
+     "sfx": "riser"
+    },
+    {
+     "kind": "graphic",
+     "graphic": "end_card",
+     "spec": {
+      "title": "Sence 1518'de\nne oldu?",
+      "subtitle": "Düşünceni yorumlara yaz"
+     },
+     "w": 1.2,
+     "sfx": "note"
+    }
+   ]
+  }
+ ]
+}

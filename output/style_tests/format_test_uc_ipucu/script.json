@@ -1,0 +1,252 @@
+{
+ "id": "2026-12-03_format_testi",
+ "version": 2,
+ "category": "sira_disi_olaylar",
+ "topic": "Tunguska Olayı (1908)",
+ "title": "Sibirya'da Gökyüzü Patladı Ama Krater Yok: Tunguska Olayı",
+ "description": "",
+ "sources_file": "research/sources/2026-12-03_tunguska.md",
+ "ai_style": "documentary still, siberian taiga, cold blue morning, amber fire glow, film grain, realistic, detailed",
+ "ai_style_space": "cinematic space scene, dark sky, volumetric light, realistic, detailed",
+ "ai_negative": "text, letters, watermark, logo, signature, caption, frame, border, cartoon, anime, illustration, painting, deformed, extra fingers, bad hands, blurry, lowres, jpeg artifacts, oversaturated, face, portrait, modern clothing, plastic",
+ "segments": [
+  {
+   "chapter": "ÜÇ İPUCU",
+   "text": "1908'de Sibirya'da gökyüzü patladı ama ortada tek bir krater yoktu. Ne olduğunu çözmek için üç ipucumuz var.",
+   "emph": [
+    "1908'de",
+    "patladı",
+    "krater",
+    "üç",
+    "ipucumuz"
+   ],
+   "shots": [
+    {
+     "kind": "ai",
+     "id": "s01a",
+     "prompt": "huge fireball exploding in the sky above a dark siberian pine forest at dawn, shockwave rings, dramatic",
+     "motion": "parallax_in",
+     "pick": 1,
+     "sfx": "riser"
+    },
+    {
+     "kind": "ai",
+     "id": "s01b",
+     "prompt": "vast flattened forest, thousands of fallen trees lying in the same direction, smoke, grey dawn light, aerial view",
+     "motion": "push_fast",
+     "pick": 0,
+     "sfx": "impact"
+    }
+   ]
+  },
+  {
+   "chapter": "30 HAZİRAN 1908",
+   "text": "Tarih 30 Haziran 1908. Yer, Tunguska Nehri çevresindeki ıssız orman. Sabah saatlerinde gökyüzünde parlak bir ateş topu belirdi ve dev bir patlama oldu. Bölge o kadar uzaktı ki ilk bilimsel keşif ancak yıllar sonra yapılabildi.",
+   "emph": [
+    "30",
+    "Haziran",
+    "1908.",
+    "Tunguska",
+    "ateş",
+    "topu"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "year_stamp",
+     "spec": {
+      "year": "1908",
+      "place": "TUNGUSKA · SİBİRYA",
+      "note": "30 Haziran, sabah saatleri"
+     },
+     "w": 0.9,
+     "sfx": "glitch"
+    },
+    {
+     "kind": "ai",
+     "id": "s02a",
+     "prompt": "remote siberian taiga forest at sunrise, mist over endless pine trees, calm, no people, cinematic",
+     "motion": "parallax_right",
+     "pick": 1
+    },
+    {
+     "kind": "ai",
+     "id": "s02b",
+     "prompt": "bright fireball streaking across morning sky over dark forest, glowing trail, dramatic",
+     "motion": "push_fast",
+     "pick": 0,
+     "sfx": "sub_drop"
+    }
+   ]
+  },
+  {
+   "chapter": "İPUCU 3",
+   "text": "Üçüncü ipucu: Patlama yaklaşık iki bin kilometrekarelik ormandaki ağaçları yere serdi.",
+   "emph": [
+    "Üçüncü",
+    "iki",
+    "bin",
+    "kilometrekarelik"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "clue_card",
+     "spec": {
+      "n": 3,
+      "label": "İPUCU",
+      "text": "~2.000 km² orman yere serildi"
+     },
+     "w": 0.8,
+     "sfx": "reveal"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Тунгус метеорит Топи Тунгуски до14сент1930 ВС1931.JPG",
+     "motion": "pan_right",
+     "sfx": "wind"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Tunguska event effect areas 3.png",
+     "motion": "zoom_in"
+    }
+   ]
+  },
+  {
+   "chapter": "İPUCU 2",
+   "text": "İkinci ipucu: Leonid Kulik 1927'de bölgeye ulaştığında krater bulamadı. Ağaçlar merkezden dışarı doğru yatmıştı; yani patlama havada olmuştu.",
+   "emph": [
+    "İkinci",
+    "Kulik",
+    "krater",
+    "dışarı",
+    "havada"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "clue_card",
+     "spec": {
+      "n": 2,
+      "label": "İPUCU",
+      "text": "Krater yok, ağaçlar merkezden dışarı yatmış",
+      "note": "Kulik keşif heyeti, 1927"
+     },
+     "w": 0.8,
+     "sfx": "paper"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Kulik Leonid Alekseevich.jpg",
+     "motion": "zoom_out"
+    },
+    {
+     "kind": "archive",
+     "title": "File:Tunguska Ereignis-1.jpg",
+     "motion": "parallax_left"
+    },
+    {
+     "kind": "ai",
+     "id": "s04a",
+     "prompt": "wooden sled crossing a swampy siberian taiga in summer, mosquitoes haze, remote expedition route, no people, cinematic",
+     "motion": "pan_left",
+     "pick": 0,
+     "sfx": "reveal"
+    }
+   ]
+  },
+  {
+   "chapter": "İPUCU 1",
+   "text": "Ve son ipucu: 2013'te Rusya'nın Çelyabinsk kentinde benzer ama çok daha küçük bir hava patlaması yaşandı.",
+   "emph": [
+    "son",
+    "2013'te",
+    "Çelyabinsk",
+    "hava",
+    "patlaması"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "clue_card",
+     "spec": {
+      "n": 1,
+      "label": "İPUCU",
+      "text": "2013, Çelyabinsk: daha küçük bir hava patlaması"
+     },
+     "w": 0.8
+    },
+    {
+     "kind": "archive",
+     "title": "File:2013 Chelyabinsk meteor trace.jpg",
+     "motion": "rise"
+    },
+    {
+     "kind": "ai",
+     "id": "s06a",
+     "prompt": "stony asteroid entering earth atmosphere glowing orange, fragmenting in the sky, cinematic space view",
+     "motion": "parallax_in",
+     "style": "space",
+     "pick": 0,
+     "sfx": "heartbeat"
+    }
+   ]
+  },
+  {
+   "chapter": "HANGİSİ?",
+   "text": "Bugün çoğu bilim insanı, elli altmış metrelik taş bir asteroitin havada parçalandığını düşünüyor. Bazıları ise kuyruklu yıldız diyor. Sence hangisi?",
+   "emph": [
+    "elli",
+    "altmış",
+    "asteroitin",
+    "kuyruklu",
+    "yıldız"
+   ],
+   "shots": [
+    {
+     "kind": "graphic",
+     "graphic": "stat_cards",
+     "spec": {
+      "title": "TAHMİNLER",
+      "items": [
+       [
+        "50-60 M",
+        "ASTEROİT ÇAPI"
+       ],
+       [
+        "5-10 KM",
+        "PATLAMA YÜKSEKLİĞİ"
+       ]
+      ]
+     },
+     "w": 1.1,
+     "sfx": "tick"
+    },
+    {
+     "kind": "ai",
+     "id": "s06b",
+     "prompt": "shockwave spreading from explosion high above earth, clouds rippling, dramatic sky",
+     "motion": "zoom_out",
+     "style": "space",
+     "pick": 0,
+     "sfx": "boom"
+    },
+    {
+     "kind": "graphic",
+     "graphic": "question_card",
+     "spec": {
+      "question": "Sence Tunguska'da ne patladı?",
+      "a": "Taş bir asteroit",
+      "b": "Buzlu bir kuyruklu yıldız"
+     },
+     "w": 1.3,
+     "sfx": "note"
+    }
+   ]
+  }
+ ],
+ "format": "uc_ipucu",
+ "ending": "soru_karti",
+ "style": "gece_anlaticisi"
+}

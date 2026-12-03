@@ -1,0 +1,114 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Anton,86,&H00F6F4F4&,&H00F6F4F4&,&H00000000&,&H90000000&,0,0,0,0,100,100,0,0,1,6,3,2,80,80,520,1
+Style: Chapter,Barlow Condensed ExtraBold,36,&H00303BFF&,&H00F6F4F4&,&H40151111&,&H40151111&,0,0,0,0,100,100,2,0,3,14,0,8,48,48,92,1
+Style: AiTag,Barlow Condensed SemiBold,22,&H40FFFFFF&,&H00FFFFFF&,&H70000000&,&H70000000&,0,0,0,0,100,100,1,0,3,8,0,9,40,40,100,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 2,0:00:00.15,0:00:05.44,Chapter,,0,0,0,,{\fad(180,120)}KRATER YOK
+Dialogue: 2,0:00:05.59,0:00:15.72,Chapter,,0,0,0,,{\fad(180,120)}SİBİRYA, 1908
+Dialogue: 2,0:00:15.86,0:00:22.72,Chapter,,0,0,0,,{\fad(180,120)}ORMAN YERLE BİR
+Dialogue: 2,0:00:22.88,0:00:34.57,Chapter,,0,0,0,,{\fad(180,120)}KULİK, 1927
+Dialogue: 2,0:00:34.72,0:00:39.56,Chapter,,0,0,0,,{\fad(180,120)}HAVADA PATLAMA
+Dialogue: 2,0:00:39.71,0:00:54.36,Chapter,,0,0,0,,{\fad(180,120)}NE PATLADI?
+Dialogue: 2,0:00:54.51,0:01:03.65,Chapter,,0,0,0,,{\fad(180,120)}BUGÜNE BAKIŞ
+Dialogue: 2,0:00:00.20,0:00:02.72,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:02.92,0:00:05.44,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:08.83,0:00:12.17,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:12.37,0:00:15.72,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:28.85,0:00:31.61,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:39.76,0:00:42.58,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:47.01,0:00:49.83,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 2,0:00:57.66,0:01:00.56,AiTag,,0,0,0,,{\fad(150,100)}TEMSİLÎ GÖRSEL · YZ
+Dialogue: 1,0:00:00.04,0:00:00.83,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SİBİRYA'DA BİR
+Dialogue: 1,0:00:00.83,0:00:01.61,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SABAH {\c&H00303BFF&}GÖKYÜZÜ{\c&H00F6F4F4&}
+Dialogue: 1,0:00:01.61,0:00:02.32,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}PATLADI.{\c&H00F6F4F4&}
+Dialogue: 1,0:00:02.32,0:00:02.89,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}AMA ORTADA
+Dialogue: 1,0:00:02.89,0:00:03.20,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}NE BİR
+Dialogue: 1,0:00:03.20,0:00:04.20,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}KRATER{\c&H00F6F4F4&} VARDI,
+Dialogue: 1,0:00:04.20,0:00:04.50,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}NE DE
+Dialogue: 1,0:00:04.50,0:00:04.96,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}DÜŞEN BİR
+Dialogue: 1,0:00:04.96,0:00:05.52,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}TAŞ.{\c&H00F6F4F4&}
+Dialogue: 1,0:00:05.48,0:00:05.87,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}TARİH {\c&H00303BFF&}30{\c&H00F6F4F4&}
+Dialogue: 1,0:00:05.87,0:00:07.95,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}HAZİRAN{\c&H00F6F4F4&} {\c&H00303BFF&}1908.{\c&H00F6F4F4&}
+Dialogue: 1,0:00:07.95,0:00:08.30,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}YER,
+Dialogue: 1,0:00:08.30,0:00:09.35,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}SİBİRYA'DA{\c&H00F6F4F4&} {\c&H00303BFF&}TUNGUSKA{\c&H00F6F4F4&}
+Dialogue: 1,0:00:09.35,0:00:10.33,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}NEHRİ ÇEVRESİNDEKİ
+Dialogue: 1,0:00:10.33,0:00:11.20,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}ISSIZ ORMAN.
+Dialogue: 1,0:00:11.20,0:00:12.13,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SABAH SAATLERİNDE
+Dialogue: 1,0:00:12.13,0:00:13.10,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}GÖKYÜZÜNDE PARLAK
+Dialogue: 1,0:00:13.10,0:00:13.56,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BİR {\c&H00303BFF&}ATEŞ{\c&H00F6F4F4&}
+Dialogue: 1,0:00:13.56,0:00:14.35,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}TOPU{\c&H00F6F4F4&} BELİRDİ
+Dialogue: 1,0:00:14.35,0:00:14.73,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}VE DEV
+Dialogue: 1,0:00:14.73,0:00:15.26,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BİR {\c&H00303BFF&}PATLAMA{\c&H00F6F4F4&}
+Dialogue: 1,0:00:15.26,0:00:15.80,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}OLDU.
+Dialogue: 1,0:00:15.76,0:00:16.65,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}PATLAMA YAKLAŞIK
+Dialogue: 1,0:00:16.65,0:00:17.02,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}İKİ{\c&H00F6F4F4&} {\c&H00303BFF&}BİN{\c&H00F6F4F4&}
+Dialogue: 1,0:00:17.02,0:00:18.36,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}KİLOMETREKARELİK{\c&H00F6F4F4&} ORMANDAKİ
+Dialogue: 1,0:00:18.36,0:00:19.03,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}AĞAÇLARI{\c&H00F6F4F4&} YERE
+Dialogue: 1,0:00:19.03,0:00:19.64,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SERDİ.
+Dialogue: 1,0:00:19.64,0:00:20.18,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}AĞAÇLAR,
+Dialogue: 1,0:00:20.18,0:00:21.43,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}PATLAMANIN MERKEZİNDEN
+Dialogue: 1,0:00:21.43,0:00:22.01,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}DIŞARI{\c&H00F6F4F4&} {\c&H00303BFF&}DOĞRU{\c&H00F6F4F4&}
+Dialogue: 1,0:00:22.01,0:00:22.80,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}YATMIŞTI.
+Dialogue: 1,0:00:22.76,0:00:23.26,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BÖLGE O
+Dialogue: 1,0:00:23.26,0:00:23.99,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}KADAR UZAKTI
+Dialogue: 1,0:00:23.99,0:00:24.36,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}Kİ İLK
+Dialogue: 1,0:00:24.36,0:00:25.18,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BİLİMSEL KEŞİF
+Dialogue: 1,0:00:25.18,0:00:26.85,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}ANCAK {\c&H00303BFF&}1927'DE{\c&H00F6F4F4&}
+Dialogue: 1,0:00:26.85,0:00:27.47,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}YAPILDI.
+Dialogue: 1,0:00:27.47,0:00:28.14,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SOVYET BİLİM
+Dialogue: 1,0:00:28.14,0:00:28.83,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}İNSANI {\c&H00303BFF&}LEONİD{\c&H00F6F4F4&}
+Dialogue: 1,0:00:28.83,0:00:29.30,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}KULİK,{\c&H00F6F4F4&}
+Dialogue: 1,0:00:29.30,0:00:29.98,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}YEREL {\c&H00303BFF&}EVENKİ{\c&H00F6F4F4&}
+Dialogue: 1,0:00:29.98,0:00:31.21,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}AVCILARININ{\c&H00F6F4F4&} REHBERLİĞİNDE
+Dialogue: 1,0:00:31.21,0:00:32.25,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BÖLGEYE ULAŞTI.
+Dialogue: 1,0:00:32.25,0:00:32.66,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}DEV BİR
+Dialogue: 1,0:00:32.66,0:00:33.43,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}GÖKTAŞI {\c&H00303BFF&}ÇUKURU{\c&H00F6F4F4&}
+Dialogue: 1,0:00:33.43,0:00:34.65,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BULMAYI BEKLİYORDU.
+Dialogue: 1,0:00:34.61,0:00:35.30,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}AMA {\c&H00303BFF&}KRATER{\c&H00F6F4F4&}
+Dialogue: 1,0:00:35.30,0:00:35.87,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}YOKTU.{\c&H00F6F4F4&}
+Dialogue: 1,0:00:35.87,0:00:36.72,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}AĞAÇLARIN YÖNÜ,
+Dialogue: 1,0:00:36.72,0:00:37.56,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}PATLAMANIN YERDE
+Dialogue: 1,0:00:37.56,0:00:37.98,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}DEĞİL,
+Dialogue: 1,0:00:37.98,0:00:38.68,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}HAVADA{\c&H00F6F4F4&} {\c&H00303BFF&}OLDUĞUNU{\c&H00F6F4F4&}
+Dialogue: 1,0:00:38.68,0:00:39.64,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}GÖSTERİYORDU.
+Dialogue: 1,0:00:39.60,0:00:40.15,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BUGÜN ÇOĞU
+Dialogue: 1,0:00:40.15,0:00:41.09,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BİLİM İNSANI,
+Dialogue: 1,0:00:41.09,0:00:41.78,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}YAKLAŞIK {\c&H00303BFF&}ELLİ{\c&H00F6F4F4&}
+Dialogue: 1,0:00:41.78,0:00:42.55,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}ALTMIŞ{\c&H00F6F4F4&} {\c&H00303BFF&}METRELİK{\c&H00F6F4F4&}
+Dialogue: 1,0:00:42.55,0:00:42.90,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}TAŞ BİR
+Dialogue: 1,0:00:42.90,0:00:43.82,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}ASTEROİTİN,{\c&H00F6F4F4&}
+Dialogue: 1,0:00:43.82,0:00:44.48,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}YERDEN BEŞ
+Dialogue: 1,0:00:44.48,0:00:44.86,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}İLE ON
+Dialogue: 1,0:00:44.86,0:00:45.78,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}KİLOMETRE YÜKSEKTE
+Dialogue: 1,0:00:45.78,0:00:47.18,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}PARÇALANDIĞINI DÜŞÜNÜYOR.
+Dialogue: 1,0:00:47.18,0:00:48.08,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}PATLAMANIN GÜCÜNE
+Dialogue: 1,0:00:48.08,0:00:48.98,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}DAİR TAHMİNLER
+Dialogue: 1,0:00:48.98,0:00:49.46,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}ÜÇ{\c&H00F6F4F4&} İLE
+Dialogue: 1,0:00:49.46,0:00:50.12,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}YİRMİ{\c&H00F6F4F4&} {\c&H00303BFF&}MEGATON{\c&H00F6F4F4&}
+Dialogue: 1,0:00:50.12,0:00:51.28,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}ARASINDA DEĞİŞİYOR.
+Dialogue: 1,0:00:51.28,0:00:52.10,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BAZILARI İSE
+Dialogue: 1,0:00:52.10,0:00:53.00,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SUÇLUNUN {\c&H00303BFF&}KUYRUKLU{\c&H00F6F4F4&}
+Dialogue: 1,0:00:53.00,0:00:53.72,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}YILDIZ{\c&H00F6F4F4&} OLDUĞUNU
+Dialogue: 1,0:00:53.72,0:00:54.44,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SAVUNUYOR.
+Dialogue: 1,0:00:54.40,0:00:55.78,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}2013'TE{\c&H00F6F4F4&} RUSYA'NIN
+Dialogue: 1,0:00:55.78,0:00:56.85,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}ÇELYABİNSK{\c&H00F6F4F4&} KENTİNDE
+Dialogue: 1,0:00:56.85,0:00:57.64,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}BENZER AMA
+Dialogue: 1,0:00:57.64,0:00:58.07,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}ÇOK {\c&H00303BFF&}DAHA{\c&H00F6F4F4&}
+Dialogue: 1,0:00:58.07,0:00:58.46,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}KÜÇÜK{\c&H00F6F4F4&} BİR
+Dialogue: 1,0:00:58.46,0:00:59.16,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}HAVA PATLAMASI
+Dialogue: 1,0:00:59.16,0:00:59.84,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}YAŞANDI.
+Dialogue: 1,0:00:59.84,0:01:00.77,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}PEKİ GÖKYÜZÜNDEN
+Dialogue: 1,0:01:00.77,0:01:01.31,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}GELECEK BİR
+Dialogue: 1,0:01:01.31,0:01:02.09,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}SONRAKİ CİSMİ
+Dialogue: 1,0:01:02.09,0:01:03.14,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}{\c&H00303BFF&}ÖNCEDEN{\c&H00F6F4F4&} {\c&H00303BFF&}GÖREBİLECEK{\c&H00F6F4F4&}
+Dialogue: 1,0:01:03.14,0:01:03.74,Sub,,0,0,0,,{\fad(60,0)\frx18\t(0,140,\frx0)}MİYİZ?

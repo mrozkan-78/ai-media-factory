@@ -1,0 +1,35 @@
+{
+  "history": [
+    {
+      "video_id": "2026-11-29_carrington_v2",
+      "style": "klasik",
+      "at": "2026-11-30T02:16:50"
+    },
+    {
+      "video_id": "2026-11-30_voynich",
+      "style": "klasik",
+      "at": "2026-11-30T23:49:40"
+    },
+    {
+      "video_id": "2026-12-01_dans_vebasi",
+      "style": "klasik",
+      "at": "2026-12-01T21:17:54"
+    },
+    {
+      "video_id": "2026-12-02_phaistos_diski",
+      "style": "klasik",
+      "at": "2026-12-02T19:58:11"
+    },
+    {
+      "video_id": "2026-12-03_tunguska",
+      "style": "klasik",
+      "at": "2026-12-03T20:01:01"
+    }
+  ],
+  "status": {},
+  "generated": [],
+  "next_override": "gece_anlaticisi",
+  "log": [
+    "2026-12-03 sistem kuruldu: 2026-11-29..12-03 videoları 'klasik' sayıldı; kullanıcı isteği: sıradaki blok kadın sesli (gece_anlaticisi)"
+  ]
+}

@@ -1,0 +1,636 @@
+{
+  "engine": "edge",
+  "duration": 48.5,
+  "segments": [
+    {
+      "i": 0,
+      "start": 0.0,
+      "end": 5.302,
+      "words": [
+        {
+          "w": "1859'da",
+          "s": 0.04,
+          "e": 1.422
+        },
+        {
+          "w": "Güneş'ten",
+          "s": 1.422,
+          "e": 1.893
+        },
+        {
+          "w": "kopan",
+          "s": 1.893,
+          "e": 2.233
+        },
+        {
+          "w": "bir",
+          "s": 2.233,
+          "e": 2.365
+        },
+        {
+          "w": "fırtına,",
+          "s": 2.365,
+          "e": 2.814
+        },
+        {
+          "w": "telgraf",
+          "s": 3.0,
+          "e": 3.45
+        },
+        {
+          "w": "makinelerinden",
+          "s": 3.45,
+          "e": 4.097
+        },
+        {
+          "w": "kıvılcımlar",
+          "s": 4.097,
+          "e": 4.656
+        },
+        {
+          "w": "saçtırdı.",
+          "s": 4.656,
+          "e": 5.183
+        }
+      ],
+      "images": [
+        "File:NASA-SDO - solar flare October 29, 2013, X2,3 class.jpg",
+        "File:Corona discharge 1.JPG"
+      ]
+    },
+    {
+      "i": 1,
+      "start": 5.302,
+      "end": 12.848,
+      "words": [
+        {
+          "w": "1",
+          "s": 5.342,
+          "e": 6.175
+        },
+        {
+          "w": "Eylül'de",
+          "s": 5.342,
+          "e": 6.175
+        },
+        {
+          "w": "astronom",
+          "s": 6.186,
+          "e": 6.713
+        },
+        {
+          "w": "Richard",
+          "s": 6.713,
+          "e": 7.042
+        },
+        {
+          "w": "Carrington,",
+          "s": 7.052,
+          "e": 7.59
+        },
+        {
+          "w": "Güneş'te",
+          "s": 7.721,
+          "e": 8.149
+        },
+        {
+          "w": "göz",
+          "s": 8.149,
+          "e": 8.39
+        },
+        {
+          "w": "kamaştırıcı",
+          "s": 8.39,
+          "e": 8.938
+        },
+        {
+          "w": "beyaz",
+          "s": 8.938,
+          "e": 9.256
+        },
+        {
+          "w": "bir",
+          "s": 9.256,
+          "e": 9.399
+        },
+        {
+          "w": "parlama",
+          "s": 9.399,
+          "e": 9.783
+        },
+        {
+          "w": "gördü.",
+          "s": 9.783,
+          "e": 10.134
+        },
+        {
+          "w": "İlk",
+          "s": 10.294,
+          "e": 10.426
+        },
+        {
+          "w": "kez",
+          "s": 10.623,
+          "e": 10.864
+        },
+        {
+          "w": "bir",
+          "s": 10.886,
+          "e": 11.051
+        },
+        {
+          "w": "güneş",
+          "s": 11.051,
+          "e": 11.347
+        },
+        {
+          "w": "patlaması",
+          "s": 11.347,
+          "e": 11.84
+        },
+        {
+          "w": "gözlemlenmişti.",
+          "s": 11.84,
+          "e": 12.728
+        }
+      ],
+      "images": [
+        "File:Maull & Polyblank photograph of Richard C. Carrington.jpg",
+        "File:Carrington Richard drawing of 1859 sunspots.jpeg"
+      ]
+    },
+    {
+      "i": 2,
+      "start": 12.848,
+      "end": 17.46,
+      "words": [
+        {
+          "w": "Bir",
+          "s": 12.888,
+          "e": 13.096
+        },
+        {
+          "w": "günden",
+          "s": 13.338,
+          "e": 13.699
+        },
+        {
+          "w": "kısa",
+          "s": 13.699,
+          "e": 13.952
+        },
+        {
+          "w": "sürede,",
+          "s": 13.952,
+          "e": 14.368
+        },
+        {
+          "w": "Güneş'ten",
+          "s": 14.533,
+          "e": 15.015
+        },
+        {
+          "w": "fırlayan",
+          "s": 15.015,
+          "e": 15.454
+        },
+        {
+          "w": "dev",
+          "s": 15.454,
+          "e": 15.64
+        },
+        {
+          "w": "bir",
+          "s": 15.651,
+          "e": 15.805
+        },
+        {
+          "w": "plazma",
+          "s": 15.805,
+          "e": 16.21
+        },
+        {
+          "w": "bulutu",
+          "s": 16.21,
+          "e": 16.517
+        },
+        {
+          "w": "Dünya'ya",
+          "s": 16.517,
+          "e": 16.89
+        },
+        {
+          "w": "çarptı.",
+          "s": 16.89,
+          "e": 17.34
+        }
+      ],
+      "images": [
+        "File:05 Coronal Mass Ejection (2819895025).jpg",
+        "File:Coronal mass ejection on 20 May 2024 ESA498777.png"
+      ]
+    },
+    {
+      "i": 3,
+      "start": 17.46,
+      "end": 25.335,
+      "words": [
+        {
+          "w": "Kutup",
+          "s": 17.5,
+          "e": 17.851
+        },
+        {
+          "w": "ışıkları",
+          "s": 17.862,
+          "e": 18.268
+        },
+        {
+          "w": "Küba'da,",
+          "s": 18.268,
+          "e": 18.684
+        },
+        {
+          "w": "Hawaii'de,",
+          "s": 18.827,
+          "e": 19.32
+        },
+        {
+          "w": "Kolombiya'da",
+          "s": 19.441,
+          "e": 20.0
+        },
+        {
+          "w": "bile",
+          "s": 20.0,
+          "e": 20.175
+        },
+        {
+          "w": "görüldü.",
+          "s": 20.175,
+          "e": 20.581
+        },
+        {
+          "w": "Gazetelere",
+          "s": 20.741,
+          "e": 21.563
+        },
+        {
+          "w": "göre",
+          "s": 21.563,
+          "e": 21.805
+        },
+        {
+          "w": "Rocky",
+          "s": 21.805,
+          "e": 22.024
+        },
+        {
+          "w": "Dağları'ndaki",
+          "s": 22.024,
+          "e": 22.594
+        },
+        {
+          "w": "madenciler,",
+          "s": 22.594,
+          "e": 23.274
+        },
+        {
+          "w": "sabah",
+          "s": 23.416,
+          "e": 23.767
+        },
+        {
+          "w": "oldu",
+          "s": 23.767,
+          "e": 23.976
+        },
+        {
+          "w": "sanıp",
+          "s": 23.976,
+          "e": 24.25
+        },
+        {
+          "w": "kahvaltı",
+          "s": 24.283,
+          "e": 24.71
+        },
+        {
+          "w": "hazırladı.",
+          "s": 24.71,
+          "e": 25.215
+        }
+      ],
+      "images": [
+        "File:A Colorful Aurora Paints the Night Sky (153463).jpg",
+        "File:Aurora borealis (53317101588).jpg",
+        "File:Red light, green light - Aurora Borealis spanning the whole sky in fisheye (55070094453).jpg"
+      ]
+    },
+    {
+      "i": 4,
+      "start": 25.335,
+      "end": 28.982,
+      "words": [
+        {
+          "w": "Telgraf",
+          "s": 25.375,
+          "e": 26.055
+        },
+        {
+          "w": "hatları",
+          "s": 26.055,
+          "e": 26.384
+        },
+        {
+          "w": "çöktü,",
+          "s": 26.384,
+          "e": 26.811
+        },
+        {
+          "w": "bazı",
+          "s": 26.987,
+          "e": 27.349
+        },
+        {
+          "w": "operatörleri",
+          "s": 27.349,
+          "e": 27.985
+        },
+        {
+          "w": "elektrik",
+          "s": 27.985,
+          "e": 28.412
+        },
+        {
+          "w": "çarptı.",
+          "s": 28.412,
+          "e": 28.862
+        }
+      ],
+      "images": [
+        "File:Electric Telegraph Office, Lyttelton (14315685227).jpg",
+        "File:Can you hear us now? Dah dah, dit dit. Dah dah, dit dit. The sound of this J.H. Bunnell & Co. telegraph key and sounder was the (6ed899b0-1dd8-b71b-0b94-6e32f79a79a1).jpg"
+      ]
+    },
+    {
+      "i": 5,
+      "start": 28.982,
+      "end": 36.642,
+      "words": [
+        {
+          "w": "Ama",
+          "s": 29.022,
+          "e": 29.241
+        },
+        {
+          "w": "en",
+          "s": 29.395,
+          "e": 29.548
+        },
+        {
+          "w": "tuhafı",
+          "s": 29.581,
+          "e": 29.899
+        },
+        {
+          "w": "şu:",
+          "s": 29.899,
+          "e": 30.14
+        },
+        {
+          "w": "Boston",
+          "s": 30.316,
+          "e": 30.722
+        },
+        {
+          "w": "ve",
+          "s": 30.722,
+          "e": 30.842
+        },
+        {
+          "w": "Portland'daki",
+          "s": 30.842,
+          "e": 31.511
+        },
+        {
+          "w": "operatörler",
+          "s": 31.511,
+          "e": 32.147
+        },
+        {
+          "w": "pilleri",
+          "s": 32.169,
+          "e": 32.465
+        },
+        {
+          "w": "söktü,",
+          "s": 32.465,
+          "e": 32.882
+        },
+        {
+          "w": "iki",
+          "s": 33.079,
+          "e": 33.243
+        },
+        {
+          "w": "saat",
+          "s": 33.243,
+          "e": 33.507
+        },
+        {
+          "w": "kadar",
+          "s": 33.518,
+          "e": 33.792
+        },
+        {
+          "w": "yalnızca",
+          "s": 33.792,
+          "e": 34.219
+        },
+        {
+          "w": "fırtınanın",
+          "s": 34.219,
+          "e": 34.713
+        },
+        {
+          "w": "tellerde",
+          "s": 34.713,
+          "e": 35.195
+        },
+        {
+          "w": "yarattığı",
+          "s": 35.195,
+          "e": 35.568
+        },
+        {
+          "w": "akımla",
+          "s": 35.568,
+          "e": 35.897
+        },
+        {
+          "w": "haberleşti.",
+          "s": 35.897,
+          "e": 36.522
+        }
+      ],
+      "images": [
+        "File:Bacon's chart of the Atlantic Telegraph - containing a history of telegraphy, origin and progress of the Atlantic Telegraph, description of the old and new cables, etc., etc. - illustrated by maps, LOC 2013593070.jpg",
+        "File:Corona discharge 2.jpg"
+      ]
+    },
+    {
+      "i": 6,
+      "start": 36.642,
+      "end": 44.287,
+      "words": [
+        {
+          "w": "2012'de",
+          "s": 36.682,
+          "e": 37.559
+        },
+        {
+          "w": "benzer",
+          "s": 37.559,
+          "e": 37.954
+        },
+        {
+          "w": "güçte",
+          "s": 37.954,
+          "e": 38.261
+        },
+        {
+          "w": "bir",
+          "s": 38.261,
+          "e": 38.414
+        },
+        {
+          "w": "fırtına,",
+          "s": 38.414,
+          "e": 38.864
+        },
+        {
+          "w": "Dünya'nın",
+          "s": 39.061,
+          "e": 39.489
+        },
+        {
+          "w": "yörüngesinden",
+          "s": 39.489,
+          "e": 40.125
+        },
+        {
+          "w": "geçti.",
+          "s": 40.125,
+          "e": 40.509
+        },
+        {
+          "w": "NASA'ya",
+          "s": 40.669,
+          "e": 41.206
+        },
+        {
+          "w": "göre",
+          "s": 41.206,
+          "e": 41.436
+        },
+        {
+          "w": "bir",
+          "s": 41.469,
+          "e": 41.59
+        },
+        {
+          "w": "hafta",
+          "s": 41.59,
+          "e": 41.897
+        },
+        {
+          "w": "erken",
+          "s": 41.897,
+          "e": 42.259
+        },
+        {
+          "w": "patlasaydı,",
+          "s": 42.27,
+          "e": 42.939
+        },
+        {
+          "w": "Dünya",
+          "s": 43.114,
+          "e": 43.377
+        },
+        {
+          "w": "tam",
+          "s": 43.388,
+          "e": 43.619
+        },
+        {
+          "w": "hedefteydi.",
+          "s": 43.619,
+          "e": 44.167
+        }
+      ],
+      "images": [
+        "File:STEREO and SDO see the entire sun.jpg",
+        "File:X3.2 Solar flare on 2013-05-14 at four wavelengths.jpg",
+        "File:Blue Marble Western Hemisphere.jpg"
+      ]
+    },
+    {
+      "i": 7,
+      "start": 44.287,
+      "end": 48.5,
+      "words": [
+        {
+          "w": "Elektrik,",
+          "s": 44.327,
+          "e": 45.062
+        },
+        {
+          "w": "uydular,",
+          "s": 45.215,
+          "e": 45.654
+        },
+        {
+          "w": "internet...",
+          "s": 45.785,
+          "e": 46.279
+        },
+        {
+          "w": "Sence",
+          "s": 46.439,
+          "e": 46.867
+        },
+        {
+          "w": "bugünün",
+          "s": 46.878,
+          "e": 47.272
+        },
+        {
+          "w": "dünyası",
+          "s": 47.272,
+          "e": 47.711
+        },
+        {
+          "w": "buna",
+          "s": 47.711,
+          "e": 47.941
+        },
+        {
+          "w": "hazır",
+          "s": 47.941,
+          "e": 48.237
+        },
+        {
+          "w": "mı?",
+          "s": 48.237,
+          "e": 48.38
+        }
+      ],
+      "images": [
+        "File:City Lights of the United States 2012.jpg",
+        "File:Lights of Java.jpg"
+      ]
+    }
+  ]
+}
