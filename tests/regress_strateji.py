@@ -14,6 +14,14 @@ md5 = lambda p: hashlib.md5(p.read_bytes()).hexdigest() if p.exists() else None
 before = {p: md5(p) for p in WATCH}
 FM = ["dosya_acilisi", "uc_ipucu", "zaman_tuneli", "teori_duellosu", "harita_yolculugu", "tek_nesne"]
 T = SCR / "regress_tmp"; res = []
+# 6.12.2026: bu paket strateji sisteminin ESKİ davranışını sınar → A/B deneyi kuralları geçici bir kopyada kapatılır
+# (soru_karti açık, deney kapalı). Yeni kurallar tests/test_ab_final.py'de sınanır.
+import ab_final, yaml as _y
+T.mkdir(parents=True, exist_ok=True)
+_c = _y.safe_load(ab_final.CFG_PATH.read_text(encoding="utf-8"))
+_c["ab_final"].update(enabled=False, measurement_ready=False, disable_soru_karti=False)
+(T / "experiments.yaml").write_text(_y.safe_dump(_c, allow_unicode=True), encoding="utf-8")
+ab_final.CFG_PATH, ab_final.STATE_PATH = T / "experiments.yaml", T / "experiment_state.json"
 def ok(name, cond, info=""):
     res.append((name, bool(cond))); print(("GEÇTİ " if cond else "KALDI ") + name + (f" — {info}" if info else ""))
 q = lambda f, *a, **k: (lambda o: (f(*a, **k), o))(None) if False else _q(f, *a, **k)

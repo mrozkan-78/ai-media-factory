@@ -1,0 +1,16 @@
+# Deneyler — scripts/ab_final.py yönetir (kullanıcı kararı, 6.12.2026).
+# Deney YALNIZCA `enabled: true` VE `measurement_ready: true` iken atama yapar.
+# İkisi de kullanıcı onayıyla açılır; measurement_ready, yorum/izlenme verisinin güvenilir toplandığı doğrulanınca.
+
+ab_final:
+  enabled: false              # kullanıcı onayı olmadan true yapma
+  measurement_ready: false    # veri toplama altyapısı doğrulanmadan true yapma (ab_final.py readiness)
+  disable_soru_karti: true    # eski kuralsız A/B finali (soru_karti) kapalı; question_card yalnızca ab_final'de
+  soru_karti_substitutes: [kesme, dongu, hukum]   # formatın listesinde soru_karti yerine sıradaki eksik final
+  target_ab: 6
+  target_control: 6
+  compare_age_h: 72           # metrikler yayından ~72 saat sonraki anlık görüntüden karşılaştırılır
+  age_tolerance_h: 36         # 72±36 sa içinde kayıt yoksa o metrik "yok" sayılır (tahmin yok)
+  seed: 20261206              # tabakalı blok rastgeleleştirmesi tohumu (kayıt altında; değiştirme)
+  block_size: 2               # her kategoride 2'li bloklar: blokta 1 A/B + 1 kontrol, sıra rastgele
+  max_final_segment_chars: 260   # A/B bölümü normal finalin yerine geçer; video uzamaz

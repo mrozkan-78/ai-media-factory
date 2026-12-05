@@ -70,12 +70,35 @@ def choose(c, st):
     return pick, "en az veriye sahip format (keşif)"
 
 
+def allowed_endings(f):
+    """6.12.2026: A/B final deneyi — soru_karti (kuralsız A/B) kapalıysa yerine formatta olmayan ilk yedek final gelir."""
+    import ab_final
+    x = ab_final.cfg()
+    ends = list(f["endings"])
+    if x.get("disable_soru_karti") and "soru_karti" in ends:
+        ends.remove("soru_karti")
+        sub = next((e for e in x.get("soru_karti_substitutes", []) if e not in ends), None)
+        if sub:
+            ends.append(sub)
+    return ends
+
+
+def prefer_graphics(f, ending):
+    import ab_final
+    g = list(f["prefer_graphics"])
+    if ab_final.cfg().get("disable_soru_karti") and ending != "ab_final" and "question_card" in g:
+        g.remove("question_card")
+    if ending == "ab_final" and "question_card" not in g:
+        g.append("question_card")
+    return g
+
+
 def recipe(f, ending, c):
     lines = [f"FORMAT: {f['id']} — {f['name']}",
              f"KANCA: {f['hook']}",
              f"BÖLÜM SAYISI: {f['segments'][0]}–{f['segments'][1]}  ·  TEMPO: sahne başına ort. {f['pace_s'][0]}–{f['pace_s'][1]} sn",
              f"BÖLÜM ETİKETLERİ: {f['chapter_style']}",
-             f"TERCİH EDİLEN GRAFİKLER: {', '.join(f['prefer_graphics'])}",
+             f"TERCİH EDİLEN GRAFİKLER: {', '.join(prefer_graphics(f, ending))}",
              f"KAÇINILACAK GRAFİKLER: {', '.join(f['avoid_graphics'])}",
              f"FİNAL: {ending} — {c['endings'][ending]}",
              "İSKELET:"] + [f"  - {s}" for s in f["skeleton"]]
@@ -95,13 +118,32 @@ def pick(video_id, forced=None, forced_ending=None):
     if fid not in fs:
         raise SystemExit(f"Bilinmeyen format: {fid}")
     last_end = st["history"][-1]["ending"] if st["history"] else None
-    ends = [e for e in fs[fid]["endings"] if e != last_end] or fs[fid]["endings"]
+    allowed = allowed_endings(fs[fid])
+    ends = [e for e in allowed if e != last_end] or allowed
     ending = forced_ending or random.choice(ends)
+    # 6.12.2026 A/B final deneyi: yalnızca deney açıkken (enabled + measurement_ready) atama yapılır
+    import ab_final
+    exp = ab_final.assign(video_id)
+    if exp and exp.get("arm") == "ab":
+        ending = "ab_final"
+    elif ending == "ab_final":
+        raise SystemExit("ab_final yalnızca deneyin A/B koluna atanan videoda kullanılabilir")
     h = {"video_id": video_id, "format": fid, "ending": ending, "at": datetime.now().isoformat(timespec="seconds")}
+    if exp:
+        h.update(experiment=exp["experiment"], arm=exp["arm"])
     st["history"] = [x for x in st["history"] if x["video_id"] != video_id] + [h]
-    st["log"].append(f"{date.today()} {video_id}: {fid}/{ending} — {why}")
+    st["log"].append(f"{date.today()} {video_id}: {fid}/{ending} — {why}" +
+                     (f" · A/B deneyi: kol={exp['arm']} ({exp['eligibility_reason']})" if exp else ""))
     save_json(STATE_PATH, st)
     print(f"Neden: {why}")
+    if exp:
+        print(f"A/B FİNAL DENEYİ: kol={exp['arm'] or 'deney dışı'} — uygunluk: {exp['eligibility_reason']}"
+              + (f" · atama: {exp['method']}" if exp.get("method") else ""))
+        if exp.get("arm") == "ab":
+            print(f"  Seçenekler yalnızca şu geçerli hipotezlerden: {', '.join(exp.get('hypotheses', []))} "
+                  "(research Hipotezler bloğu). script.json'a 'ab' alanı yaz (write-script SKILL).")
+        elif exp.get("arm") == "kontrol":
+            print("  KONTROL grubu: normal final; question_card ve 'ab' alanı KULLANMA.")
     print(recipe(fs[fid], ending, c))
     return h
 

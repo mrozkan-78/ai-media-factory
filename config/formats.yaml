@@ -31,6 +31,8 @@ endings:
   kesme: "Çarpıcı son bilgi + sert kesme. Son sahne hareketli görsel; kart yok, soru yok (yorumu açıklama sorar)."
   hukum: "graphic: verdict ile net sonuç ('ÇÖZÜLDÜ / ÇÖZÜLEMEDİ / KANITLANAMADI') ve tek cümlelik çıkarım."
   imza: "graphic: end_card (klasik kapanış). Seyrek kullan."
+  # 6.12.2026 A/B final deneyi: yalnızca ab_final.py deneyin A/B koluna atadığında (format_manager pick) kullanılır.
+  ab_final: "Kaynaklı iki hipotez (ab.options → research Hipotezler H1/H2). Final öncesi her hipotezin dayanağı birer cümleyle, çekinceyle ('öne sürüldü', 'bir görüşe göre') anlatılır; kanıtlanmış gerçekler hipotez gibi sunulmaz. Son bölümde tek question_card (soru + A/B, ab alanıyla birebir), nötr soru. Normal finalin yerine geçer, video uzamaz."
 
 formats:
   - id: dosya_acilisi

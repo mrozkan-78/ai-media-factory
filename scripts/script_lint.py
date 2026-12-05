@@ -111,7 +111,8 @@ def lint(project: Path):
     # final tipi uyumu
     last_seg_g = [sh.get("graphic") for sh in segs[-1]["shots"] if sh["kind"] == "graphic"]
     last = shots[-1]
-    need = {"soru_karti": "question_card" in last_seg_g, "hukum": "verdict" in last_seg_g,
+    need = {"soru_karti": "question_card" in last_seg_g, "ab_final": "question_card" in last_seg_g,
+            "hukum": "verdict" in last_seg_g,
             "imza": last.get("graphic") == "end_card",
             "dongu": last["kind"] != "graphic", "kesme": last["kind"] != "graphic"}
     if ending in need and not need[ending]:
@@ -133,7 +134,8 @@ def lint(project: Path):
     if R["ending_differs_from_last"]:
         hist = st["history"]
         prev = hist[:hist.index(mine)] if mine else hist
-        if prev and prev[-1]["ending"] == ending:
+        # ab_final: kol rastgele atanır (A/B final deneyi, 6.12.2026) → art arda gelebilir
+        if prev and prev[-1]["ending"] == ending and ending != "ab_final":
             errs.append(f"final tipi '{ending}' bir önceki videoyla ({prev[-1]['video_id']}) aynı")
     if R["ai_style_must_change"] and rec and s.get("ai_style", "").strip() == rec[0].get("ai_style", "").strip():
         errs.append("ai_style bir önceki videoyla birebir aynı")
@@ -162,6 +164,12 @@ def lint(project: Path):
         for t, k in cnt.most_common(3):
             if k / len(ai_prompts) > R["max_prompt_phrase_share"]:
                 errs.append(f"'{' '.join(t)}' ifadesi YZ prompt'larının {k}/{len(ai_prompts)}'inde")
+
+    # A/B final deneyi (6.12.2026): kaynak/hipotez/dayanak/soru kuralları + soru_karti çakışması
+    import ab_final
+    e2, w2 = ab_final.validate(s)
+    errs += e2
+    warns += w2
 
     # tempo (tahmini): metin süresi / sahne sayısı
     est = sum(len(seg["text"]) for seg in segs) / CPS

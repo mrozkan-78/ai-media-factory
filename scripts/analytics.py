@@ -9,6 +9,7 @@
   python scripts/analytics.py weekly [YYYY-MM-DD]   -> reports/weekly/<tarih>.md (son 7 gün)
   python scripts/analytics.py monthly [YYYY-MM-DD]  -> reports/monthly/<tarih>.md + başarı ölçütü kontrolü
   python scripts/analytics.py topics          -> işlenen konular (tekrarı önlemek için)
+  python scripts/analytics.py finals-backfill  -> yayınlanmış videoların final türünü finals tablosuna yaz (A/B deneyi)
   python scripts/analytics.py narrators       -> anlatıcı profiline göre izlenme / izlenme % / kaydırma özeti
 Okunamayan metrik boş bırakılır; hiçbir değer tahminle doldurulmaz.
 """
@@ -36,7 +37,13 @@ CREATE TABLE IF NOT EXISTS stats(
   video_id TEXT, platform TEXT, captured_at TEXT, views INT, likes INT, comments INT, shares INT,
   followers_gained INT, avg_view_s REAL, retention REAL);
 CREATE TABLE IF NOT EXISTS followers(platform TEXT, captured_at TEXT, count INT);
+CREATE TABLE IF NOT EXISTS finals(
+  video_id TEXT PRIMARY KEY, final_type TEXT, experiment TEXT, arm TEXT, eligible INT, eligibility_reason TEXT,
+  assign_method TEXT, question TEXT, option_a TEXT, option_b TEXT, hypotheses_json TEXT, recorded_at TEXT);
 """
+# 6.12.2026 A/B final deneyi: `finals` (final türü, deney kolu, soru, seçenekler) ve `public_stats`
+# (scripts/public_stats.py) yalnızca EKLENEN tablolardır; mevcut tablolar/satırlar değişmez.
+NULLS = {"", "null", "none", "?", "-", "—", "na", "n/a"}
 EXTRA_COLS = {"saves": "INT", "swipe_away_pct": "REAL"}  # retention sütunu = ortalama izlenme yüzdesi (%)
 # 4.12.2026: hangi anlatıcı profili kullanıldı (scripts/narrator.py; <proje>/narrator.json)
 VIDEO_COLS = {"narrator": "TEXT", "narrator_selected": "TEXT", "narrator_rule": "TEXT", "narrator_reason": "TEXT"}
@@ -45,6 +52,8 @@ VIDEO_COLS = {"narrator": "TEXT", "narrator_selected": "TEXT", "narrator_rule": 
 def db():
     c = sqlite3.connect(DB)
     c.executescript(SCHEMA)
+    import public_stats
+    c.execute(public_stats.SCHEMA)
     have = {r[1] for r in c.execute("PRAGMA table_info(stats)")}
     for col, typ in EXTRA_COLS.items():
         if col not in have:
@@ -70,6 +79,10 @@ def add(project: Path):
             n = json.loads(nj.read_text(encoding="utf-8"))
             c.execute("UPDATE videos SET narrator=?, narrator_selected=?, narrator_rule=?, narrator_reason=? WHERE id=?",
                       (n["profile"], n.get("selected"), n.get("rule"), n.get("reason"), s["id"]))
+        import ab_final  # final türü + A/B deney kaydı
+        r = ab_final.final_row(s)
+        r["recorded_at"] = datetime.now().isoformat(timespec="seconds")
+        c.execute(f"INSERT OR REPLACE INTO finals({','.join(r)}) VALUES({','.join('?' * len(r))})", list(r.values()))
 
 
 def set_status(vid, status):
@@ -78,7 +91,8 @@ def set_status(vid, status):
 
 
 def stats(vid, platform, kv):
-    f = {k: float(v) for k, v in (x.split("=") for x in kv)}
+    # okunamayan metrik: "x=" / "x=null" / "x=?" → NULL (asla 0 yazılmaz)
+    f = {k: (None if v.strip().lower() in NULLS else float(v.replace(",", "."))) for k, v in (x.split("=", 1) for x in kv)}
     with db() as c:
         c.execute("""INSERT INTO stats(video_id,platform,captured_at,views,likes,comments,shares,followers_gained,
                      avg_view_s,retention,saves,swipe_away_pct) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
@@ -316,6 +330,23 @@ if __name__ == "__main__":
         write_report("weekly", arg_date(2), 7)
     elif cmd == "monthly":
         write_report("monthly", arg_date(2), 30)
+    elif cmd == "finals-backfill":  # 6.12.2026: yayınlanmış videoların final türünü finals'a yaz (yalnızca eksik olanlar)
+        import ab_final
+        with db() as c:
+            have = {r[0] for r in c.execute("SELECT video_id FROM finals")}
+            for d in sorted((ROOT / "output" / "published").iterdir()):
+                f = d / "script.json"
+                if not f.exists() or d.name in have:
+                    continue
+                s = json.loads(f.read_text(encoding="utf-8"))
+                r = ab_final.final_row(s)
+                if not r["final_type"]:  # format sistemi öncesi senaryolar: format_state geriye dönük kaydı
+                    import format_manager
+                    h = next((x for x in format_manager.load_state()["history"] if x["video_id"] == s["id"]), {})
+                    r["final_type"] = h.get("ending")
+                r["recorded_at"] = datetime.now().isoformat(timespec="seconds") + " (geriye dönük)"
+                c.execute(f"INSERT INTO finals({','.join(r)}) VALUES({','.join('?' * len(r))})", list(r.values()))
+                print(s["id"], r["final_type"])
     elif cmd == "narrators":
         for k, v in narrator_summary(db()).items():
             print(k, v)

@@ -33,3 +33,4 @@ backups/
 tests/regress_tmp/
 .locks/
 tests/anlatici_tmp/
+tests/ab_tmp/
