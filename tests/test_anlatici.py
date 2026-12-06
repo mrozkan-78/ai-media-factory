@@ -6,6 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests"))
+import db_guard  # noqa: E402  6.12.2026: üretim DB'sine erişim → ProdDBAccess (sessiz devam yok)
+db_guard.install()
 import narrator, generate_voice as gv, analytics as an  # noqa: E402
 from common import duration  # noqa: E402
 
@@ -172,7 +175,7 @@ real_db = ROOT.parent / "analytics" / "performance.db" if (ROOT.parent / "analyt
     else ROOT / "analytics" / "performance.db"
 db = T / "p.db"
 if real_db.exists():
-    shutil.copy(real_db, db)
+    db_guard.snapshot(real_db, db)  # salt okunur yedek (doğrudan dosya kopyası yerine)
 an.DB = db
 an.add(T / "ses_piper")
 an.add(T / "fallback_ahmet")
@@ -183,6 +186,10 @@ old = con.execute("SELECT COUNT(*) FROM videos WHERE narrator IS NULL").fetchone
 check("analitik: eski kayıtlar korunur (narrator boş)", old >= 0, f"{old} eski video")
 summ = an.narrator_summary(an.db())
 check("analitik: narrators özeti çalışır", isinstance(summ, dict), json.dumps(summ, ensure_ascii=False)[:150])
+# 6.12.2026: geçici test DB'si bitişte silinir; ses dosyaları ve sonuc.json dinleme/inceleme için kalır
+con.close()
+_left = db_guard.remove_test_dbs(T)
+print("temizlik: geçici test DB'si " + ("SİLİNDİ" if not _left else f"SİLİNEMEDİ → {_left}"))
 
 ok = sum(1 for _, x, _ in RES if x)
 print(f"\nSONUÇ: {ok}/{len(RES)} test geçti")
