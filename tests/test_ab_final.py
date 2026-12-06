@@ -16,6 +16,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests"))
+import db_guard  # noqa: E402  6.12.2026: üretim DB'sine erişim → ProdDBAccess (sessiz devam yok)
+db_guard.install()
 import ab_final as ab, format_manager as fm, analytics as an, public_stats as ps, style_manager as sm, script_lint  # noqa
 
 T = ROOT / "tests" / "ab_tmp"
@@ -282,8 +285,7 @@ ok("6b A/B videosu ayrı işaretlenir (tür, kol, soru, seçenekler, hipotezler)
 an.stats("s-ab", "youtube", ["views=100", "comments=", "shares=0", "likes=null", "view_pct=?"])
 r = an.db().execute("SELECT views, comments, shares, likes, retention FROM stats WHERE video_id='s-ab'").fetchone()
 ok("6c okunamayan metrik NULL, gerçek 0 → 0", r == (100, None, 0, None, None), r)
-cols_before = [r[1] for r in sqlite3.connect(f"file:{ROOT.parent / 'analytics' / 'performance.db'}?mode=ro", uri=True).execute(
-    "PRAGMA table_info(stats)")] if (ROOT.parent / "analytics" / "performance.db").exists() else None
+cols_before = [r[1] for r in db_guard.ro_query(ROOT.parent / "analytics" / "performance.db", "PRAGMA table_info(stats)")]     if (ROOT.parent / "analytics" / "performance.db").exists() else None
 cols_now = [r[1] for r in an.db().execute("PRAGMA table_info(stats)")]
 ok("6d stats/videos tablo yapısı değişmedi", cols_before is None or cols_now == cols_before, (cols_before, cols_now))
 
@@ -325,6 +327,12 @@ ok("8e hazırlık denetimi eksik veride HAZIR DEĞİL der", not ok_r, lines)
 # ---------------- 9. gerçek dosyalar değişmedi ----------------
 after = {p: md5(p) for p in WATCH}
 ok("9a gerçek durum/ayar/DB dosyaları değişmedi", after == before, [str(p) for p in WATCH if after[p] != before[p]])
+# 6.12.2026: geçici test DB'si bitişte silinir; diğer çıktılar inceleme için kalır
+_left = db_guard.remove_test_dbs(T)
+print("temizlik: geçici test DB'si " + ("SİLİNDİ" if not _left else f"SİLİNEMEDİ → {_left}"))
 
+if all(r[1] for r in res):  # başarılıysa geçici klasör tamamen silinir; başarısızsa inceleme için kalır
+    shutil.rmtree(T, ignore_errors=True)
+print("temizlik: geçici klasör " + ("SİLİNDİ" if not T.exists() else f"KALDI → {T}"))
 print(f"\nSONUÇ: {sum(r[1] for r in res)}/{len(res)} GEÇTİ")
 sys.exit(0 if all(r[1] for r in res) else 1)
