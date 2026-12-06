@@ -28,10 +28,13 @@ description: Yeni Türkçe kısa video için konu seçer ve iddiaları en az iki
            destek: dogrudan    # dogrudan (hipotezi kendisi savunuyor/sunuyor) | aktarim (başkasının hipotezini aktarıyor) | karsi
            alinti: "kaynaktaki kısa ifade (≤25 kelime, olduğu gibi)"
            kopya_mi: hayir     # başka bir haberin kopyası / ajans metni yeniden yayını mı → evet ise SAYILMAZ
-           dayandigi: ""       # haber başka bir çalışmayı aktarıyorsa o çalışmanın url'si (aynı köken = tek kaynak)
+           dayandigi: ""       # sayfa başka bir HABER METNİNİN yeniden yayını/çevirisi ise (sendikasyon, ajans, "originally
+                               # published on ...") o metnin url'si → aynı metin tek kaynak sayılır. Ör. NBC'deki Live Science yazısı.
    ```
    Bağımsızlık kuralı (ab_final.py denetler): aynı alan adı, aynı köke dayanan (aynı `dayandigi`) veya kopya kaynaklar
-   TEK kaynak sayılır; alıntısı olmayan veya `karsi` kaynak destek sayılmaz. Her hipotez ≥2 bağımsız kaynak ister.
+   TEK kaynak sayılır; alıntısı olmayan veya `karsi` kaynak destek sayılmaz. Her hipotez ≥2 bağımsız kaynak ister ve
+   bunlardan en az biri BİRİNCİL olmalı (`dogrudan`: hipotezi öne süren çalışma/kurum); yalnızca haber aktarımları yetmez.
+   Hipotezi reddeden önemli görüşleri (ör. keşfi yapan bilim insanının itirazı) `kanitlanmis` değil, senaryoda çekinceyle anlat.
    Alıntıyı gerçekten okuduğun sayfadan al; kaynak hipotezi desteklemiyorsa (sadece anıyorsa) `aktarim` ve çekinceyle yaz,
    reddediyorsa `karsi`. Emin değilsen hipotezi ekleme. Kontrol: `scripts/ab_final.py eligible <id>`.
 5. Görsel adaylarını bul: `scripts/fetch_images.py search "<ingilizce sorgu>" 7` (yalnızca `OK` satırları uygun lisanslıdır).

@@ -161,6 +161,10 @@ def check_hypotheses(blk):
         notes += [f"{hid}: {x}" for x in gn]
         if n < 2:
             notes.append(f"{hid}: bağımsız destekleyici kaynak {n} < 2 → seçenek olamaz"); continue
+        primary = [s for s in h.get("kaynaklar") or [] if str(s.get("destek", "")).lower() == "dogrudan"
+                   and str(s.get("alinti", "")).strip() and str(s.get("kopya_mi", "hayir")).lower() not in ("evet", "true", "yes")]
+        if not primary:  # hipotezi bizzat öne süren/sunan kaynak yoksa yalnızca aktarımlara dayanılmaz
+            notes.append(f"{hid}: birincil (destek: dogrudan) kaynak yok → seçenek olamaz"); continue
         valid[hid] = h
         notes.append(f"{hid}: GEÇERLİ ({n} bağımsız kaynak)")
     return valid, notes

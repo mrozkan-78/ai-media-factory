@@ -124,6 +124,11 @@ e = ab.eligible("v-mix")
 ok("2f kanıtlanmış gerçek hipotez gibi yazılmış → sayılmaz", not e[0] and any("kanıtlanmış" in n for n in e[2]["notes"]))
 b = copy.deepcopy(GOOD); b["durum"] = "bilinmiyor"; research("v-bad", b)
 ok("2g geçersiz durum alanı → UYGUN DEĞİL", not ab.eligible("v-bad")[0])
+b = copy.deepcopy(GOOD)
+b["hipotezler"][1]["kaynaklar"] = [src("https://x.com/1", destek="aktarim"), src("https://y.org/1", destek="aktarim")]
+research("v-noprim", b)
+e = ab.eligible("v-noprim")
+ok("2i yalnızca aktarım (birincil kaynak yok) → seçenek olamaz", not e[0] and any("birincil" in n for n in e[2]["notes"]))
 research("v-nocat", GOOD, cat="")
 ok("2h kategori yok → UYGUN DEĞİL", not ab.eligible("v-nocat")[0])
 
