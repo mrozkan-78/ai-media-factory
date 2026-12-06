@@ -6,6 +6,9 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(SCRIPTS.parent / "tests"))
+import db_guard  # noqa: E402  6.12.2026: bu süreç + tüm alt süreçler üretim DB'sine erişemez
+db_guard.install()
 TMP = Path(tempfile.mkdtemp(prefix="runlock_test_"))
 os.environ.update(AMF_LOCK_DIR=str(TMP / "locks"), AMF_LOCK_LOG=str(TMP / "locks.log"), AMF_LOCK_POLL="0.1")
 import run_lock as rl  # noqa: E402  (ortam değişkenlerinden sonra)
@@ -204,5 +207,9 @@ finally:
 
 print("\n--- kilit günlüğünden örnek ---")
 print("\n".join(logtext().splitlines()[:6]))
-print(f"\nSONUÇ: {sum(res)}/{len(res)} geçti  (geçici klasör: {TMP})")
+# 6.12.2026: başarılıysa geçici klasör silinir; başarısızsa inceleme için kalır
+if all(res):
+    import shutil
+    shutil.rmtree(TMP, ignore_errors=True)
+print(f"\nSONUÇ: {sum(res)}/{len(res)} geçti  (geçici klasör: {TMP} — " + ("silindi" if not TMP.exists() else "KALDI") + ")")
 sys.exit(0 if all(res) else 1)

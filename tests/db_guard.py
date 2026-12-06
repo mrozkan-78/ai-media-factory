@@ -31,6 +31,17 @@ _open = []  # test sürecinde açılan bağlantılar (sqlite3.Connection zayıf 
 def allow_root(p):
     """Bu kök altındaki analytics/performance.db dosyaları test DB'si sayılır (ör. tests/regress_tmp)."""
     _allowed_roots.append(Path(p).resolve())
+    if os.environ.get("AMF_TEST_DB_GUARD") == "1":
+        os.environ.update(child_env())
+
+
+def child_env() -> dict:
+    """Alt süreçlerin de koruyucuyla başlaması için ortam (sitecustomize + izinli kökler). Test süreci bunu
+    os.environ'a ekler → her subprocess (env=dict(os.environ, ...) dahil) devralır."""
+    site = str(Path(__file__).resolve().parent / "guard_site")
+    pp = [x for x in os.environ.get("PYTHONPATH", "").split(os.pathsep) if x and x != site]
+    return {"PYTHONPATH": os.pathsep.join([site] + pp), "AMF_TEST_DB_GUARD": "1",
+            "AMF_TEST_ALLOWED_ROOTS": os.pathsep.join(str(r) for r in _allowed_roots)}
 
 
 def _target(database, uri=False):
@@ -64,6 +75,8 @@ def _check(p, what):
 
 
 def install():
+    """Bu süreçte ve (child_env ile) bütün alt süreçlerinde üretim DB'sine erişimi kapatır."""
+    os.environ.update(child_env())
     if _orig:
         return
     _orig["connect"] = sqlite3.connect

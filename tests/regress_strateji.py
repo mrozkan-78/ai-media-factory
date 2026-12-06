@@ -148,6 +148,23 @@ ok("N7 CLI gerçek köke yönlendirilirse sessiz devam etmez (rc=97 + ihlal mesa
 _c8 = sqlite3.connect(BASE)
 ok("N8 koruyucuyla izole DB'ye erişim serbest (yanlış pozitif yok)", _c8.execute("select count(*) from videos").fetchone()[0] >= 0); _c8.close()
 
+# N9 kapsam: çalıştırılabilir her test dosyası koruyucuyu script modüllerinden önce kurar
+_suites = sorted(SCR.glob("test_*.py")) + sorted(SCR.glob("regress_*.py")) + [SCR / "anlatici_render.py", SCR / "cli_sandbox.py"]
+_miss = [f.name for f in _suites if "db_guard.install()" not in f.read_text(encoding="utf-8")]
+ok("N9 tüm test paketlerinde koruyucu kurulu", not _miss and len(_suites) >= 6, f"eksik: {_miss}" if _miss else f"{len(_suites)} dosya")
+# N10 dolaylı erişim: koruyucuyu devralan sıradan bir alt süreç de üretim DB'sine bağlanamaz
+r = subprocess.run([sys.executable, "-c", f"import sqlite3; sqlite3.connect(r'{REAL}')"], capture_output=True, env=env, text=True, encoding="utf-8")
+ok("N10 alt süreç (subprocess) de üretim DB'sine bağlanamaz", r.returncode != 0 and db_guard.MARK in (r.stderr or ""), f"rc={r.returncode}")
+# N11 fallback yok: izole kökte test DB'si yoksa üretim DB'sine düşülmez, açık hata
+_nf = T / "bos_kok"; (_nf / "config").mkdir(parents=True)
+r = subprocess.run([sys.executable, str(CLI), str(_nf), "analytics.py", "insights"], capture_output=True, env=env, text=True, encoding="utf-8")
+ok("N11 izole DB yoksa fallback YOK (rc=98 + ihlal mesajı, DB oluşmaz)",
+   r.returncode == 98 and db_guard.MARK in (r.stderr or "") and not (_nf / "analytics").exists(), f"rc={r.returncode}")
+# N12 fallback yok: modül yönlendirmesi kaçarsa (DB yolu varsayılan üretim yoluna döner) hata, sessiz devam yok
+import importlib
+_keep = an.DB; importlib.reload(an)  # yönlendirme yok → DB varsayılan (üretim) yoluna döner
+ok("N12 yönlendirilmemiş analytics.db() → ProdDBAccess", raises(an.db), str(an.DB)); an.DB = _keep
+
 # --- gerçek dosyalar değişmedi (TÜM testlerden SONRA) + temizlik ---
 after = {p: md5(p) for p in WATCH}
 fp_after = db_guard.fingerprint(REAL)

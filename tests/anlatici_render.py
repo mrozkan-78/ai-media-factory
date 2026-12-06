@@ -7,6 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests"))
+import db_guard  # noqa: E402  6.12.2026: üretim DB'sine erişim → ProdDBAccess
+db_guard.install()
 import narrator, generate_voice as gv, render_v2, quality_check, run_pipeline  # noqa: E402
 from common import duration  # noqa: E402
 

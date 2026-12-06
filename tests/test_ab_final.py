@@ -331,5 +331,8 @@ ok("9a gerçek durum/ayar/DB dosyaları değişmedi", after == before, [str(p) f
 _left = db_guard.remove_test_dbs(T)
 print("temizlik: geçici test DB'si " + ("SİLİNDİ" if not _left else f"SİLİNEMEDİ → {_left}"))
 
+if all(r[1] for r in res):  # başarılıysa geçici klasör tamamen silinir; başarısızsa inceleme için kalır
+    shutil.rmtree(T, ignore_errors=True)
+print("temizlik: geçici klasör " + ("SİLİNDİ" if not T.exists() else f"KALDI → {T}"))
 print(f"\nSONUÇ: {sum(r[1] for r in res)}/{len(res)} GEÇTİ")
 sys.exit(0 if all(r[1] for r in res) else 1)

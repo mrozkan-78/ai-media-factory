@@ -195,4 +195,7 @@ ok = sum(1 for _, x, _ in RES if x)
 print(f"\nSONUÇ: {ok}/{len(RES)} test geçti")
 (T / "sonuc.json").write_text(json.dumps([{"test": n, "gecti": x, "bilgi": i} for n, x, i in RES], ensure_ascii=False, indent=1),
                               encoding="utf-8")
+if ok == len(RES) and "--sakla" not in sys.argv:  # başarılıysa silinir; ses dosyalarını dinlemek için: --sakla
+    shutil.rmtree(T, ignore_errors=True)
+print("temizlik: geçici klasör " + ("SİLİNDİ" if not T.exists() else f"KALDI → {T}"))
 sys.exit(0 if ok == len(RES) else 1)
