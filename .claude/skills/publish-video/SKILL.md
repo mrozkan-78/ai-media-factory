@@ -61,4 +61,10 @@ izleyici tutma: ortalama izlenme süresi ve izlenme yüzdesi — video süresi k
 - Kaydet: `.venv\Scripts\python.exe scripts/analytics.py stats <id> <youtube|instagram> views=.. likes=.. comments=..
   shares=.. saves=.. avg_view_s=.. view_pct=.. swipe_away_pct=..`
   Okunamayan değeri yazma (boş kalsın) ve raporda "okunamadı" de; asla tahminle doldurma. 2–3 denemede yüklenmeyen sayfayı atla.
+- OKUNAMAYAN ≠ 0 (6.12.2026): bir metrik sayfada görünmüyorsa `comments=` gibi BOŞ geç (NULL kaydedilir); "0" yalnızca
+  sayfa gerçekten 0 gösteriyorsa yazılır. Studio liste görünümündeki yuvarlanmış sayılar (1,1 B) yerine video analiz
+  sayfasındaki tam sayıyı kullan; tam sayı yoksa views'ı boş bırak.
+- Herkese açık sayım (A/B final deneyinin ölçüm yöntemi, oturum gerektirmez): `scripts/public_stats.py collect` →
+  her video için tam izlenme, beğeni, yorum `public_stats` tablosuna (yorum okunamazsa NULL). Studio `stats`'ın yerine
+  geçmez; tutma/kaydırma/paylaşım yalnızca Studio'dan gelir.
 - Sonra `scripts/analytics.py insights` → önerilen süre ve kategori sıralaması.

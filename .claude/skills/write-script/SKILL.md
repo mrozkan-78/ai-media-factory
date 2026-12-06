@@ -23,7 +23,20 @@ Ses üretildikten sonra süre hedefin ±8 sn dışındaysa metni kısalt/uzat.
 
 ## Yapı (değişmez kural, formatın içinde uygulanır)
 KANCA (1-3 sn, formatın kanca tipi) → BAĞLAM (ne, nerede, ne zaman, neden önemli) → GELİŞME (neden-sonuç)
-→ FİNAL (formatın final tipi: soru_karti | dongu | kesme | hukum | imza).
+→ FİNAL (formatın final tipi: dongu | kesme | hukum | imza | ab_final). soru_karti A/B deneyi süresince KAPALI;
+  question_card yalnızca ab_final'de.
+
+## A/B final (yalnızca pick "A/B FİNAL DENEYİ: kol=ab" dediğinde — 6.12.2026)
+- `"ending": "ab_final"` ve `"ab": {"question": "...?", "options": [{"key": "A", "hypothesis": "H1", "label": "..."},
+  {"key": "B", "hypothesis": "H2", "label": "..."}]}`. Seçenekler YALNIZCA research Hipotezler'deki geçerli hipotezler
+  (pick listeler); etiket ≤60 kr, hipotezin sadık kısa adı. Kanıtlanmış gerçeği seçenek yapma.
+- Final ÖNCESİ anlatımda her hipotez için en az bir dayanak cümlesi: anahtar terimi içerir ve çekinceli
+  ("2017'de bir ekip ... öne sürdü", "bir görüşe göre ... olabilir"). Kanıtlanmış bilgiyi kesin dille, hipotezi çekinceyle anlat.
+- Son bölümde TEK `question_card` {question, a, b, hint}: metinler `ab` ile birebir aynı. Doğal, nötr soru
+  ("Sence sinyal nereden geldi?"); "abone ol / beğen / kesin / şok / kaçırma" yok. Son bölüm ≤260 karakter (video uzamaz;
+  süre yine insights hedefi).
+- kol=kontrol ise: formatın normal finali; `ab` alanı ve question_card YOK. Kontrol videosunu A/B'ye benzetme.
+- Açılış, altyazı, stil, anlatıcı ve süre deney yüzünden DEĞİŞTİRİLMEZ (tek değişken: final).
 - Kısa, konuşma dilinde cümleler; sayıları TTS'nin okuyacağı biçimde yaz.
 - Yalnızca kaynak tablosunda ✅ iddialar; ⚠️ olanlar "iddiaya göre / kanıtlanamadı" ile.
 - İzleyici tutma düşükse (insights: ort. izlenme % < 50): kancayı daha somut yap, bağlamı kısalt, ilk 10 sn'de soruyu kur.

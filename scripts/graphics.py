@@ -700,7 +700,8 @@ def g_question_card(p, spec):
         d.ellipse([S(150), S(y + 70), S(250), S(y + 170)], fill=AMBER)
         text(d, (200, y + 120), lab, 54, NAVY, alpha=a)
         text(d, (290, y + 120), wrap(body, 46, "Bold", 640), 46, WHITE, "Bold", "lm", a, spacing=8)
-    text(d, (540, 1460), spec.get("hint", "Yorumlara A ya da B yaz"), 40, AMBER, "Bold", alpha=ease(seg(p, .55, .7)))
+    # 6.12.2026: ipucu kartların ÜSTÜNDE (y=1460'ta altyazı bandının arkasında kalıyordu — A/B final testi kontak sayfası)
+    text(d, (540, 690), spec.get("hint", "Yorumlara A ya da B yaz"), 40, AMBER, "Bold", alpha=ease(seg(p, .55, .7)))
     return finish(im)
 
 
