@@ -1,0 +1,11 @@
+{
+  "name": "claude-kanal-render",
+  "private": true,
+  "description": "Claude anlatim kanali - HyperFrames sahne sablonlari ve render",
+  "type": "module",
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.36",
+    "playwright": "1.66.0"
+  }
+}
