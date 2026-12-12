@@ -56,6 +56,55 @@ def duration(p: Path) -> float:
     return float(out.strip())
 
 
+# ---------------------------------------------------------------- klon ses (kullanıcının sesi)
+CLONE_PY = Path("C:/Users/Bayram/kanal_ses/venv/Scripts/python.exe")
+SENT_GAP = 0.12   # vuruş içi cümleler arası
+
+
+def split_sentences(text: str) -> list[str]:
+    return [p for p in re.split(r"(?<=[.!?…])\s+", text.strip()) if p]
+
+
+def clone_prepare(beats: list[dict], voice: dict, audio_dir: Path) -> dict[str, tuple[Path, dict]]:
+    """Tüm cümleleri tek seferde (model bir kez yüklenir) klon sesle üretir; cümle hash'iyle önbelleklenir."""
+    ref = Path(voice["ref"])
+    if not ref.exists():
+        sys.exit(f"klon referans sesi yok: {ref}")
+    lex_sig = hashlib.sha1((ROOT / "config" / "telaffuz.yaml").read_bytes()).hexdigest()[:8]
+    sig = json.dumps({k: voice.get(k) for k in ("exag", "cfg", "seed", "liven", "max_pause")}, sort_keys=True)
+    sig += f"|{ref.stat().st_size}|{lex_sig}"
+    todo, names, result = [], [], {}
+    for b in beats:
+        for sent in split_sentences(b["say"]):
+            key = hashlib.sha1(f"{sig}|{sent}".encode()).hexdigest()[:12]
+            wav, js = audio_dir / f"k_{key}.wav", audio_dir / f"k_{key}.json"
+            if wav.exists() and js.exists():
+                result[sent] = (wav, json.loads(js.read_text(encoding="utf-8")))
+            elif sent not in todo:
+                todo.append(sent)
+                names.append(wav.name)
+    if todo:
+        (audio_dir / "_lines.json").write_text(json.dumps(todo, ensure_ascii=False), encoding="utf-8")
+        (audio_dir / "_names.json").write_text(json.dumps(names), encoding="utf-8")
+        cmd = [str(CLONE_PY), str(ROOT / "tools" / "voice_clone.py"), "--ref", str(ref), "--clean-ref",
+               "--out-dir", str(audio_dir), "--lines", str(audio_dir / "_lines.json"), "--names", str(audio_dir / "_names.json"),
+               "--exag", str(voice.get("exag", 0.5)), "--cfg", str(voice.get("cfg", 0.5)), "--seed", str(voice.get("seed", 7)),
+               "--max-pause", str(voice.get("max_pause", 0.2))]
+        if voice.get("liven"):
+            cmd += ["--liven", voice["liven"]]
+        print(f"  klon ses: {len(todo)} cümle üretiliyor…")
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            sys.exit("klon ses hatası:\n" + r.stderr[-2000:])
+        meta = json.loads((audio_dir / "voice.json").read_text(encoding="utf-8"))
+        for item in meta["lines"]:
+            wav = audio_dir / item["file"]
+            wav.with_suffix(".json").write_text(json.dumps(item, ensure_ascii=False), encoding="utf-8")
+            result[item["text"]] = (wav, item)
+        (audio_dir / "voice_last_similarity.json").write_text(json.dumps(meta["similarity"]), encoding="utf-8")
+    return result
+
+
 # ---------------------------------------------------------------- altyazı eşleme
 def caption_words(beat: dict, spoken: list[dict]) -> list[dict]:
     """Konuşma kelimelerini ekran kelimelerine eşler. Sayı tutmazsa konuşma metnine düşer (uyarı ile)."""
@@ -264,7 +313,24 @@ def build(proj: Path) -> dict:
     beats = spec["beats"]
     t = LEAD
     audio_tags = []
+    clone = clone_prepare(beats, spec["voice"], audio_dir) if spec["voice"]["engine"] == "clone" else None
     for i, b in enumerate(beats):
+        if clone is not None:
+            b_start = t
+            spoken = []
+            for j, sent in enumerate(split_sentences(b["say"])):
+                wav, item = clone[sent]
+                for w in item["words"]:
+                    spoken.append({"t": t + w["t"], "d": w["d"], "text": w["text"]})
+                audio_tags.append(f'<audio id="a{i}_{j}" src="audio/{wav.name}" data-start="{t:.3f}" data-duration="{item["dur"]:.3f}" data-volume="1"></audio>')
+                t += item["dur"] + SENT_GAP
+            t -= SENT_GAP
+            d = t - b_start
+            b["_start"], b["_dur"] = (0.0 if i == 0 else b_start), d + (LEAD if i == 0 else 0)
+            b["_words"] = caption_words(b, spoken)
+            t += GAP
+            b["_dur"] += GAP
+            continue
         mp3, spoken = tts_cached(b["say"], spec["voice"], audio_dir)
         # edge çıktısının sonundaki sessizliği at: son kelime bitişi + 0.2 sn
         last = spoken[-1]["t"] + spoken[-1]["d"] if spoken else duration(mp3)

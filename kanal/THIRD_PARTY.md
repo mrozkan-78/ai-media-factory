@@ -9,3 +9,4 @@
 | JetBrains Mono | — | SIL OFL 1.1 (`vendor/fonts/OFL_jetbrainsmono.txt`) | Kod/terminal fontu |
 | edge-tts (geçici anlatıcı) | 7.4.1 | LGPL-3.0 (kütüphane); ses Microsoft çevrimiçi hizmeti | Yalnızca prototip; B aşamasında kullanıcının sesiyle değişecek |
 | Chatterbox Multilingual V3 (resemble-ai/chatterbox @ab55923, model ResembleAI/chatterbox) | 0.1.7 | MIT (kod + model kartı); depo arşivlenmiş, güncelleme yok | Kullanıcının sesiyle Türkçe seslendirme (`tools/voice_clone.py`). Ayrı venv `C:\Users\Bayram\kanal_ses` (OneDrive/git dışı): torch 2.11+cu128, `--no-deps` (torch==2.6 sabiti RTX 5060/sm_120'de çalışmaz); spacy-pkuseg kaldırıldı (Çince, gereksiz indirme yapıyordu). Her çıktıda duyulmaz PerTh filigranı. |
+| pyworld (JeremyCCHsu/Python-Wrapper-for-World-Vocoder) + WORLD (M. Morise) | 0.3.5 | MIT + BSD türü (değiştirilmiş BSD) | `tools/prosody.py`: neşeli tonlama (perde salınımı genişletme, hafif tizleştirme, tempo) |

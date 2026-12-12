@@ -2,8 +2,8 @@
   "id": "p001_anthropic_skills",
   "status": "PROTOTIP - YAYINLANMAYACAK",
   "title": "Claude'un belge becerileri açık kaynak: anthropics/skills",
-  "voice": {"engine": "edge", "name": "tr-TR-AhmetNeural", "rate": "+12%", "note": "gecici ses; B asamasinda kullanicinin sesiyle degisecek"},
-  "channel": {"name": "[kanal adı]", "handle": "@kanal", "disclaimer": "Bağımsız kanal · Anthropic ile bağlantısı yoktur", "ai_label": "Ses ve avatar yapay zekâ ile üretildi"},
+  "voice": {"engine": "clone", "ref": "C:/Users/Bayram/AI-Media-Factory_kisisel/ses_referans/ref_A_okuma.wav", "exag": 0.7, "cfg": 0.4, "seed": 7, "liven": "1.35,0.6,1.05", "max_pause": 0.2, "note": "kullanicinin sesi (Klon A, Chatterbox V3); neseli tonlama varyanti C"},
+  "channel": {"name": "[kanal adı]", "handle": "@kanal", "disclaimer": "Bağımsız kanal · Anthropic ile bağlantısı yoktur", "ai_label": "Ses (sahibinin sesinden klon) ve avatar yapay zekâ ile üretildi"},
   "cta": {"keyword": "SKILL", "pinned": true},
   "sources": [
     {"id": "S1", "url": "https://github.com/anthropics/skills", "what": "README: Apache 2.0, document skills, /plugin komutlari, demo uyarisi, ornek istek", "checked": "2026-12-12"},

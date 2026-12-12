@@ -23,9 +23,15 @@ os.environ.setdefault("HF_HOME", "C:/Users/Bayram/kanal_ses/hf")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")   # model indirildikten sonra ağ yok
 
+import sys
+
 import numpy as np
-import torch
 import soundfile as sf
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import audio_clean  # noqa: E402
+import lexicon  # noqa: E402
 
 VOWELS = set("aeıioöuüAEIİOÖUÜâîûÂÎÛ")
 
@@ -42,23 +48,13 @@ def split_sentences(text: str) -> list[str]:
     return [p for p in parts if p]
 
 
-def trim(wav: np.ndarray, sr: int, thr_db: float = -42.0, pad: float = 0.04) -> np.ndarray:
-    frame = int(sr * 0.01)
-    if len(wav) < frame * 3:
-        return wav
-    e = np.array([np.sqrt(np.mean(wav[i:i + frame] ** 2) + 1e-12) for i in range(0, len(wav) - frame, frame)])
-    db = 20 * np.log10(e / (np.max(e) + 1e-12))
-    on = np.where(db > thr_db)[0]
-    if len(on) == 0:
-        return wav
-    a = max(0, on[0] * frame - int(pad * sr))
-    b = min(len(wav), (on[-1] + 1) * frame + int(pad * sr))
-    return wav[a:b]
-
-
-def word_times(text: str, dur: float) -> list[dict]:
+def word_times(text: str, dur: float, spoken: str | None = None) -> list[dict]:
+    """Ekran kelimeleri (text) + süre dağıtımı seslendirilen yazımdan (spoken; aynı kelime sayısı)."""
     words = text.split()
-    w = [syllables(x) + (0.6 if re.search(r"[,;:]$", x) else 0) for x in words]
+    sp = (spoken or text).split()
+    if len(sp) != len(words):
+        sp = words
+    w = [syllables(x) + (0.6 if re.search(r"[,;:]$", x) else 0) for x in sp]
     total = sum(w)
     t, out = 0.0, []
     for word, k in zip(words, w):
@@ -78,6 +74,11 @@ def main() -> None:
     ap.add_argument("--exag", type=float, default=0.5)
     ap.add_argument("--cfg", type=float, default=0.5)
     ap.add_argument("--temp", type=float, default=0.8)
+    ap.add_argument("--lexicon", default=None, help="telaffuz sözlüğü (varsayılan config/telaffuz.yaml)")
+    ap.add_argument("--max-pause", type=float, default=0.2, help="cümle içi en uzun duraklama (nefes temizliği)")
+    ap.add_argument("--clean-ref", action="store_true", help="referanstaki nefesleri önce temizle")
+    ap.add_argument("--liven", default=None, help="neşeli tonlama: 'expand,shift,tempo' ör. 1.35,0.6,1.05 (prosody.py)")
+    ap.add_argument("--names", default=None, help="çıktı dosya adları JSON listesi (lines ile aynı uzunlukta)")
     a = ap.parse_args()
 
     lines = json.loads(Path(a.lines).read_text(encoding="utf-8")) if a.lines else split_sentences(a.text)
@@ -89,18 +90,35 @@ def main() -> None:
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model = ChatterboxMultilingualTTS.from_pretrained(device=dev, t3_model="v3")
     sr = model.sr
-    model.prepare_conditionals(a.ref, exaggeration=a.exag)
+    lex = lexicon.load(a.lexicon)
+    names = json.loads(Path(a.names).read_text(encoding="utf-8")) if a.names else None
+    ref = a.ref
+    if a.clean_ref:
+        y, rsr = sf.read(ref, dtype="float32")
+        y = y.mean(axis=1) if y.ndim > 1 else y
+        y, _ = audio_clean.remove_breaths(y, rsr, max_pause=0.25)
+        ref = str(out / "_ref_temiz.wav")
+        sf.write(ref, y, rsr, subtype="PCM_16")
+    model.prepare_conditionals(ref, exaggeration=a.exag)
 
     res = []
     for i, line in enumerate(lines):
         torch.manual_seed(a.seed + i)
-        wav = model.generate(line, language_id="tr", exaggeration=a.exag, cfg_weight=a.cfg, temperature=a.temp)
-        x = trim(wav.squeeze(0).cpu().numpy(), sr)
-        f = out / f"{i:02d}.wav"
+        spoken = lexicon.apply(line, lex)
+        wav = model.generate(spoken, language_id="tr", exaggeration=a.exag, cfg_weight=a.cfg, temperature=a.temp)
+        x, crep = audio_clean.remove_breaths(wav.squeeze(0).cpu().numpy(), sr, max_pause=a.max_pause)
+        if a.liven:
+            import prosody
+            ex, sh, tp = (float(v) for v in a.liven.split(","))
+            x = prosody.liven(x, sr, ex, sh, tp)
+        left = audio_clean.breath_report(x, sr)
+        f = out / (names[i] if names else f"{i:02d}.wav")
         sf.write(str(f), x, sr, subtype="PCM_16")
         dur = len(x) / sr
-        res.append({"text": line, "file": f.name, "dur": round(dur, 3), "words": word_times(line, dur)})
-        print(f"{i:02d} {dur:5.2f}s {line[:60]}")
+        res.append({"text": line, "spoken": spoken, "file": f.name, "dur": round(dur, 3),
+                    "breath_removed_s": crep["removed_s"], "breath_left": left,
+                    "words": word_times(line, dur, spoken)})
+        print(f"{i:02d} {dur:5.2f}s nefes-{crep['removed_s']}s kalan={left} {spoken[:60]}")
 
     # konuşmacı benzerliği (Chatterbox'un kendi ses kodlayıcısı; 1.0 = aynı)
     sim = []
@@ -109,7 +127,7 @@ def main() -> None:
         from chatterbox.models.voice_encoder import VoiceEncoder
 
         ve = model.ve
-        ref16 = librosa.load(a.ref, sr=16000)[0]
+        ref16 = librosa.load(a.ref, sr=16000)[0]   # benzerlik her zaman ORİJİNAL referansa göre
         r = ve.embeds_from_wavs([ref16], sample_rate=16000)
         r = r / np.linalg.norm(r, axis=-1, keepdims=True)
         for item in res:
