@@ -123,9 +123,9 @@ def _eleven_key() -> str:
 
 def eleven_cached(text: str, voice: dict, audio_dir: Path, _cache: dict = {}) -> tuple[Path, list[dict], float]:
     """Vuruş metnini tek istekte üretir (bağlam korunur), karakter zamanlarından kelime zamanı çıkarır.
-    Sesin KENDİ ayarları kullanılır; yalnız 'speed' değiştirilir. Çıktı sıkıştırmasız PCM -> WAV. Önbellek: e_<hash>."""
+    Sesin KENDİ ayarları (hız dahil) kullanılır; 'speed' yalnız video.json'da açıkça verilirse değişir. Çıktı sıkıştırmasız PCM -> WAV. Önbellek: e_<hash>."""
     import base64, wave, requests
-    vid, model, speed = voice["voice_id"], voice.get("model", "eleven_v4"), float(voice.get("speed", 1.0))
+    vid, model, speed = voice["voice_id"], voice.get("model", "eleven_v4"), voice.get("speed")   # speed yoksa sesin kendi hızı
     key = hashlib.sha1(f"{vid}|{model}|{speed}|{text}".encode()).hexdigest()[:12]
     wav, js = audio_dir / f"e_{key}.wav", audio_dir / f"e_{key}.json"
     if not (wav.exists() and js.exists()):
@@ -134,8 +134,10 @@ def eleven_cached(text: str, voice: dict, audio_dir: Path, _cache: dict = {}) ->
             r = requests.get(f"https://api.elevenlabs.io/v1/voices/{vid}/settings", headers=H, timeout=30)
             r.raise_for_status()
             _cache[vid] = r.json()
-        vs = dict(_cache[vid]); vs["speed"] = speed
-        body = {"text": text, "model_id": model, "language_code": "tr", "voice_settings": vs}
+        vs = dict(_cache[vid])
+        body = {"text": text, "model_id": model, "language_code": "tr"}
+        if speed is not None:                      # yalnız açıkça istenirse; aksi halde voice_settings hiç gönderilmez
+            vs["speed"] = float(speed); body["voice_settings"] = vs
         fmt = voice.get("format", "pcm_24000")
         r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps",
                           params={"output_format": fmt}, headers=H, json=body, timeout=300)
@@ -324,7 +326,7 @@ def crop_image(proj: Path, rel: str, box, name: str) -> str:
     return f"build/{name}"
 
 
-# ---------------------------------------------------------------- avatar (GEÇİCİ)
+# ---------------------------------------------------------------- avatar (GEÇİCİ SVG — avatar klasörü verilmezse)
 AVATAR_SVG = """
 <svg id="avatar" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
   <ellipse cx="200" cy="448" rx="150" ry="12" fill="#12151C" opacity=".12"/>
@@ -363,6 +365,57 @@ def avatar_js(beats: list[dict]) -> list[str]:
         if k % 3 == 1:
             js.append(f'tl.to("#eyes", {{scaleY: 0.1, transformOrigin: "200px 190px", duration: 0.06, yoyo: true, repeat: 1}}, {t + 0.3:.2f});')
         t += 1.0
+        k += 1
+    return js
+
+
+# ---------------------------------------------------------------- avatar (D-1, kullanıcı seçimi 13.12.2026)
+TR_VOWELS = set("aeıioöuüAEIİOÖUÜ")
+
+
+def avatar_layers(proj: Path, spec: dict) -> dict | None:
+    """video.json "avatar": {"dir": ...} varsa katmanları (tools/avatar_layers.py çıktısı) build/avatar'a kopyalar."""
+    import shutil
+    cfg = spec.get("avatar")
+    if not cfg:
+        return None
+    src = Path(cfg["dir"])
+    if not (src / "layers.json").exists():
+        sys.exit(f"avatar katmanları yok: {src} (önce tools/avatar_layers.py)")
+    dst = proj / "build" / "avatar"; dst.mkdir(parents=True, exist_ok=True)
+    for n in ("base.png", "mouth.png", "lids.png"):
+        shutil.copy2(src / n, dst / n)
+    meta = json.loads((src / "layers.json").read_text(encoding="utf-8"))
+    w, h = meta["size"]
+    meta["origin_mouth"] = f'{100 * meta["mouth"][0] / w:.2f}% {100 * meta["mouth"][1] / h:.2f}%'
+    meta["html"] = ('<div id="av" style="aspect-ratio:%d/%d">' % (w, h) +
+                    '<img src="build/avatar/base.png" alt=""><img id="avMouth" src="build/avatar/mouth.png" alt="">'
+                    '<img id="avLids" src="build/avatar/lids.png" alt=""></div>')
+    return meta
+
+
+def avatar_img_js(beats: list[dict], meta: dict) -> list[str]:
+    """Hece başına ağız aç/kapa (kelime zamanlarından), deterministik göz kırpma ve hafif baş/gövde hareketi."""
+    om = meta["origin_mouth"]
+    js = ['tl.set("#avMouth", {opacity: 0}, 0); tl.set("#avLids", {opacity: 0}, 0);']
+    for b in beats:
+        for wi, w in enumerate(b["_words"]):
+            n = max(1, sum(c in TR_VOWELS for c in w["text"]))
+            seg = max(0.07, (w["end"] - w["t"]) / n)
+            for k in range(n):
+                t0 = w["t"] + k * seg
+                sy = (0.55, 0.85, 1.0)[(wi + k) % 3]
+                js.append(f'tl.set("#avMouth", {{opacity: 1, scaleY: {sy}, transformOrigin: "{om}"}}, {t0:.3f});')
+                js.append(f'tl.set("#avMouth", {{opacity: 0}}, {t0 + seg * 0.6:.3f});')
+        if b.get("point"):   # kart vurgusu: hafif öne eğilip başla onay
+            js.append(f'tl.to("#av", {{y: -10, rotation: 1.5, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1}}, {b["_start"] + 0.15:.3f});')
+    total = beats[-1]["_start"] + beats[-1]["_dur"] + TAIL
+    t, k = 0.6, 0
+    while t < total:
+        js.append(f'tl.to("#av", {{rotation: {(-1.0 if k % 2 else 1.0)}, transformOrigin: "50% 100%", duration: 1.4, ease: "sine.inOut"}}, {t:.2f});')
+        if k % 2 == 0:
+            js.append(f'tl.set("#avLids", {{opacity: 1}}, {t + 0.5:.2f}); tl.set("#avLids", {{opacity: 0}}, {t + 0.6:.2f});')
+        t += 1.5
         k += 1
     return js
 
@@ -439,7 +492,8 @@ def build(proj: Path) -> dict:
                 js.append(f'tl.to("#g{gi}w{k}", {{color: "#12151C", duration: 0.1}}, {w["end"]:.3f});')
             caps.append(f'<div class="cap clip" data-start="{start:.3f}" data-duration="{end - start:.3f}">{spans}</div>')
             gi += 1
-    js += avatar_js(beats)
+    av = avatar_layers(proj, spec)
+    js += avatar_img_js(beats, av) if av else avatar_js(beats)
 
     ch = spec["channel"]
     progress = f'tl.fromTo("#progress i", {{scaleX: 0}}, {{scaleX: 1, duration: {total}, ease: "none"}}, 0);'
@@ -461,7 +515,7 @@ def build(proj: Path) -> dict:
   <div id="progress"><i></i></div>
   <div class="caps">{''.join(caps)}</div>
   <div class="stage">{''.join(cards)}</div>
-  <div class="avatar-wrap">{AVATAR_SVG}<div class="tmp">geçici avatar</div></div>
+  <div class="avatar-wrap">{av["html"] if av else AVATAR_SVG + '<div class="tmp">geçici avatar</div>'}</div>
   <div class="ai">{esc(ch["ai_label"])}</div>
   {''.join(audio_tags)}
 </div>

@@ -7,9 +7,8 @@
     "voice_id": "N2FBE4YTmkEcLbmsoKSy",
     "name": "Ugur Kocaoglu - Clear & Engaging (ElevenLabs kütüphanesi)",
     "model": "eleven_v4",
-    "speed": 0.92,
     "format": "pcm_24000",
-    "note": "13.12.2026 kullanıcı kararı: klon ses bırakıldı, ElevenLabs Uğur Kocaoğlu (v4, sesin kendi ayarları). speed 0.92: kullanıcı orta tempo istemişti (~4.7 hece/sn); 1.0 = 5.2"
+    "note": "13.12.2026 kullanıcı kararı: klon ses bırakıldı, ElevenLabs Uğur Kocaoğlu (v4). Kullanıcı: hız dahil sesin orijinal ayarları, hiçbir şey değiştirilmez."
   },
   "channel": {
     "name": "[kanal adı]",
@@ -256,5 +255,9 @@
     "rate": 4.75,
     "max_pause": 0.3,
     "note": "kullanicinin sesi (canli referans); 4.75 hece/sn (kullanici: 5.2 hizli, 4.3 yavas)"
+  },
+  "avatar": {
+    "dir": "C:/Users/Bayram/AI-Media-Factory_kisisel/avatar_katman",
+    "note": "D-1 (kullanıcı seçimi 13.12.2026); katmanlar tools/avatar_layers.py; kişisel veri git dışında"
   }
 }
