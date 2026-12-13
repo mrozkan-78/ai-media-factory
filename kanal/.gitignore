@@ -5,3 +5,8 @@ projects/*/build/
 projects/*/.hyperframes/
 projects/*/index.html
 projects/*/timeline.json
+projects/*/shots.json
+projects/*/hyperframes.json
+projects/*/cover/
+analytics/
+state/trend_*.json

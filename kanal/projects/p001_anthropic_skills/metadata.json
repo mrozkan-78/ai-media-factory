@@ -1,0 +1,22 @@
+{
+ "title": "Claude'un Word/Excel/PDF becerileri açık kaynak",
+ "description": "Anthropic, Claude'un Word, Excel, PowerPoint ve PDF dosyalarıyla çalışmasını sağlayan \"skill\" klasörlerini GitHub'da açık kaynak olarak yayımladı. Bir skill; talimat dosyası (SKILL.md) ve hazır araçlardan oluşan bir klasör. Depoda 19 hazır skill var; 18'i Apache 2.0 lisanslı.\n\nClaude Code'a kurulum (komutlar sabit yorumda):\n/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\n\nDikkat: README'ye göre skill'ler gösterim ve eğitim amaçlıdır; önemli işlerde kullanmadan önce kendi ortamınızda test edin.\n\nKaynaklar (12.12.2026'da kontrol edildi):\n• https://github.com/anthropics/skills\n• https://github.com/anthropics/skills/tree/main/skills\n• https://code.claude.com/docs/en/discover-plugins\n\nBu videonun sesi ve avatarı yapay zekâ ile üretildi. Anlatılan bilgiler birincil kaynaklardan doğrulandı.\nBağımsız kanal · Anthropic ile bağlantısı yoktur.",
+ "tags": [
+  "Claude",
+  "Claude Code",
+  "Anthropic",
+  "skills",
+  "yapay zeka"
+ ],
+ "hashtags": [
+  "#Claude",
+  "#YapayZeka",
+  "#shorts"
+ ],
+ "pinned_comment": "📌 Kurulum komutları (Claude Code):\n/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\n\nDepo: https://github.com/anthropics/skills\nResmî doküman: https://code.claude.com/docs/en/discover-plugins",
+ "instagram": {
+  "caption": "Claude'un Word, Excel, PowerPoint ve PDF becerileri açık kaynak 📂\nKurulum komutlarını DM'den göndereyim: yorumlara SKILL yaz.\n\nBu videonun sesi ve avatarı yapay zekâ ile üretildi. Anlatılan bilgiler birincil kaynaklardan doğrulandı.\nBağımsız kanal · Anthropic ile bağlantısı yoktur.",
+  "keyword": "SKILL",
+  "dm_text": "Merhaba! İstediğin komutlar:\n/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills\nDepo: https://github.com/anthropics/skills"
+ }
+}

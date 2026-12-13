@@ -1,0 +1,50 @@
+# Başlık + kanca ("paket") denetimi — tools/package_lint.py (7.12.2026, youtube-agent-skill uyarlaması, MIT).
+# TAVSİYE niteliğinde: üretimi durdurmaz (yalnızca --strict ile çıkış kodu 1). Yasaklı ifadeler ve kanca süresi
+# config/kanal.yaml'dan okunur (banned_phrases, script.hook_max_seconds, chars_per_second) — burada tekrar edilmez.
+title:
+  hard_max: 100        # YouTube'un kesin sınırı
+  desktop_cut: 60      # kaynak depo: masaüstü aramada kesilme noktası (Shorts oynatıcısı için DOĞRULANMADI)
+  mobile_cut: 40       # kaynak depo: mobil ana akışta görünen kısım (Shorts için DOĞRULANMADI)
+  max_caps_words: 2    # ikiden fazla TAMAMI BÜYÜK kelime spam gibi okunur
+# CLAUDE.md "abartılı/yanıltıcı başlık yok" kuralının sözcük listesi (kanal.yaml banned_phrases'a EK; kelime başı eşleşir)
+clickbait:
+  - inanılmaz
+  - şok
+  - akıl almaz
+  - akılalmaz
+  - çılgın
+  - efsane
+  - muhteşem
+  - mükemmel
+  - dehşet
+  - kaçırma
+  - mutlaka izle
+  - herkes bunu
+  - kimsenin bilmediği
+# kanal.yaml script.no_intro kuralı: kancada (ilk cümle) bunlar olmaz
+intro_phrases:
+  - merhaba
+  - selam
+  - bugün size
+  - bu video          # "bu videoda/bu videodan" (ekler has_phrase ile)
+  - hoş geldin
+  - abone ol
+  - kanalıma
+  - beğenmeyi unutma
+# merak işaretleri (bilgi amaçlı; puan üretmez)
+curiosity:
+  - neden
+  - nasıl
+  - ama
+  - ancak
+  - kimse
+  - hâlâ
+  - hala
+  - hiç
+  - bilinmiyor
+  - çözülemedi
+  - açıklanamadı
+  - aslında
+  - sır
+stopwords: [bir, bu, şu, o, ve, ile, için, de, da, ki, mi, mı, mu, mü, ne, gibi, en, çok, daha, ama, ya, veya,
+            hem, her, hiç, kadar, sonra, önce, olan, oldu, var, yok, shorts]

@@ -421,8 +421,25 @@ def avatar_img_js(beats: list[dict], meta: dict) -> list[str]:
 
 
 # ---------------------------------------------------------------- ana
-def build(proj: Path) -> dict:
+def load_spec(proj: Path, final: bool = False) -> dict:
+    """video.json + config/kanal.yaml varsayılanları (voice/channel/avatar video.json'da yoksa kanal ayarı kullanılır)."""
+    import yaml
     spec = json.loads((proj / "video.json").read_text(encoding="utf-8"))
+    K = yaml.safe_load((ROOT / "config" / "kanal.yaml").read_text(encoding="utf-8"))
+    spec.setdefault("voice", K["voice"])
+    spec.setdefault("avatar", K.get("avatar"))
+    ch = dict(K["channel"]); ch.update(spec.get("channel", {})); spec["channel"] = ch
+    spec["final"] = final
+    if final:
+        if "[" in ch["name"] or not ch["name"].strip():
+            sys.exit("--final reddedildi: kanal adı yer tutucu (config/kanal.yaml channel.name)")
+        if "PROTOTIP" in str(spec.get("status", "")).upper():
+            sys.exit("--final reddedildi: proje PROTOTİP olarak işaretli")
+    return spec
+
+
+def build(proj: Path, final: bool = False) -> dict:
+    spec = load_spec(proj, final)
     import shutil
     (proj / "build" / "fonts").mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "vendor" / "gsap.min.js", proj / "build" / "gsap.min.js")
@@ -511,7 +528,7 @@ def build(proj: Path) -> dict:
 <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
   <div class="paper"></div>
   <header><div class="mark">&lt;/&gt;</div><div class="ch"><b>{esc(ch["name"])}</b><span>{esc(ch["disclaimer"])}</span></div>
-    <div class="draft">TASLAK · YAYINLANMAZ</div></header>
+    {'' if spec["final"] else '<div class="draft">TASLAK · YAYINLANMAZ</div>'}</header>
   <div id="progress"><i></i></div>
   <div class="caps">{''.join(caps)}</div>
   <div class="stage">{''.join(cards)}</div>
@@ -534,7 +551,14 @@ tl.seek(0);
     timeline = {"id": spec["id"], "total": total, "beats": [
         {"id": b["id"], "start": round(b["_start"], 3), "dur": round(b["_dur"], 3), "card": b["card"]["type"],
          "sources": b.get("sources", []), "words": [[w["text"], round(w["t"], 3)] for w in b["_words"]]} for b in beats]}
+    # tools/retention.py uyumu: duration + segments[].words[{w,s,e}] ve shots.json
+    timeline["duration"] = total
+    timeline["segments"] = [{"id": b["id"], "words": [{"w": w["text"], "s": round(w["t"], 3), "e": round(w["end"], 3)}
+                                                      for w in b["_words"]]} for b in beats]
     (proj / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")
+    shots = [{"start": round(b["_start"], 3), "end": round(b["_start"] + b["_dur"], 3), "kind": b["card"]["type"], "id": b["id"]}
+             for b in beats]
+    (proj / "shots.json").write_text(json.dumps(shots, ensure_ascii=False, indent=1), encoding="utf-8")
     hf = proj / "hyperframes.json"
     if not hf.exists():
         hf.write_text(json.dumps({"paths": {"assets": "assets"}, "media": {"autoProxy": True}}, indent=2), encoding="utf-8")
@@ -543,6 +567,7 @@ tl.seek(0);
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("kullanım: python tools/build.py projects/<id>")
-    build(Path(sys.argv[1]).resolve())
+    args = [a for a in sys.argv[1:] if a != "--final"]
+    if len(args) != 1:
+        sys.exit("kullanım: python tools/build.py projects/<id> [--final]")
+    build(Path(args[0]).resolve(), final="--final" in sys.argv)

@@ -1,0 +1,61 @@
+# Claude kanalı — tek kurallar dosyası (13.12.2026). Skill'ler ve araçlar buradan okur; kurallar burada tekrar edilir,
+# kodda sabit yazılmaz. Kaynak: kullanıcının kanal talimatları + docs/claude_kanal_tasarim_raporu.md.
+channel:
+  name: "[kanal adı]"            # kullanıcı daha sonra verecek; yer tutucu kaldıkça --final üretim REDDEDİLİR
+  handle: "@kanal"
+  disclaimer: "Bağımsız kanal · Anthropic ile bağlantısı yoktur"
+  ai_label: "YZ ile üretildi: YZ ses + avatar"
+  ai_disclosure: "Bu videonun sesi ve avatarı yapay zekâ ile üretildi. Anlatılan bilgiler birincil kaynaklardan doğrulandı."
+  platforms: [youtube]            # instagram: hesap açılınca + DM aracı kullanıcıda
+voice:                            # 13.12.2026 kullanıcı kararı: ElevenLabs Uğur Kocaoğlu, orijinal ayarlar (speed YOK)
+  engine: eleven
+  voice_id: N2FBE4YTmkEcLbmsoKSy
+  name: "Ugur Kocaoglu - Clear & Engaging (ElevenLabs kütüphanesi)"
+  model: eleven_v4
+  format: pcm_24000
+  backup_voices: [She0IVAZSPQ68t5muAJV, BBDrztZkxBGUtbn7HTXa]   # Atakan, Yolcu (kütüphane sesi kaldırılırsa)
+avatar:
+  dir: "C:/Users/Bayram/AI-Media-Factory_kisisel/avatar_katman"   # D-1; kişisel veri, git dışı
+chars_per_second: 13.5            # Uğur Kocaoğlu v4 ölçümü (693 kr ≈ 51 sn video, vuruş araları dahil)
+script:
+  min_seconds: 45
+  target_seconds: [45, 60]
+  max_seconds: 90
+  hook_max_seconds: 3
+  beats: [5, 9]
+  required_order: [hook, cta]     # ilk vuruş kart tipi hook, son vuruş cta
+  max_words_per_sentence: 18
+cards: [hook, github, list, tree, stat, terminal, chat, note, cta]
+sources:
+  min_per_claim: 1                # birincil kaynak (resmî doküman/README/LICENSE/API) yeterli; ikincil kaynak ise ≥2
+  primary_domains: [github.com, api.github.com, docs.anthropic.com, code.claude.com, anthropic.com, docs.claude.com,
+                    support.anthropic.com, modelcontextprotocol.io, npmjs.com, pypi.org]
+  max_age_days: 14                # kontrol tarihi bundan eskiyse yeniden doğrula
+verify:
+  reject_archived: true
+  reject_no_license: true         # lisanssız repo "açık kaynak" diye anlatılmaz
+  allowed_licenses: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, GPL-2.0, GPL-3.0, LGPL-3.0, AGPL-3.0, Unlicense, CC0-1.0]
+  min_stars: 50
+  max_days_since_commit: 120
+qc:
+  lufs: -14
+  lufs_tol: 1.0
+  true_peak_max: -1.0
+  max_silence: 1.2                # sn
+  width: 1080
+  height: 1920
+  max_size_mb: 100
+cta:
+  keyword_max_len: 12
+  pinned_comment_max: 1200
+banned_phrases:                   # package_rules.clickbait'e ek
+  - resmi kanal
+  - anthropic onaylı
+  - garantili
+  - bedava para
+  - "%100"
+publish:
+  youtube_channel_id: null        # kanal açılınca kullanıcı verir; null iken yt-publish YAYINLAMAZ
+  youtube_studio_upload: "https://studio.youtube.com/channel/{cid}/videos/upload?d=ud"
+  instagram_handle: null          # hesap + DM aracı kullanıcıda; null iken Instagram adımı yok
+  lock_script: "scripts/run_lock.py"   # depo kökündeki ortak kilit (chrome kilidi diğer kanalla paylaşılır)
