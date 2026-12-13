@@ -107,6 +107,63 @@ def clone_prepare(beats: list[dict], voice: dict, audio_dir: Path) -> dict[str, 
     return result
 
 
+# ---------------------------------------------------------------- ElevenLabs (13.12.2026 kararı: anlatıcı)
+ENV_FILE = Path("C:/Users/Bayram/OneDrive/Desktop/AI-Media-Factory/.env")   # anahtar çalışma anında okunur, yazdırılmaz
+
+
+def _eleven_key() -> str:
+    import os
+    from dotenv import load_dotenv
+    load_dotenv(ENV_FILE, override=False)
+    k = os.environ.get("ELEVENLABS_API_KEY")
+    if not k:
+        sys.exit("ELEVENLABS_API_KEY tanımlı değil (.env)")
+    return k
+
+
+def eleven_cached(text: str, voice: dict, audio_dir: Path, _cache: dict = {}) -> tuple[Path, list[dict], float]:
+    """Vuruş metnini tek istekte üretir (bağlam korunur), karakter zamanlarından kelime zamanı çıkarır.
+    Sesin KENDİ ayarları kullanılır; yalnız 'speed' değiştirilir. Çıktı sıkıştırmasız PCM -> WAV. Önbellek: e_<hash>."""
+    import base64, wave, requests
+    vid, model, speed = voice["voice_id"], voice.get("model", "eleven_v4"), float(voice.get("speed", 1.0))
+    key = hashlib.sha1(f"{vid}|{model}|{speed}|{text}".encode()).hexdigest()[:12]
+    wav, js = audio_dir / f"e_{key}.wav", audio_dir / f"e_{key}.json"
+    if not (wav.exists() and js.exists()):
+        H = {"xi-api-key": _eleven_key()}
+        if vid not in _cache:
+            r = requests.get(f"https://api.elevenlabs.io/v1/voices/{vid}/settings", headers=H, timeout=30)
+            r.raise_for_status()
+            _cache[vid] = r.json()
+        vs = dict(_cache[vid]); vs["speed"] = speed
+        body = {"text": text, "model_id": model, "language_code": "tr", "voice_settings": vs}
+        fmt = voice.get("format", "pcm_24000")
+        r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps",
+                          params={"output_format": fmt}, headers=H, json=body, timeout=300)
+        if r.status_code != 200:
+            sys.exit(f"ElevenLabs hatası {r.status_code}: {r.text[:300]}")
+        j = r.json()
+        sr = int(fmt.split("_")[1])
+        with wave.open(str(wav), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(base64.b64decode(j["audio_base64"]))
+        al = j.get("alignment") or j.get("normalized_alignment")
+        chars, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+        words, cur = [], None
+        for c, a, b in zip(chars, st, en):
+            if c.isspace():
+                if cur: words.append(cur); cur = None
+                continue
+            if cur is None: cur = {"t": a, "d": b - a, "text": c}
+            else: cur["text"] += c; cur["d"] = b - cur["t"]
+        if cur: words.append(cur)
+        js.write_text(json.dumps({"words": words, "settings": vs, "model": model, "sr": sr}, ensure_ascii=False), encoding="utf-8")
+        print(f"  eleven: {len(text)} karakter üretildi -> {wav.name}")
+    meta = json.loads(js.read_text(encoding="utf-8"))
+    words = meta["words"]
+    if len(words) != len(text.split()):
+        print(f"  ! eleven kelime sayısı {len(words)} != metin {len(text.split())}", file=sys.stderr)
+    return wav, words, duration(wav)
+
+
 # ---------------------------------------------------------------- altyazı eşleme
 def caption_words(beat: dict, spoken: list[dict]) -> list[dict]:
     """Konuşma kelimelerini ekran kelimelerine eşler. Sayı tutmazsa konuşma metnine düşer (uyarı ile)."""
@@ -341,10 +398,14 @@ def build(proj: Path) -> dict:
             t += GAP
             b["_dur"] += GAP
             continue
-        mp3, spoken = tts_cached(b["say"], spec["voice"], audio_dir)
-        # edge çıktısının sonundaki sessizliği at: son kelime bitişi + 0.2 sn
-        last = spoken[-1]["t"] + spoken[-1]["d"] if spoken else duration(mp3)
-        d = min(duration(mp3), last + 0.2)
+        if spec["voice"]["engine"] == "eleven":
+            mp3, spoken, full = eleven_cached(b["say"], spec["voice"], audio_dir)
+        else:
+            mp3, spoken = tts_cached(b["say"], spec["voice"], audio_dir)
+            full = duration(mp3)
+        # çıktının sonundaki sessizliği at: son kelime bitişi + 0.2 sn
+        last = spoken[-1]["t"] + spoken[-1]["d"] if spoken else full
+        d = min(full, last + 0.2)
         for w in spoken:
             w["t"] += t
         b["_start"], b["_dur"] = (0.0 if i == 0 else t), d + (LEAD if i == 0 else 0)

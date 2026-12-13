@@ -3,20 +3,19 @@
   "status": "PROTOTIP - YAYINLANMAYACAK",
   "title": "Claude'un belge becerileri açık kaynak: anthropics/skills",
   "voice": {
-    "engine": "clone",
-    "ref": "C:/Users/Bayram/AI-Media-Factory_kisisel/ses_referans/ref_B_canli.wav",
-    "exag": 0.7,
-    "cfg": 0.4,
-    "seed": 7,
-    "rate": 4.75,
-    "max_pause": 0.3,
-    "note": "kullanicinin sesi (canli referans); 4.75 hece/sn (kullanici: 5.2 hizli, 4.3 yavas)"
+    "engine": "eleven",
+    "voice_id": "N2FBE4YTmkEcLbmsoKSy",
+    "name": "Ugur Kocaoglu - Clear & Engaging (ElevenLabs kütüphanesi)",
+    "model": "eleven_v4",
+    "speed": 0.92,
+    "format": "pcm_24000",
+    "note": "13.12.2026 kullanıcı kararı: klon ses bırakıldı, ElevenLabs Uğur Kocaoğlu (v4, sesin kendi ayarları). speed 0.92: kullanıcı orta tempo istemişti (~4.7 hece/sn); 1.0 = 5.2"
   },
   "channel": {
     "name": "[kanal adı]",
     "handle": "@kanal",
     "disclaimer": "Bağımsız kanal · Anthropic ile bağlantısı yoktur",
-    "ai_label": "YZ ile üretildi: ses klonu + avatar"
+    "ai_label": "YZ ile üretildi: YZ ses + avatar"
   },
   "cta": {
     "keyword": "SKILL",
@@ -247,5 +246,15 @@
         "dm": "Instagram: yorum yaz → DM'den link"
       }
     }
-  ]
+  ],
+  "voice_clone_eski": {
+    "engine": "clone",
+    "ref": "C:/Users/Bayram/AI-Media-Factory_kisisel/ses_referans/ref_B_canli.wav",
+    "exag": 0.7,
+    "cfg": 0.4,
+    "seed": 7,
+    "rate": 4.75,
+    "max_pause": 0.3,
+    "note": "kullanicinin sesi (canli referans); 4.75 hece/sn (kullanici: 5.2 hizli, 4.3 yavas)"
+  }
 }
