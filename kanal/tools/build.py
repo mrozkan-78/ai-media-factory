@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]          # kanal/
 W, H = 1080, 1920
-GAP = 0.5         # vuruşlar arası sessizlik (sn) — anlaşılırlık için nefes payı
+GAP = 0.35        # vuruşlar arası sessizlik (sn) — anlaşılırlık için nefes payı
 LEAD = 0.05       # ilk ses başlangıcı
 TAIL = 0.9        # son kelimeden sonra kalan süre
 MAX_GROUP = 4     # altyazı grubundaki en fazla kelime
@@ -58,7 +58,7 @@ def duration(p: Path) -> float:
 
 # ---------------------------------------------------------------- klon ses (kullanıcının sesi)
 CLONE_PY = Path("C:/Users/Bayram/kanal_ses/venv/Scripts/python.exe")
-SENT_GAP = 0.35   # vuruş içi cümleler arası
+SENT_GAP = 0.25   # vuruş içi cümleler arası
 
 
 def split_sentences(text: str) -> list[str]:

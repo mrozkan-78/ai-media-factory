@@ -8,9 +8,9 @@
     "exag": 0.7,
     "cfg": 0.4,
     "seed": 7,
-    "rate": 4.3,
+    "rate": 4.75,
     "max_pause": 0.3,
-    "note": "kullanicinin sesi (Klon A sesi, canli referans = varyant 4); 4.3 hece/sn hedef"
+    "note": "kullanicinin sesi (canli referans); 4.75 hece/sn (kullanici: 5.2 hizli, 4.3 yavas)"
   },
   "channel": {
     "name": "[kanal adı]",
