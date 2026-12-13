@@ -71,7 +71,8 @@ def main():
     sp.add_parser("check")
     pv = sp.add_parser("voices"); pv.add_argument("engine", choices=["eleven"])
     ps = sp.add_parser("sample"); ps.add_argument("proj")
-    ps.add_argument("--only", choices=["google", "eleven"], default="eleven")  # karar 13.12: yalnız ElevenLabs; ps.add_argument("--voices", default="")
+    ps.add_argument("--only", choices=["google", "eleven"], default="eleven")  # karar 13.12: yalnız ElevenLabs
+    ps.add_argument("--voices", default="")
     ps.add_argument("--eleven-count", type=int, default=2, help="hazır erkek seslerden kaç tane")
     ps.add_argument("--model", default=ELEVEN_MODEL)
     a = ap.parse_args()
