@@ -20,10 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]          # kanal/
 W, H = 1080, 1920
-GAP = 0.18        # vuruşlar arası sessizlik (sn)
+GAP = 0.5         # vuruşlar arası sessizlik (sn) — anlaşılırlık için nefes payı
 LEAD = 0.05       # ilk ses başlangıcı
 TAIL = 0.9        # son kelimeden sonra kalan süre
-MAX_GROUP = 5     # altyazı grubundaki en fazla kelime
+MAX_GROUP = 4     # altyazı grubundaki en fazla kelime
 
 
 # ---------------------------------------------------------------- ses
@@ -58,7 +58,7 @@ def duration(p: Path) -> float:
 
 # ---------------------------------------------------------------- klon ses (kullanıcının sesi)
 CLONE_PY = Path("C:/Users/Bayram/kanal_ses/venv/Scripts/python.exe")
-SENT_GAP = 0.12   # vuruş içi cümleler arası
+SENT_GAP = 0.35   # vuruş içi cümleler arası
 
 
 def split_sentences(text: str) -> list[str]:
@@ -71,7 +71,7 @@ def clone_prepare(beats: list[dict], voice: dict, audio_dir: Path) -> dict[str, 
     if not ref.exists():
         sys.exit(f"klon referans sesi yok: {ref}")
     lex_sig = hashlib.sha1((ROOT / "config" / "telaffuz.yaml").read_bytes()).hexdigest()[:8]
-    sig = json.dumps({k: voice.get(k) for k in ("exag", "cfg", "seed", "liven", "max_pause")}, sort_keys=True)
+    sig = json.dumps({k: voice.get(k) for k in ("exag", "cfg", "seed", "liven", "max_pause", "rate")}, sort_keys=True)
     sig += f"|{ref.stat().st_size}|{lex_sig}"
     todo, names, result = [], [], {}
     for b in beats:
@@ -92,6 +92,8 @@ def clone_prepare(beats: list[dict], voice: dict, audio_dir: Path) -> dict[str, 
                "--max-pause", str(voice.get("max_pause", 0.2))]
         if voice.get("liven"):
             cmd += ["--liven", voice["liven"]]
+        if voice.get("rate"):
+            cmd += ["--rate", str(voice["rate"])]
         print(f"  klon ses: {len(todo)} cümle üretiliyor…")
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.returncode != 0:
@@ -197,6 +199,14 @@ def card_html(beat: dict, idx: int, proj: Path) -> tuple[str, list[str]]:
             js.append(f'tl.to("#{cid} .i{i}", {{backgroundColor: "#E8ECFF", duration: 0.2}}, {ti:.3f});')
             if i:
                 js.append(f'tl.to("#{cid} .i{i-1}", {{backgroundColor: "#FFFFFF", duration: 0.2}}, {ti:.3f});')
+    elif t == "tree":
+        rows = "".join(f'<li class="tr r{i}"><code>{esc(x["name"])}</code><span>{esc(x["desc"])}</span></li>'
+                       for i, x in enumerate(c["lines"]))
+        body = (f'<div class="card tree"><div class="bar"><i></i><i></i><i></i><span>{esc(c["title"])}</span></div>'
+                f'<ul>{rows}</ul><div class="proof">{esc(c.get("foot", ""))}</div></div>')
+        for i, x in enumerate(c["lines"]):
+            ti = cue_time(beat, x.get("cue"), 0.3 + 0.12 * i) + (0.25 * i if x.get("cue") == c["lines"][i - 1].get("cue") and i else 0)
+            js.append(f'tl.fromTo("#{cid} .r{i}", {{opacity: 0.25, x: 30}}, {{opacity: 1, x: 0, duration: 0.3, ease: "power3.out"}}, {ti:.3f});')
     elif t == "stat":
         body = (f'<div class="card stat"><div class="big">{esc(c["big"])}</div><div class="lbl">{esc(c["label"])}</div>'
                 f'<div class="chip mono">{esc(c["chip"])}</div><div class="foot">{esc(c["foot"])}</div></div>')
@@ -362,7 +372,8 @@ def build(proj: Path) -> dict:
             for k, w in enumerate(g):
                 cls = "w kw" if is_keyword(w["text"], b) else "w"
                 spans += f'<span class="{cls}" id="g{gi}w{k}">{esc(w["text"])}</span> '
-                js.append(f'tl.fromTo("#g{gi}w{k}", {{opacity: 0, y: 18}}, {{opacity: 1, y: 0, duration: 0.12, ease: "power2.out"}}, {w["t"]:.3f});')
+                # anlaşılırlık: grubun tamamı baştan görünür (hafif kademeli), okunan kelime renkle vurgulanır
+                js.append(f'tl.fromTo("#g{gi}w{k}", {{opacity: 0, y: 14}}, {{opacity: 1, y: 0, duration: 0.15, ease: "power2.out"}}, {start + 0.04 * k:.3f});')
                 js.append(f'tl.to("#g{gi}w{k}", {{color: "#2B4BFF", duration: 0.05}}, {w["t"]:.3f});')
                 js.append(f'tl.to("#g{gi}w{k}", {{color: "#12151C", duration: 0.1}}, {w["end"]:.3f});')
             caps.append(f'<div class="cap clip" data-start="{start:.3f}" data-duration="{end - start:.3f}">{spans}</div>')

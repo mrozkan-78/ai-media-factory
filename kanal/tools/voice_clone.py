@@ -43,6 +43,26 @@ def syllables(word: str) -> int:
     return n
 
 
+def slow_to_rate(x: np.ndarray, sr: int, spoken: str, rate: float) -> np.ndarray:
+    """Cümle hece/sn hedeften hızlıysa FFmpeg rubberband (perde+formant korunur) ile yavaşlatır. Hızlandırmaz."""
+    import subprocess
+    import tempfile
+
+    cur = sum(syllables(w) for w in spoken.split()) / (len(x) / sr)
+    tempo = rate / cur
+    if tempo >= 0.98:
+        return x
+    tempo = max(tempo, 0.75)
+    with tempfile.TemporaryDirectory() as d:
+        i, o = Path(d) / "i.wav", Path(d) / "o.wav"
+        sf.write(str(i), x, sr, subtype="FLOAT")
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(i), "-af",
+                        f"rubberband=tempo={tempo:.4f}:pitchq=quality:formant=preserved:transients=smooth",
+                        str(o)], check=True)
+        y, _ = sf.read(str(o), dtype="float32")
+    return y
+
+
 def split_sentences(text: str) -> list[str]:
     parts = re.split(r"(?<=[.!?…])\s+", text.strip())
     return [p for p in parts if p]
@@ -78,6 +98,8 @@ def main() -> None:
     ap.add_argument("--max-pause", type=float, default=0.2, help="cümle içi en uzun duraklama (nefes temizliği)")
     ap.add_argument("--clean-ref", action="store_true", help="referanstaki nefesleri önce temizle")
     ap.add_argument("--liven", default=None, help="neşeli tonlama: 'expand,shift,tempo' ör. 1.35,0.6,1.05 (prosody.py)")
+    ap.add_argument("--rate", type=float, default=None,
+                    help="hedef konuşma hızı (hece/sn, ör. 4.3); daha hızlı cümleler Rubber Band ile perde korunarak yavaşlatılır")
     ap.add_argument("--names", default=None, help="çıktı dosya adları JSON listesi (lines ile aynı uzunlukta)")
     a = ap.parse_args()
 
@@ -111,6 +133,8 @@ def main() -> None:
             import prosody
             ex, sh, tp = (float(v) for v in a.liven.split(","))
             x = prosody.liven(x, sr, ex, sh, tp)
+        if a.rate:
+            x = slow_to_rate(x, sr, spoken, a.rate)
         left = audio_clean.breath_report(x, sr)
         f = out / (names[i] if names else f"{i:02d}.wav")
         sf.write(str(f), x, sr, subtype="PCM_16")
