@@ -1,93 +1,68 @@
 # AI-Media-Factory
 
-Türkçe, kaynaklı ve özgün kısa videolar (YouTube Shorts / Instagram Reels) üreten yarı otomatik hat.
-Durum (29.11.2026): **MVP çalışıyor** — senaryodan QC'si geçmiş MP4 taslağa tek komut. Yayınlama henüz bağlı değil.
+**An autonomous pipeline that produces and publishes Turkish short-form documentaries every day.** Claude Code orchestrates it as an agent, a deterministic Python engine does the work, and quality and data gates replace human approval.
 
-## Kurulum (yapıldı)
-| Bileşen | Sürüm / not |
+It runs entirely on a laptop GPU with no paid APIs. In production it published fact-checked YouTube Shorts on a daily schedule ([@gizemlivideolarbyai](https://www.youtube.com/@gizemlivideolarbyai), Nov–Dec 2026).
+
+![Frames from "Tunguska"](docs/images/2026-12-03_tunguska.png)
+![Frames from "Phineas Gage"](docs/images/2026-12-10_phineas_gage.png)
+<sub>Frames from two published videos, each in a different style package. Image credits: [docs/images/CREDITS.md](docs/images/CREDITS.md)</sub>
+
+## What it does
+
+```mermaid
+flowchart LR
+  A[Analytics<br/>SQLite + strategy] --> B[Topic & research<br/>≥2 independent sources]
+  B --> C[Script + scene plan<br/>script.json v2]
+  C --> L{script_lint<br/>anti-template}
+  L --> D[Local SDXL images<br/>+ 2.5D parallax]
+  L --> E[Licensed archive images<br/>Wikimedia API]
+  L --> F[TTS narrator<br/>word timings]
+  D & E & F --> G[render_v2<br/>graphics · music · subtitles]
+  G --> Q{23-point QC}
+  Q -- pass --> P[Upload to YouTube<br/>run-lock protected]
+  P --> A
+```
+
+| Stage | How |
 |---|---|
-| Python | 3.12.10, proje ortamı `.venv` |
-| Git | 2.56.1 |
-| FFmpeg | 9.1 full build (libass, zoompan, loudnorm var) |
-| Python paketleri | `requirements.txt` (edge-tts, piper-tts, Pillow, PyYAML, requests, python-dotenv) |
-| Piper Türkçe ses | `assets/voices/tr_TR-dfki-medium.onnx` (resmî depoda tek Türkçe ses) |
+| **Research** | Claude finds a topic and verifies every claim against ≥2 independent sources. A claim backed by only one source is presented as "allegedly". |
+| **Script** | Hook (1–3 s) → context → cause-and-effect → payoff. One of 6 narrative formats is chosen with strategy weights. `script_lint.py` rejects scripts that repeat the graphic sequence, ending or prompt patterns of the last 3 uploads. |
+| **Visuals** | Local SDXL on an RTX 5060 (~21 s per image), 2.5D parallax from a local Depth-Anything V2 depth model, and Wikimedia Commons images filtered to PD/CC0/CC BY/CC BY-SA with automatic attribution. Faces of real people are never generated. |
+| **Graphics** | `graphics.py`: animated maps (Natural Earth), counters, diagrams and cards that follow the brand style. |
+| **Audio** | Narrator profiles with a deterministic, reasoned fallback chain (Edge TTS → Piper). Word-level timings drive karaoke subtitles. `sound_design.py` **synthesizes** the music and SFX, so there is zero copyright risk. |
+| **Assembly** | `render_v2.py`: per-scene clips, transitions, brand layers, AI-content labels, progress bar, loudness normalization. Rendering is cached. |
+| **QC gate** | `quality_check.py` runs 23 deterministic checks: resolution, fps, loudness, silence gaps, black or frozen frames, subtitles matching the script, licenses, duration. A failed video is never published. |
+| **Publishing** | Browser automation uploads the video, with AI disclosure always on. A `chrome` lock plus an "already published?" check under that lock prevent double uploads. |
+| **Learning loop** | `analytics.py` (SQLite) produces daily insights and the target duration from retention. `style_manager.py` rotates style packages every 3 videos, retires the weak ones and derives variants from the strong ones. `strategy.py` runs a monthly verdict and keeps a **versioned, rollback-able** `strategy.yaml`: it needs ≥15 measured videos before changing anything, writes atomically, and falls back to the last valid archive. |
+| **Experiments** | `ab_final.py` provides infrastructure to A/B test video endings with stratified block randomization. It ships disabled until enough measurement data exists. |
 
-Yeniden kurmak için: `python -m venv .venv` → `.venv\Scripts\python.exe -m pip install -r requirements.txt`
+## Engineering highlights
+- **Agent + deterministic core.** The model is used only where judgement is needed: topic, sources, script, image choice, report commentary. Everything else is plain Python (~6.4k lines in `scripts/`), so runs are reproducible and cheap.
+- **Claude Code skills as the control plane.** `.claude/skills/{research-topic,write-script,produce-video,publish-video}` plus [`CLAUDE.md`](CLAUDE.md) as the operating manual. Scheduled tasks run the daily production (~19:00), a fallback publisher (~21:00) and the month-end strategy review.
+- **Concurrency safety.** `run_lock.py` provides PID-owned locks with orphan detection. A lock whose owner is still alive is never auto-removed, and every task releases its locks on exit, including on error.
+- **Test isolation that cannot leak into production.** `tests/db_guard.py` intercepts `sqlite3.connect` and `shutil.copy*`, and `tests/guard_site/sitecustomize.py` extends the guard to child processes. Any attempt to touch the production analytics DB fails the run, and there is no fallback.
+- **Change management.** Every feature was built on its own branch and worktree, with a backup tag before the change and a merge only after review. The commit history shows that process.
 
-## Kullanım
+## Tests
+| Suite | Result (verified on this commit) |
+|---|---|
+| `tests/test_run_lock.py`: 33 lock scenarios (orphans, contention, crash release) | 33/33 |
+| `tests/test_ab_final.py`: randomization, eligibility, source rules | 70/70 |
+| `tests/regress_strateji.py`: monthly verdict, strategy versioning, isolation negative tests | needs a local analytics snapshot |
+| `tests/test_anlatici.py`: narrator selection and fallback | needs the Piper voice model |
+
+## Stack
+Python 3.12 · FFmpeg (libass, zoompan, loudnorm) · PyTorch + diffusers (SDXL) · Depth-Anything V2 · Edge TTS / Piper · Pillow · SQLite · Claude Code (skills, hooks, scheduled tasks) · browser automation
+
+## Running it
 ```powershell
-.venv\Scripts\python.exe scripts/generate_script.py new 2026-11-30_konu "Konu" bilim_vucut   # iskelet
-.venv\Scripts\python.exe scripts/generate_script.py check output/drafts/2026-11-30_konu      # kural kontrolü
-.venv\Scripts\python.exe scripts/run_pipeline.py output/drafts/2026-11-30_konu               # üret + QC
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt   # PyTorch cu128 separately, see requirements.txt
+.venv\Scripts\python.exe scripts/generate_images.py output/drafts/<id> --seeds 2
+.venv\Scripts\python.exe scripts/run_pipeline.py output/drafts/<id>
 ```
-Taslak klasörü: `<id>.mp4`, `metadata.txt` (başlık, açıklama, görsel atıfları), `qc_report.json`, `script.json`.
+Models (`models/`, ~6.5 GB), media outputs and the analytics DB are not in the repository. The original Turkish setup notes are in [docs/README.tr.md](docs/README.tr.md). Code and docs are mostly in Turkish.
 
-## v2 üretim (30.11.2026'dan itibaren standart)
-1. Senaryo + sahne planı (`plan.md`, `script.json` version 2) → **kullanıcı onayı**.
-2. `scripts/generate_images.py <proje> --seeds 2` — yerel SDXL (RTX 5060, ~21 sn/görsel). En iyi varyant `"pick"` ile seçilir.
-3. `scripts/run_pipeline.py <proje>` — ses, arşiv görselleri, `graphics.py` animasyonları, `sound_design.py` müzik/efekt,
-   `render_v2.py` montaj (geçişler, bölüm etiketi, YZ etiketi, ilerleme çubuğu, vurgulu altyazı), 23 maddelik QC.
-- FLUX.1-schnell'e geçmek için: Hugging Face hesabı + model sayfasında lisans onayı + `.env` → `HF_TOKEN` (siz girersiniz).
-- Modeller `models/` altında (git dışı, ~6,5 GB).
-
-## Mimari
-| Dosya | Görev | Model gerekir mi |
-|---|---|---|
-| `research.py` | kaynak şablonu, işlenmiş konular | Konu bulma/doğrulama: **evet** (Claude) |
-| `generate_script.py` | iskelet + kural/süre doğrulama | Metin yazımı: **evet** (Claude) |
-| `generate_voice.py` | cümle cümle TTS, kelime zamanları, sessizlik kırpma | hayır |
-| `fetch_images.py` | Wikimedia Commons arama/indirme, lisans filtresi, atıf | hayır |
-| `render.py` | 9:16 kompozisyon, Ken Burns, karaoke altyazı, loudnorm | hayır |
-| `quality_check.py` | 19 otomatik kontrol (çözünürlük, fps, ses, sessizlik, siyah/donmuş kare, altyazı=senaryo, lisans, süre) | hayır |
-| `analytics.py` | SQLite performans DB + kategori raporu | hayır |
-| `publish.py` | yayın ön kontrolü (yükleme henüz yok) | hayır |
-
-## Seslendirme değerlendirmesi
-- **edge-tts (tr-TR-AhmetNeural)** — ilk videoda kullanıldı. Doğal, kelime zamanlaması veriyor. Ücretsiz ama Microsoft'un
-  resmî olmayan uç noktasını kullanır: hizmet her an değişebilir ve ticari kullanım koşulları net değildir.
-- **Piper dfki** — tamamen yerel ve açık; ancak belirgin şekilde robotik. Yedek motor (`settings.yaml voice.engine: piper`).
-- Gelir elde etmeye başlanınca önerilen: resmî lisanslı TTS (Azure Speech ücretsiz katmanı ayda 0,5M karakter;
-  ya da ElevenLabs ücretli) — **onayınız olmadan kurulmaz.**
-
-## Yayınlama kurulumu (sizin adımlarınız)
-**YouTube Data API v3**
-1. console.cloud.google.com → yeni proje → "YouTube Data API v3"ü etkinleştir.
-2. OAuth onay ekranı (External, test kullanıcısı = kendi hesabınız) → OAuth istemci kimliği (Desktop app) → JSON'u
-   `config/youtube_client_secret.json` olarak kaydedin.
-3. Not: Denetlenmemiş API projeleriyle yüklenen videolar **private** kilitlenir. Herkese açık yayın için Google'ın
-   API denetimine başvurmak gerekir (ücretsiz, birkaç hafta sürebilir). Kota: günlük 10.000 birim, bir yükleme ≈ 1.600.
-
-**Instagram Graph API**
-1. Instagram hesabını Professional (Creator veya Business) yapın ve bir Facebook Sayfasına bağlayın.
-2. developers.facebook.com → uygulama oluştur → Instagram ürünü → `instagram_content_publish` izni.
-3. Graph API videoyu **herkese açık bir URL'den** çeker; yerel MP4 için geçici barındırma gerekir (ör. bulut depolama).
-4. Uzun ömürlü erişim anahtarını `.env` → `IG_ACCESS_TOKEN` olarak siz girin.
-
-## Günlük otomasyon ve maliyet
-- Ses → render → QC adımları tamamen yerel ve ücretsiz; Windows Görev Zamanlayıcısı ile çalıştırılabilir.
-  Bilgisayar kapalıyken/uykudayken çalışmaz.
-- **Konu araştırma ve senaryo yazımı yapay zekâ gerektirir.** Seçenekler:
-  1. Claude Code / Claude Desktop içinde elle başlatmak ("bugünün videosunu üret") — aboneliğinizin kullanım
-     limitlerinden düşer, ek fatura yok. Önerilen başlangıç.
-  2. Claude Desktop "scheduled tasks" — bilgisayar açıkken zamanlanmış çalışır, yine abonelik limitlerinden düşer.
-  3. Anthropic API ile tam otomatik — **abonelikten ayrı, kullanım başına ücretli.** Video başına birkaç bin token
-     (Sonnet ile tahminen birkaç sent). Onayınız olmadan kurulmaz.
-
-## Claude Code hook'larını etkinleştirme (sizin yapmanız gerekir)
-`.claude/hooks/guard.py` hazır ve test edildi (`.env`'yi git'e ekleme/okuma girişimini engeller; Python sözdizimi ve
-`script.json` kurallarını her düzenlemeden sonra modelsiz kontrol eder). Claude'un kendi yapılandırmasını değiştirmesi
-güvenlik gereği engellendiğinden, bunu `.claude/settings.json` dosyasına **siz** ekleyin:
-```json
-{
-  "permissions": { "deny": ["Read(./.env)", "Read(./.env.*)", "Edit(./.env)"] },
-  "hooks": {
-    "PreToolUse":  [{ "matcher": "Bash|PowerShell", "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }] }],
-    "PostToolUse": [{ "matcher": "Write|Edit",      "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }] }]
-  }
-}
-```
-
-## Bilinen sınırlar / sonraki adımlar
-- Arka plan müziği yok (lisansı net, ücretsiz müzik kütüphanesi seçilmeli: ör. YouTube Audio Library, elle indirilir).
-- Görseller Wikimedia ile sınırlı; Pexels/Pixabay anahtarı girilirse video klip desteği eklenebilir.
-- Yazım denetimi yok; altyazı = senaryo birebir kontrol ediliyor, senaryo yazımını Claude gözden geçiriyor.
+## License
+MIT for the code. Fonts are OFL; the other third-party material is listed in [LICENSE](LICENSE).
