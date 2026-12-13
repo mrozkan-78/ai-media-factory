@@ -67,3 +67,17 @@ Windows 11, Python venv: `.venv\Scripts\python.exe`. Amaç: düzenli, kaliteli �
 - Deterministik işler Python'da; model yalnızca konu, kaynak, senaryo, sahne planı, görsel seçimi ve rapor yorumu için.
 - Çıktıları kısalt (`| tail`, `grep`). Görsel kontrol: tek kontak sayfası (ffmpeg `tile` / Pillow), küçük boyutta.
 - Render önbellekli (`render/clipNN_*`); grafik kodu değişirse `render_v2.py <proje> --gfx`. Klasör taşımadan önce proje köküne `cd`.
+
+## Claude kanalı (ikinci kanal, 13.12.2026 — kullanıcı kararı)
+- Türkçe Shorts: Claude özellikleri, skill'ler, MCP, açık kaynak araçlar. Kanal adı henüz yok (`kanal/config/kanal.yaml`
+  `channel.name` yer tutucu) → adı ve YouTube kanal kimliği (`publish.youtube_channel_id`) girilmeden final üretim/yayın YOK.
+- Her şey `kanal/` altında; kurallar tek dosyada `kanal/config/kanal.yaml`. Akış skill'i `yt-gunluk`:
+  yt-trend → yt-verify → yt-script → yt-package → yt-seo → yt-produce `--final` → yt-publish; ayrıca yt-stats, yt-audit.
+  Üretim: `kanal/tools/produce.py projects/<id> [--final]` (lint → ses → HyperFrames → -14 LUFS → QC; QC'siz yayın yok).
+- Anlatıcı: ElevenLabs "Ugur Kocaoglu" (N2FBE4YTmkEcLbmsoKSy), eleven_v4, sesin ORİJİNAL ayarları (hız dahil; voice_settings
+  gönderilmez), API anahtarı `.env` ELEVENLABS_API_KEY (Starter plan; ~700 kredi/video, ses önbellekli). Kullanıcının
+  kendi ses klonu İPTAL. Avatar D-1 (`C:/Users/Bayram/AI-Media-Factory_kisisel/avatar_katman`, git dışı).
+- Resmî olmayan kanal: "Anthropic ile bağlantısı yoktur", Anthropic logosu kanal logosu olmaz; YZ beyanı her zaman açık.
+  Her bilgi birincil kaynak (resmî doküman/README/LICENSE) ya da ≥2 bağımsız kaynak; denenmeyen komut "çalışıyor" denmez.
+- Chrome ve `scripts/run_lock.py chrome` kilidi Gizemli kanalla ORTAK. youtube-agent-skill (MIT) atfı `kanal/third_party/`.
+- Instagram: hesap + DM aracı kullanıcıda; açılana kadar yalnız YouTube. Gizemli kanalın 3 zamanlanmış görevi KAPALI (kullanıcı kararı).
