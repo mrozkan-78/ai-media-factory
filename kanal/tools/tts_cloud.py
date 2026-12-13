@@ -71,7 +71,7 @@ def main():
     sp.add_parser("check")
     pv = sp.add_parser("voices"); pv.add_argument("engine", choices=["eleven"])
     ps = sp.add_parser("sample"); ps.add_argument("proj")
-    ps.add_argument("--only", choices=["google", "eleven"]); ps.add_argument("--voices", default="")
+    ps.add_argument("--only", choices=["google", "eleven"], default="eleven")  # karar 13.12: yalnız ElevenLabs; ps.add_argument("--voices", default="")
     ps.add_argument("--eleven-count", type=int, default=2, help="hazır erkek seslerden kaç tane")
     ps.add_argument("--model", default=ELEVEN_MODEL)
     a = ap.parse_args()
@@ -96,12 +96,12 @@ def main():
     print(f"metin: {len(text)} karakter")
     want = [v for v in a.voices.split(",") if v]
     made = []
-    if a.only in (None, "google"):
+    if a.only == "google":
         if not GKEY: print("Google atlandi: GOOGLE_TTS_API_KEY yok")
         else:
             for v in (want or GOOGLE_VOICES[:2]):
                 f = out / f"google_{v}.mp3"; f.write_bytes(google_tts(text, v)); made.append((f"Google Chirp 3 HD · {v}", f.name)); print("ok", f.name)
-    if a.only in (None, "eleven"):
+    if a.only == "eleven":
         if not EKEY: print("ElevenLabs atlandi: ELEVENLABS_API_KEY yok")
         else:
             vs = eleven_voices()
