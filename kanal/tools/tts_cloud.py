@@ -24,7 +24,7 @@ load_dotenv(MAIN_ENV, override=False)                           # değerler yazd
 GKEY, EKEY = os.environ.get("GOOGLE_TTS_API_KEY"), os.environ.get("ELEVENLABS_API_KEY")
 
 GOOGLE_VOICES = ["Charon", "Orus", "Puck", "Fenrir"]            # erkek Chirp 3 HD sesleri (tr-TR-Chirp3-HD-<ad>)
-ELEVEN_MODEL = "eleven_multilingual_v2"
+ELEVEN_MODEL = "eleven_v4"          # 13.12: Türkçe kütüphane sesleri v4 için eğitilmiş
 
 
 def project_text(proj):
@@ -55,14 +55,30 @@ def eleven_voices():
             for v in r.json()["voices"]]
 
 
+PCM_FORMATS = ["pcm_44100", "pcm_24000"]   # sıkıştırmasız; 44.1 kHz plana bağlı olabilir → 24 kHz yedek
+
+
 def eleven_tts(text, voice_id, model=ELEVEN_MODEL):
-    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}",
-                      params={"output_format": "mp3_44100_128"}, headers={"xi-api-key": EKEY}, timeout=180,
-                      json={"text": text, "model_id": model, "language_code": "tr",
-                            "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3}})
-    if r.status_code != 200:
-        raise RuntimeError(f"ElevenLabs {r.status_code}: {r.text[:300]}")
-    return r.content
+    """Sesin KENDİ ayarlarıyla (voice_settings gönderilmez), sıkıştırmasız PCM → (bytes, örnekleme hızı)."""
+    last = None
+    for fmt in PCM_FORMATS:
+        for lang in ("tr", None):
+            body = {"text": text, "model_id": model}
+            if lang: body["language_code"] = lang
+            r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}", params={"output_format": fmt},
+                              headers={"xi-api-key": EKEY}, timeout=300, json=body)
+            if r.status_code == 200:
+                return r.content, int(fmt.split("_")[1])
+            last = f"{fmt} lang={lang}: {r.status_code} {r.text[:200]}"
+            if r.status_code == 402 or "language" not in r.text.lower():
+                break                                  # dil sorunu değilse sonraki formata geç
+    raise RuntimeError(f"ElevenLabs {last}")
+
+
+def write_wav(path, pcm, sr):
+    import wave
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
 
 
 def main():
@@ -109,8 +125,9 @@ def main():
             pick = [x for x in vs if x[0] in want or x[1] in want] if want else \
                    ([x for x in vs if x[2] == "cloned"] + [x for x in vs if x[3] == "male" and x[2] == "premade"])[:a.eleven_count]
             for vid, name, cat, _ in pick:
-                f = out / f"eleven_{name.split()[0]}.mp3"; f.write_bytes(eleven_tts(text, vid, a.model))
-                made.append((f"ElevenLabs · {name} ({cat})", f.name)); print("ok", f.name); time.sleep(1)
+                pcm, sr = eleven_tts(text, vid, a.model)
+                f = out / f"eleven_{name.split()[0]}_{a.model}.wav"; write_wav(f, pcm, sr)
+                made.append((f"ElevenLabs · {name} ({cat}) · {a.model} · {sr} Hz", f.name)); print("ok", f.name, sr, "Hz"); time.sleep(1)
     rows = "\n".join(f"<h3>{html.escape(t)}</h3><audio controls src='{n}'></audio>" for t, n in made)
     (out / "dinle.html").write_text(f"<!doctype html><meta charset=utf-8><title>Ses denemesi</title>"
                                     f"<body style='font-family:Segoe UI;max-width:700px;margin:30px auto'>"
